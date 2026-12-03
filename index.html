@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafegraal — Galerie des maquettes (EN COURS · À REVOIR)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Grotesk',sans-serif;background:#121212;color:#f2ede4;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:64px 24px 96px}
+h1{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.05;margin-bottom:18px}
+h1 em{font-style:normal;color:#3ddc6e}
+.intro{color:#b8b0a2;max-width:48rem;font-size:1.05rem;margin-bottom:14px}
+.note{background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:18px 22px;color:#cfc7b8;font-size:.95rem;max-width:48rem;margin-bottom:20px}
+.note b{color:#3ddc6e}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:#a89f90;margin-bottom:20px}
+.legend span{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.d-yes{background:#3ddc6e}.d-maybe{background:#f5c93d}.d-no{background:#e05656}
+/* sections de catégories */
+.cathead{display:flex;align-items:center;gap:14px;margin:56px 0 8px}
+.cathead h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(1.2rem,3vw,1.7rem)}
+.cathead .pill{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:5px 14px;border-radius:100px}
+.cathead .pill.p-oui{background:#3ddc6e;color:#0c2b16}
+.cathead .pill.p-peut{background:#f5c93d;color:#3a2f05}
+.cathead .pill.p-non{background:#e05656;color:#3d0e0e}
+.catdesc{color:#a89f90;font-size:.92rem;max-width:48rem;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:#1b1b1b;border:2px solid #2c2c2c;border-radius:18px;overflow:hidden;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px)}
+.card.v-oui{border-color:#3ddc6e}
+.card.v-peut{border-color:#f5c93d}
+.card.v-non{border-color:#e05656}
+.section-ecarte .card{opacity:.6}
+.section-ecarte .card:hover{opacity:1}
+.thumb{aspect-ratio:16/8;background:#242424;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #2c2c2c;position:relative}
+.thumb span{font-family:'Archivo Black',sans-serif;font-size:2.2rem;color:#3ddc6e}
+.thumb .verdict{position:absolute;top:12px;right:12px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:100px;display:none}
+.card.v-oui .verdict{background:#3ddc6e;color:#0c2b16;display:block}
+.card.v-peut .verdict{background:#f5c93d;color:#3a2f05;display:block}
+.card.v-non .verdict{background:#e05656;color:#3d0e0e;display:block}
+.meta{padding:20px 22px 24px}
+.meta h2{font-size:1.05rem;margin-bottom:8px;color:#f2ede4}
+.meta p{font-size:.88rem;color:#a89f90;margin-bottom:12px}
+.chips{display:flex;gap:6px;margin-bottom:14px}
+.chips i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid rgba(255,255,255,.2)}
+.links{display:flex;gap:14px;margin-bottom:16px;font-size:.82rem;font-weight:700}
+.links a.mk{color:#3ddc6e}
+.links a.src{color:#8f8878}
+.links a.src:hover{color:#f2ede4}
+.vote{display:flex;gap:8px}
+.vote button{flex:1;border:1.5px solid #3a3a3a;background:transparent;color:#b8b0a2;border-radius:10px;padding:9px 4px;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;transition:all .15s}
+.vote button:hover{border-color:#777}
+.vote button.on-oui{background:#3ddc6e;border-color:#3ddc6e;color:#0c2b16}
+.vote button.on-peut{background:#f5c93d;border-color:#f5c93d;color:#3a2f05}
+.vote button.on-non{background:#e05656;border-color:#e05656;color:#3d0e0e}
+.recap{position:fixed;bottom:0;left:0;right:0;background:#0d0d0d;border-top:1px solid #2c2c2c;padding:12px 24px;display:flex;gap:20px;justify-content:center;font-size:.82rem;color:#a89f90;z-index:20;flex-wrap:wrap}
+.recap b{color:#f2ede4}
+.recap .r-oui b{color:#3ddc6e}.recap .r-peut b{color:#f5c93d}.recap .r-non b{color:#e05656}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Cafegraal — <em>les maquettes</em>, triées par décision</h1>
+<p class="intro">Deux dossiers : <b style="color:#3ddc6e">EN COURS</b> (la famille CAPS'ME v4–v7 et les wireframes de structure — le travail actif) et <b style="color:#e05656">À REVOIR</b> (toutes les autres pistes, conservées pour mémoire).</p>
+<div class="note"><b>Votez sur chaque carte</b> (vous et votre associé, chacun depuis son poste — le choix est enregistré dans le navigateur) : le récapitulatif s'affiche en bas de page. Polices : les équivalents libres les plus proches sont utilisés ; la licence réelle pourra être achetée à l'intégration Shopify.</div>
+<div class="legend"><span><i class="dot d-yes"></i>Retenu</span><span><i class="dot d-maybe"></i>À discuter</span><span><i class="dot d-no"></i>Écarté</span></div>
+<div id="groups"></div>
+</div>
+<div class="recap"><span class="r-oui">Retenus : <b id="c-oui">0</b></span><span class="r-peut">À discuter : <b id="c-peut">0</b></span><span class="r-non">Écartés : <b id="c-non">0</b></span><span>Sans vote : <b id="c-vide">0</b></span></div>
+<script>
+// [id, titre, description, palette, url original, catégorie]
+const cards = [
+["da-home-04","DA v4 · « Vert forêt » ★ STRUCTURE PROPRE","RESTRUCTURÉE (risque parasitisme écarté) : hero en arche arrondie, nav propre, section « Pourquoi pas l'aluminium ? » (≈500 ans / [x %] recyclées / 0 reste), codes de normes retirés de l'affichage, typos rondes. Base : (vert profond #11312B, crème #FBF8F6, CTA jaune assagi #F0C24B) et TYPOS RONDES (Fredoka titres + Quicksand textes) : annonce verte + header centré logo → hero photo plein cadre (H1 blanc + CTA jaune + 3 puces ✓) → 3 cartes colorées bleu/rose/vert + lien guide compatibilité → bénéfices ✓ + split vert « extraction parfaite » → bandeau presse [placeholders] → bloc preuve certifications façon médaillon (label compostable à afficher) → produits avec onglets, pastilles couleur, variantes capsules et CTA jaune « Ajouter au panier » → « Complétez votre routine café » → strip réassurance vert → histoire fondateurs + stats → « Ils ont dit stop à l'aluminium » → avis 4 cartes → parrainage [à valider] → footer newsletter jaune + 4 colonnes. 100 % achat produit, zéro abonnement.",["#11312b","#fbf8f6","#ffc91f","#d97b8a"],"","encours"],
+["da-home-05","DA v5 · « Sauge & Ocre » ★ STRUCTURE PROPRE","Structure propre identique à la v4 (angle « Pourquoi pas l'aluminium ? », codes de normes retirés), typos rondes (Fredoka + Quicksand), coloris doux : vert mousse #42523F, crème #F8F5EE, CTA ocre doux #D3A955, cartes gris-bleu/vieux rose/sauge. Aucun ton flashy, 100 % achat produit, zéro abonnement.",["#42523f","#f8f5ee","#d3a955","#c08a7e"],"","encours"],
+["da-home-06","DA v6 · « Terracotta doux » ★ STRUCTURE PROPRE","Structure propre identique à la v4 (angle « Pourquoi pas l'aluminium ? », codes de normes retirés), typos rondes (Fredoka + Quicksand), coloris chaud assagi : brun terracotta #5C3A2E, crème rosé #FAF5F0, CTA abricot #D69C5E, cartes bleu grisé/terre cuite/sauge. Aucun ton flashy, 100 % achat produit, zéro abonnement.",["#5c3a2e","#faf5f0","#d69c5e","#c98d7a"],"","encours"],
+["da-home-07","DA v7 · « Ardoise & Sable » ★ STRUCTURE PROPRE","Structure propre identique à la v4 (angle « Pourquoi pas l'aluminium ? », codes de normes retirés), typos rondes (Fredoka + Quicksand), coloris premium feutré : bleu ardoise #2F3E46, crème #F7F4EF, CTA sable #CBB083, cartes ardoise/taupe/vert grisé. Aucun ton flashy, 100 % achat produit, zéro abonnement.",["#2f3e46","#f7f4ef","#cbb083","#b08d92"],"","encours"],
+["da-home-08","DA v8 · « Beurre Sauge » — Grind retravaillé ★ NOUVEAU","Proposition façon Grind mais à notre main : crème beurre #F8F1DE, boutons sauge profond #5B7153, miel doux #D9A94F — pas de rose. Ticker de preuves à pastilles ✓ (compostable à domicile certifiée, 0 alu*, compatibilité, 5 cafés, 48 h), BANDEAU ILLUSTRATION DÉFILANT (version verte), comparatif « Pourquoi pas l'aluminium ? » en liste ✓ verts / ✗ rouges avec visuel capsule coupée, gamme pack noir + 5 cafés avec ajout panier, preuve compostable en langage clair (codes de normes retirés), avis, B2B, FAQ. 100 % achat produit, zéro abonnement.",["#f8f1de","#5b7153","#d9a94f","#1c1a15"],"","encours"],
+];
+const GROUPS = [["encours","MAQUETTES CAFEGRAAL — EN COURS","p-oui","5 directions DA restructurées, angle « Pourquoi pas l'aluminium ? », typos rondes, coloris doux. Chaque carte ouvre la maquette plein écran.","section-retenu"]];
+const KEY='cg-votes';
+let votes=JSON.parse(localStorage.getItem(KEY)||'{}');
+const VOTE_LABEL={oui:'Retenu',peut:'À discuter',non:'Écarté'};
+function save(){localStorage.setItem(KEY,JSON.stringify(votes));render();}
+function counts(){const c={oui:0,peut:0,non:0,vide:0};cards.forEach(x=>{const v=votes[x[0]];v?c[v]++:c.vide++});return c;}
+function cardHTML(c){
+  const v=votes[c[0]]||'';
+  return `<div class="card ${v?'v-'+v:''}">
+    <a class="thumb" href="maquettes/${c[0]}.html" target="_blank"><span>${c[0].split('-')[0]}</span><span class="verdict">${v?VOTE_LABEL[v]:''}</span></a>
+    <div class="meta"><h2>${c[1]}</h2><p>${c[2]}</p>
+    <div class="chips">${c[3].map(x=>`<i style="background:${x}"></i>`).join("")}</div>
+    <div class="links"><a class="mk" href="maquettes/${c[0]}.html" target="_blank">Voir la copie →</a>${c[4] ? `<a class="src" href="${c[4]}" target="_blank">Voir l'original ↗</a>` : ''}</div>
+    <div class="vote">
+      <button class="${v==='oui'?'on-oui':''}" onclick="vote('${c[0]}','oui')">👍 Retenir</button>
+      <button class="${v==='peut'?'on-peut':''}" onclick="vote('${c[0]}','peut')">🤔 À discuter</button>
+      <button class="${v==='non'?'on-non':''}" onclick="vote('${c[0]}','non')">👎 Écarter</button>
+    </div></div>
+  </div>`;
+}
+function render(){
+  document.getElementById('groups').innerHTML = GROUPS.map(g=>{
+    const list = cards.filter(c=>c[5]===g[0]);
+    return `<section class="${g[4]}">
+      <div class="cathead"><h2>${g[1]}</h2><span class="pill ${g[2]}">${list.length} maquette${list.length>1?'s':''}</span></div>
+      <p class="catdesc">${g[3]}</p>
+      <div class="grid">${list.map(cardHTML).join("")}</div>
+    </section>`;
+  }).join("");
+  const c=counts();
+  document.getElementById('c-oui').textContent=c.oui;
+  document.getElementById('c-peut').textContent=c.peut;
+  document.getElementById('c-non').textContent=c.non;
+  document.getElementById('c-vide').textContent=c.vide;
+}
+function vote(id,v){votes[id] = votes[id]===v ? undefined : v; save();}
+render();
+</script>
+</body></html>
