@@ -103,7 +103,9 @@ nav span{white-space:nowrap;cursor:pointer}
 .vsrow .val{font-size:15.5px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
 .vscol.alu .val{font-weight:500;color:#6f6f66}
 .vsrow .tick{color:var(--vert);font-weight:800;flex:none}
-.vsvis{background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.5);border-radius:22px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;padding:24px;font-weight:600;line-height:1.5}
+.vsvis{background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.5);border-radius:22px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;padding:24px;font-weight:600;line-height:1.5;overflow:hidden}
+.vsvis img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.vsvis:has(img){padding:10px;border-style:solid}
 .vscta{margin-top:30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .vscta .lnk{color:#fff}
 /* 7. CALCULATEUR — capsules/an + deux piles qui se remplissent (pas de statistique) */
@@ -269,7 +271,7 @@ body{padding-bottom:70px}
 <div class="rassur"><div class="wrap">
   <span class="it"><i>⭐</i><span><b>9,9/10 — 24 avis vérifiés</b><small>Société des Avis Garantis</small></span></span>
   <span class="it"><i>🌱</i><span><b>Certifié OK Compost HOME</b><small>TÜV Austria, organisme indépendant</small></span></span>
-  <span class="it"><i>🇫🇷</i><span><b>Entreprise française</b><small>[ville du siège — à compléter]</small></span></span>
+  <span class="it"><i>🇫🇷</i><span><b>Entreprise française</b><small>basée en région parisienne</small></span></span>
   <span class="it"><i>🚚</i><span><b>Expédié sous 48 h</b><small>relais et domicile</small></span></span>
 </div></div>
 
@@ -294,45 +296,45 @@ body{padding-bottom:70px}
     <div class="prods">
       <div class="prod">
         <span class="bdg">Best-seller</span>
-        <div class="pv" role="img" aria-label="Visuel du café Luxor">[visuel Luxor]</div>
-        <h3>Luxor</h3>
-        <div class="desc">[une ligne d'arôme]</div>
-        <div class="intens">Intensité [échelle]</div>
-        <div class="pr">[prix]</div>
+        <div class="pv" role="img" aria-label="Visuel du café Louxor">[visuel Louxor]</div>
+        <h3>Louxor</h3>
+        <div class="desc">Tout en douceur — bio &amp; équitable</div>
+        <div class="intens">Intensité 6/14</div>
+        <div class="pr">3,99 € les 10</div>
         <span class="add">Ajout rapide</span>
       </div>
       <div class="prod">
         <span class="bdg">Best-seller</span>
         <div class="pv" role="img" aria-label="Visuel du café Roma">[visuel Roma]</div>
         <h3>Roma</h3>
-        <div class="desc">[une ligne d'arôme]</div>
-        <div class="intens">Intensité [échelle]</div>
-        <div class="pr">[prix]</div>
+        <div class="desc">Puissant, sans amertume</div>
+        <div class="intens">Intensité 10/14</div>
+        <div class="pr">3,99 € les 10</div>
         <span class="add">Ajout rapide</span>
       </div>
       <div class="prod">
-        <div class="pv" role="img" aria-label="Visuel du café Amazon">[visuel Amazon]</div>
-        <h3>Amazon</h3>
-        <div class="desc">[une ligne d'arôme]</div>
-        <div class="intens">Intensité [échelle]</div>
-        <div class="pr">[prix]</div>
+        <div class="pv" role="img" aria-label="Visuel du café Amazone">[visuel Amazone]</div>
+        <h3>Amazone</h3>
+        <div class="desc">Lungo fruité et rond</div>
+        <div class="intens">Intensité 7/14</div>
+        <div class="pr">3,99 € les 10</div>
         <span class="add">Ajout rapide</span>
       </div>
       <div class="prod">
         <div class="pv" role="img" aria-label="Visuel du café Pompei">[visuel Pompei]</div>
         <h3>Pompei</h3>
-        <div class="desc">[une ligne d'arôme]</div>
-        <div class="intens">Intensité [échelle]</div>
-        <div class="pr">[prix]</div>
+        <div class="desc">Le plus corsé, façon italienne</div>
+        <div class="intens">Intensité 14/14</div>
+        <div class="pr">3,99 € les 10</div>
         <span class="add">Ajout rapide</span>
       </div>
       <div class="prod">
         <span class="bdg">Décaféiné</span>
         <div class="pv" role="img" aria-label="Visuel du café Atlantide, décaféiné">[visuel Atlantide]</div>
         <h3>Atlantide</h3>
-        <div class="desc">[une ligne d'arôme]</div>
-        <div class="intens">Intensité [échelle]</div>
-        <div class="pr">[prix]</div>
+        <div class="desc">Décaféiné sans solvant, finement acidulé</div>
+        <div class="intens">Intensité 5/14</div>
+        <div class="pr">3,99 € les 10</div>
         <span class="add">Ajout rapide</span>
       </div>
     </div>
@@ -367,7 +369,7 @@ body{padding-bottom:70px}
         <div class="vsrow"><span class="lbl">Le geste</span><span class="val"><span class="tick">✓</span>Un seul : le composteur</span></div>
         <div class="vsrow"><span class="lbl">Compatibilité</span><span class="val"><span class="tick">✓</span>Nespresso® Original</span></div>
       </div>
-      <div class="vsvis" role="img" aria-label="Visuel d'une capsule coupée en deux : moitié capsule Cafegraal, moitié capsule aluminium générique">[visuel à fournir<br>capsule coupée en deux<br>moitié Cafegraal / moitié aluminium générique<br>sans marque ni logo]</div>
+      <div class="vsvis" role="img" aria-label="Visuel d'une capsule coupée en deux : moitié capsule Cafegraal compostable, moitié capsule aluminium générique sans marque"><img src="visuels/capsule-coupee-v1.png" alt="Capsule coupée en deux : moitié capsule Cafegraal compostable, moitié capsule aluminium générique sans marque"></div>
       <div class="vscol alu">
         <div class="vshead">Capsule aluminium</div>
         <div class="vsrow"><span class="lbl">Après la tasse</span><span class="val">Au bac de tri</span></div>
@@ -498,7 +500,7 @@ body{padding-bottom:70px}
       <span style="margin-top:12px">Capsules certifiées compostables à domicile, compatibles Nespresso® Original.</span>
       <span>Certifié OK Compost HOME — TÜV Austria</span>
     </div>
-    <div><b>Boutique</b><span>Pack découverte</span><span>Luxor</span><span>Roma</span><span>Amazon</span><span>Tous les cafés</span></div>
+    <div><b>Boutique</b><span>Pack découverte</span><span>Louxor</span><span>Roma</span><span>Amazone</span><span>Tous les cafés</span></div>
     <div><b>Découvrir</b><span>Abonnement</span><span>Comment ça marche</span><span>FAQ</span><span>Preuves &amp; FAQ</span></div>
     <div><b>Aide &amp; pros</b><span>Livraison</span><span>Contact</span><span>Hôtels &amp; pros</span><span>Mentions légales</span><span>CGV</span></div>
   </div>
@@ -512,7 +514,7 @@ body{padding-bottom:70px}
     <ul class="notes">
       <li>Script Avis Garantis à coller dans #avis-garantis-widget (mode CAROUSEL) — la note et le nombre d'avis sont fournis par le widget, rien d'écrit en dur. Les 2 verbatims affichés sont de vrais avis [à valider] ; pas de 3e verbatim pour l'instant.</li>
       <li>Bandeau hôtels : masqué tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder conservé en commentaire HTML).</li>
-      <li>« Entreprise française » (strip réassurance) : mention de Créteil retirée (le siège n'y est pas) — [ville du siège à compléter].</li>
+      <li>« Entreprise française » (strip réassurance) : « basée en région parisienne » — l'adresse exacte du siège n'apparaît PAS sur la home (elle ira aux mentions légales).</li>
       <li>Compatibilité : « sans blocage, sans forcer » retiré — à réintroduire seulement après tests sur plusieurs machines.</li>
       <li>Vidéo 10–15 s en boucle, muette, sous-titrée (capsule → tasse → composteur) [à fournir]. Si créateur rémunéré : mention visible « Publicité » ou « Collaboration commerciale ».</li>
       <li>Livraison : prestataires et délais issus de la FAQ actuelle du site [à revalider — le site mentionne Colissimo, le brief mentionne Mondial Relay / Chronopost Shop2Shop / Colis Privé]. Pack découverte : remboursement éventuel du port en avoir sur la première commande complète [à valider].</li>
@@ -562,16 +564,15 @@ maj();
 <!--
 PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE :
 - [prix pack découverte] — valeur actuelle 26,50 € à confirmer (CTA hero, carte pack, comparatif, calculateur)
-- [prix] des 5 SKU : Luxor, Roma, Amazon, Pompei, Atlantide (décaféiné) + [une ligne d'arôme] et intensité [échelle] de chacun
-- Badges « Best-seller » : au plus deux cafés [à désigner par les ventes réelles] ; « Décaféiné » sur Atlantide ; pas de « N°1 » sans preuve
+- Fiches des 5 cafés REMPLIES depuis la boutique (04/12) : Louxor 6/14 · Roma 10/14 · Amazone 7/14 · Pompei 14/14 · Atlantide (décaféiné) 5/14 — toutes à 3,99 € les 10 [à revalider]. ⚠️ Le « pack découverte » N'EXISTE PAS comme produit sur la boutique → à créer (produit groupé) ou à recâbler les CTA. Louxor en rupture de stock (0) au 04/12. Badges « Best-seller » [à désigner par les ventes réelles] ; pas de « N°1 » sans preuve
 - [prix abonnement] / [prix à l'unité] — valeurs actuelles 23,85 € / 26,50 € à confirmer
 - Livraison : seuils [35] € relais et [45] € domicile, tarifs [5,90] € domicile et [3,90] €/[5,90] € pack découverte, délais [5] jours relais / [3] jours ouvrés domicile [à revalider avec le prestataire actuel], livraison offerte abonnés [à valider]
 - Avis : note et nombre d'avis fournis par le widget Avis Garantis (mode CAROUSEL), rien en dur ; 2 verbatims réels [à valider]
-- « Entreprise française » : ville du siège [à compléter] (Créteil retiré — le siège n'y est pas)
+- « Entreprise française — basée en région parisienne » (strip) : adresse exacte du siège volontairement ABSENTE de la home (elle ira aux mentions légales)
 - Compatibilité : « sans blocage, sans forcer » retiré — à réintroduire seulement après tests sur plusieurs machines
 - FAQ « Conservation ? » : DLUO [1 an — à valider]
 - Footer : pas de n° de certificat — mention « Certifié OK Compost HOME — TÜV Austria » (validé par Sofiane)
-- Visuels : hero pack + capsule, pack 5 tubes, Luxor, Roma, Amazon, Pompei, Atlantide (shooting à planifier) ; tuiles « Pour aller avec » (tasses, machine) ; capsule coupée en deux (moitié Cafegraal / moitié aluminium générique, sans marque ni logo)
+- Visuels : packshots DISPONIBLES (Drive 04-PHOTOS + CDN Shopify, Louxor inclus — tube + capsule) ; capsule coupée en deux GÉNÉRÉE (visuels/capsule-coupee-v1.png, [à valider par Sofiane]) ; tuiles « Pour aller avec » (tasses [pas en vente actuellement], machine [3 modèles en vente : Essenza Mini 99 €, Citiz 189 €, Inissia 90 € rupture])
 - Vidéo 10–15 s boucle/muette/sous-titrée capsule → tasse → composteur (+ mention « Publicité » / « Collaboration commerciale » si créateur rémunéré)
 - Hôtels : bloc logos MASQUÉ tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder en commentaire HTML, défilement façon Capsme)
 - Tuiles « Pour aller avec » : affichées seulement si tasses/machines en vente ; badge « NOUVEAU » seulement si vrai
