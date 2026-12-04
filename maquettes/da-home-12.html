@@ -99,7 +99,8 @@ nav span{white-space:nowrap;cursor:pointer}
 .calc .panel{background:#fff;border-radius:26px;padding:36px;box-shadow:0 18px 40px rgba(11,74,47,.15)}
 .calc label{font-weight:800;font-size:15px;display:block;margin-bottom:12px}
 .calc input[type=range]{width:100%;accent-color:var(--vert);height:34px}
-.calc .capsj{font-weight:900;font-size:32px;color:var(--vert);margin:2px 0 16px}
+.calc .capsj{font-weight:900;font-size:32px;color:var(--vert);margin:2px 0 2px}
+.calc .capsnote{color:var(--mut);font-size:13px;margin:0 0 14px;min-height:17px}
 .calc .big{font-weight:900;font-size:clamp(26px,3.6vw,38px);color:var(--vert);line-height:1.05}
 .calc .q1{font-size:17px;font-weight:700;margin-top:8px}
 .calc .l2{color:var(--mut);font-size:14.5px;margin:14px 0 4px}
@@ -124,6 +125,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .steps .num{width:44px;height:44px;border-radius:50%;background:var(--vert);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .steps .st b{display:block;font-size:15.5px;margin-bottom:6px}
 .steps .st span{font-size:13px;color:var(--mut)}
+.steps .st a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--vert);margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .steps .fnote{text-align:center;font-size:12.5px;color:var(--mut);margin-top:16px}
 .video{margin-top:30px;background:var(--ink);border:2px dashed rgba(255,255,255,.4);border-radius:20px;aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;color:#9db3a6;font-size:13px;text-align:center;padding:20px;font-weight:600}
 /* 10. AVIS — widget Avis Garantis */
@@ -304,19 +306,20 @@ body{padding-bottom:70px}
 <!-- 7. CALCULATEUR — valeur saisie par l'utilisateur uniquement, pas de prix affiché ici -->
 <section class="calc">
   <div class="box">
-    <span class="kick" style="color:var(--vert3)">Le calculateur</span>
-    <h2>Combien de capsules par semaine ?</h2>
-    <p>Déplacez le curseur.</p>
+    <span class="kick" style="color:var(--vert3)">Votre consommation</span>
+    <h2>Votre café du quotidien, ça fait combien de capsules ?</h2>
+    <p>Faites glisser selon votre consommation.</p>
     <div class="panel">
       <label for="caps">Capsules par semaine</label>
-      <div class="capsj" id="capsOut">14</div>
-      <input type="range" id="caps" min="1" max="70" value="14" step="1">
-      <div class="big"><span id="rAn">728</span> capsules par an.</div>
-      <div class="q1">Chacune a une fin. Laquelle voulez-vous ?</div>
-      <div class="l2">Avec Cafegraal, elles peuvent finir au compost plutôt que dans un sac.</div>
-      <div class="l3">Votre capsule aluminium, vous la triez vraiment à chaque fois ?</div>
+      <div class="capsj" id="capsOut">7</div>
+      <div class="capsnote" id="capsNote">une par jour</div>
+      <input type="range" id="caps" min="1" max="70" value="7" step="1">
+      <div class="big"><span id="rAn">364</span> capsules par an.</div>
+      <div class="l2">Autant de capsules qui peuvent finir au composteur.</div>
+      <div class="l3">Rien ne change dans votre machine. Seul le geste de fin change : composteur au lieu de bac de tri.</div>
+      <div class="q1">Et votre capsule aluminium, elle finit toujours dans le bon bac ?</div>
       <div class="cta2">
-        <span class="btn vert">Essayer le pack découverte — [prix pack découverte]</span>
+        <span class="btn vert">Goûter le pack découverte — 5 cafés, [prix pack découverte]</span>
         <span class="lnk">ou voir toute la boutique</span>
       </div>
     </div>
@@ -342,13 +345,13 @@ body{padding-bottom:70px}
 <section class="steps">
   <div class="wrap">
     <span class="kick">Comment ça marche</span>
-    <h2>Rien à changer. Juste la fin.</h2>
+    <h2>Ça marche comme d'habitude. La différence, c'est l'après.</h2>
     <div class="grid">
-      <div class="st"><div class="num">1</div><b>Votre capsule dans votre machine</b><span>Compatible Nespresso® Original — pas Vertuo.</span></div>
-      <div class="st"><div class="num">2</div><b>Votre café, comme d'habitude</b><span>Même machine, même rituel.</span></div>
-      <div class="st"><div class="num">3</div><b>La capsule va au composteur</b><span>Certifiée compostable à domicile (OK Compost HOME).</span></div>
+      <div class="st"><div class="num">1</div><b>Insérez-la dans votre machine</b><span>Compatible Nespresso® Original (pas Vertuo).</span></div>
+      <div class="st"><div class="num">2</div><b>Savourez votre café</b><span>Vous le préparez exactement comme d'habitude.</span></div>
+      <div class="st"><div class="num">3</div><b>Mettez la capsule au composteur</b><span>Certifiée compostable à domicile (OK Compost HOME), pour un composteur domestique.</span><a href="#faq">Pas de composteur ? Voir les consignes</a></div>
     </div>
-    <div class="fnote">Pas de composteur ? Suivez les consignes de tri de votre commune. [texte à valider — ne rien promettre d'autre]</div>
+    <div class="fnote">[texte à valider — ne rien promettre d'autre]</div>
     <div class="video">[VIDÉO 10–15 s EN BOUCLE, MUETTE, SOUS-TITRÉE<br>capsule → tasse → composteur — à fournir]<br><!-- Si créateur rémunéré : mention visible « Publicité » ou « Collaboration commerciale » --></div>
   </div>
 </section>
@@ -381,7 +384,7 @@ body{padding-bottom:70px}
 </div></div>
 
 <!-- 12. FAQ COURTE — 6 questions -->
-<section class="faq">
+<section class="faq" id="faq">
   <div class="wrap">
     <span class="kick">FAQ</span>
     <h2>Les questions qu'on nous pose.</h2>
@@ -432,10 +435,12 @@ body{padding-bottom:70px}
 // 7. CALCULATEUR — capsules/semaine → capsules/an (valeur saisie par l'utilisateur uniquement)
 const caps = document.getElementById('caps');
 const capsOut = document.getElementById('capsOut');
+const capsNote = document.getElementById('capsNote');
 const rAn = document.getElementById('rAn');
 function maj(){
   const n = parseInt(caps.value, 10);
   capsOut.textContent = n;
+  capsNote.textContent = n === 7 ? 'une par jour' : '';
   rAn.textContent = (n * 52).toLocaleString('fr-FR');
 }
 caps.addEventListener('input', maj);
