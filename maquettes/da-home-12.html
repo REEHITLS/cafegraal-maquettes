@@ -46,17 +46,24 @@ nav span{white-space:nowrap;cursor:pointer}
 .hero .badge-g{position:absolute;top:24px;right:24px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:12px;border-radius:99px;padding:8px 18px;letter-spacing:.05em;text-transform:uppercase;max-width:220px;text-align:center;line-height:1.3}
 .hero .packshot{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.55);border-radius:28px;aspect-ratio:4/4.2;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;padding:20px;font-weight:600}
 /* 3. BANDEAU DÉFILANT SOUS LE HERO — un seul bandeau, tous les key benefits */
-.marq{background:var(--ink);padding:14px 0;overflow:hidden;border-bottom:1px solid var(--ink)}
-.marq .track{display:flex;width:max-content;animation:marq 32s linear infinite}
-.marq .it{color:var(--lime);font-weight:700;font-size:13.5px;white-space:nowrap;padding:0 30px;display:flex;align-items:center;gap:10px}
-.marq .it i{font-style:normal;color:var(--jaune);font-size:10px}
+.marq{background:var(--ink);padding:20px 0;overflow:hidden;border-bottom:1px solid var(--ink)}
+.marq .track{display:flex;width:max-content;animation:marq 36s linear infinite}
+.marq .it{color:var(--lime);font-weight:700;font-size:17px;white-space:nowrap;padding:0 34px;display:flex;align-items:center;gap:12px}
+.marq .it i{font-style:normal;font-size:18px}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.marq .track{animation:none}}
 /* (l'ancien double bandeau .bh + .conf est remplacé par le bandeau défilant unique .marq ci-dessus) */
-/* 5. NOS ESSENTIELS — 4 cartes, carrousel mobile */
+/* 4. RÉASSURANCE — strip façon Boku (4 items à icônes, sous le bandeau défilant) */
+.rassur{background:var(--creme);border-bottom:1px solid var(--line)}
+.rassur .wrap{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:24px 20px}
+.rassur .it{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3;text-align:left}
+.rassur .it i{font-style:normal;font-size:21px;flex:none}
+.rassur .it b{display:block;font-size:13.5px;font-weight:800;color:var(--ink)}
+.rassur .it small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+/* 5. NOS ESSENTIELS — 6 cartes (pack + 5 cafés), carrousel mobile */
 .essentiels h2{font-size:clamp(28px,3.6vw,42px)}
 .essentiels .sub2{color:var(--mut);margin:10px 0 32px;max-width:56ch}
-.prods{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:16px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .prod{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
 .prod.hero-p{background:var(--vert3);color:var(--creme);border:none}
 .prod .bdg{position:absolute;top:-12px;left:20px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:6px 14px}
@@ -87,9 +94,12 @@ nav span{white-space:nowrap;cursor:pointer}
 .vsrow .val{font-size:15.5px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
 .vscol.alu .val{font-weight:500;color:#6f6f66}
 .vsrow .tick{color:var(--vert);font-weight:800;flex:none}
+.vsrow .cross{color:#d9534f;font-weight:800;flex:none}
 .vsvis{background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.5);border-radius:22px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;padding:24px;font-weight:600;line-height:1.5}
 .vscta{margin-top:30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .vscta .lnk{color:#fff}
+.vssrc{margin-top:18px;font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.55}
+.vssrc b{color:rgba(255,255,255,.85);font-weight:700}
 /* (l'ancien tableau dense + allégations sourcées est déplacé vers la page « Preuves & FAQ ») */
 /* 7. CALCULATEUR */
 .calc{background:var(--lime)}
@@ -137,11 +147,14 @@ nav span{white-space:nowrap;cursor:pointer}
 .verbat .vb{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;font-size:13.5px;color:var(--mut);font-style:italic}
 .verbat .vb .who{font-style:normal;font-weight:700;color:var(--ink);font-size:12.5px;margin-top:12px}
 .avisnote{text-align:center;font-size:12px;color:var(--mut);margin-top:14px}
-/* 11. HÔTELS & PROS — ligne discrète */
-.b2b{background:#fff;border-top:1px solid var(--line);padding:26px 20px}
-.b2b .wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
-.b2b .logos{display:flex;gap:8px}
-.b2b .lg{width:86px;height:34px;border:1.5px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mut)}
+/* 11. HÔTELS & PROS — preuve sociale, logos en défilement (gros noms, avec accords) */
+.b2b{background:#fff;border-top:1px solid var(--line);padding:34px 0 26px;overflow:hidden}
+.b2b .bhead{text-align:center;font-size:15px;font-weight:800;color:var(--ink);padding:0 20px}
+.b2b .bhead small{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-top:4px}
+.b2b .track{display:flex;width:max-content;animation:marq 40s linear infinite;margin-top:18px}
+.b2b .lg{flex:none;width:118px;height:46px;margin:0 9px;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mut);font-weight:600;text-align:center;padding:4px}
+@media(prefers-reduced-motion:reduce){.b2b .track{animation:none}}
+.b2b .more{text-align:center;margin-top:18px}
 /* 12. FAQ */
 .faq{background:var(--creme)}
 .faq h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
@@ -153,12 +166,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .faq details[open] summary::after{content:'–'}
 .faq details p{padding:0 22px 18px;font-size:14px;color:var(--mut)}
 .faq .more{text-align:center;margin-top:18px;font-size:14.5px}
-/* 13. LIVRAISON — bloc récap */
-.livr{background:#fff;border-top:1px solid var(--line)}
-.livr h2{font-size:clamp(22px,3vw,30px);text-align:center}
-.livr .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-.livr .lv{background:var(--creme);border-radius:16px;padding:20px;font-size:13.5px}
-.livr .lv b{display:block;font-size:14.5px;margin-bottom:6px}
+/* 13. LIVRAISON — bloc dédié SUPPRIMÉ (redistribué : seuils dans la barre d'annonce + bandeau défilant, détails en FAQ, progression dans le panier) */
 /* 14. FOOTER */
 footer{background:var(--ink);color:#9db3a6;padding:56px 20px 110px}
 .fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;max-width:1120px;margin:0 auto;font-size:13.5px}
@@ -183,7 +191,7 @@ nav{display:none}
 .vs{grid-template-columns:1fr}
 .vsvis{order:-1;min-height:160px}
 .vscta .btn{width:100%}
-.abo .avt,.steps .grid,.livr .grid,.verbat{grid-template-columns:1fr}
+.abo .avt,.steps .grid,.verbat{grid-template-columns:1fr}
 .calc .cta2 .btn{width:100%}
 .fcols{grid-template-columns:1fr 1fr}
 section{padding:48px 16px}
@@ -217,30 +225,37 @@ body{padding-bottom:70px}
       <p class="sub">Compatibles Nespresso® Original. Certifiées compostables à domicile (OK Compost HOME). Même machine, même rituel — pas la même fin.</p>
       <div class="cta-row">
         <span class="btn">Essayer le pack découverte — [prix pack découverte]</span>
-        <span class="lnk">Voir toute la boutique</span>
       </div>
     </div>
     <div class="packshot" role="img" aria-label="Visuel du pack découverte Cafegraal et d'une capsule compostable">[VISUEL PRODUIT RÉEL<br>pack découverte + capsule<br>placeholder en attente du shooting]</div>
   </div>
 </section>
 
-<!-- 3. BANDEAU DÉFILANT — un seul bandeau avec tous les key benefits -->
+<!-- 3. BANDEAU DÉFILANT — un seul bandeau avec tous les key benefits, typographie agrandie + flat icons -->
 <div class="marq"><div class="track">
-  <span class="it"><i>●</i>5 cafés délicieux à découvrir</span>
-  <span class="it"><i>●</i>Certifié compostable à domicile (OK Compost HOME)</span>
-  <span class="it"><i>●</i>Compatible Nespresso® Original</span>
-  <span class="it"><i>●</i>9,9/10 sur 24 avis vérifiés</span>
-  <span class="it"><i>●</i>Expédié sous 48 h</span>
-  <span class="it"><i>●</i>Livraison offerte dès [35] € en relais</span>
-  <span class="it"><i>●</i>5 cafés délicieux à découvrir</span>
-  <span class="it"><i>●</i>Certifié compostable à domicile (OK Compost HOME)</span>
-  <span class="it"><i>●</i>Compatible Nespresso® Original</span>
-  <span class="it"><i>●</i>9,9/10 sur 24 avis vérifiés</span>
-  <span class="it"><i>●</i>Expédié sous 48 h</span>
-  <span class="it"><i>●</i>Livraison offerte dès [35] € en relais</span>
+  <span class="it"><i>☕</i>5 cafés délicieux à découvrir</span>
+  <span class="it"><i>🌱</i>Certifié compostable à domicile (OK Compost HOME)</span>
+  <span class="it"><i>⚙️</i>Compatible Nespresso® Original</span>
+  <span class="it"><i>⭐</i>9,9/10 sur 24 avis vérifiés</span>
+  <span class="it"><i>🚚</i>Expédié sous 48 h</span>
+  <span class="it"><i>📦</i>Livraison offerte dès [35] € en relais</span>
+  <span class="it"><i>☕</i>5 cafés délicieux à découvrir</span>
+  <span class="it"><i>🌱</i>Certifié compostable à domicile (OK Compost HOME)</span>
+  <span class="it"><i>⚙️</i>Compatible Nespresso® Original</span>
+  <span class="it"><i>⭐</i>9,9/10 sur 24 avis vérifiés</span>
+  <span class="it"><i>🚚</i>Expédié sous 48 h</span>
+  <span class="it"><i>📦</i>Livraison offerte dès [35] € en relais</span>
 </div></div>
 
-<!-- 5. NOS ESSENTIELS — 4 cartes -->
+<!-- 4. RÉASSURANCE — strip façon Boku : note réelle + TÜV Austria + entreprise française + 48 h -->
+<div class="rassur"><div class="wrap">
+  <span class="it"><i>⭐</i><span><b>9,9/10 — 24 avis vérifiés</b><small>Société des Avis Garantis</small></span></span>
+  <span class="it"><i>🌱</i><span><b>Certifié OK Compost HOME</b><small>TÜV Austria, organisme indépendant</small></span></span>
+  <span class="it"><i>🇫🇷</i><span><b>Entreprise française</b><small>basée à Créteil</small></span></span>
+  <span class="it"><i>🚚</i><span><b>Expédié sous 48 h</b><small>relais et domicile</small></span></span>
+</div></div>
+
+<!-- 5. NOS ESSENTIELS — 6 cartes : le pack découverte + les 5 cafés -->
 <section class="essentiels">
   <div class="wrap">
     <span class="kick" style="color:var(--vert)">Nos essentiels</span>
@@ -276,11 +291,25 @@ body{padding-bottom:70px}
         <div class="pr">[prix] <small>soit [prix/capsule]</small></div>
         <span class="add">Ajout rapide</span>
       </div>
+      <div class="prod">
+        <div class="pv" role="img" aria-label="Visuel du café Pompei">[visuel Pompei]</div>
+        <h3>Pompei</h3>
+        <div class="desc">[intensité / profil]</div>
+        <div class="pr">[prix] <small>soit [prix/capsule]</small></div>
+        <span class="add">Ajout rapide</span>
+      </div>
+      <div class="prod">
+        <div class="pv" role="img" aria-label="Visuel du café Atlantide, décaféiné">[visuel Atlantide]</div>
+        <h3>Atlantide</h3>
+        <div class="desc">Décaféiné · [intensité / profil]</div>
+        <div class="pr">[prix] <small>soit [prix/capsule]</small></div>
+        <span class="add">Ajout rapide</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 6. COMPARATIF — « Et après le café, elle devient quoi, votre capsule ? » (synthétique, neutre, sans chiffres — les sources vont sur la page Preuves & FAQ) -->
+<!-- 6. COMPARATIF — « Et après le café, elle devient quoi, votre capsule ? » (durci : croix rouges + arguments sourcés côté alu, visuel capsule coupée, CTA boutique) -->
 <section class="comp">
   <div class="wrap">
     <span class="kick">Même machine. Pas la même fin.</span>
@@ -296,20 +325,21 @@ body{padding-bottom:70px}
       <div class="vsvis" role="img" aria-label="Visuel d'une capsule coupée en deux : moitié capsule Cafegraal, moitié capsule aluminium générique">[visuel à fournir<br>capsule coupée en deux<br>moitié Cafegraal / moitié aluminium générique<br>sans marque ni logo]</div>
       <div class="vscol alu">
         <div class="vshead">Capsule aluminium</div>
-        <div class="vsrow"><span class="lbl">Après la tasse</span><span class="val">Au bac de tri</span></div>
-        <div class="vsrow"><span class="lbl">Ce qu'elle devient</span><span class="val">Recyclée si bien triée</span></div>
-        <div class="vsrow"><span class="lbl">Le geste</span><span class="val">À trier correctement</span></div>
+        <div class="vsrow"><span class="lbl">Après la tasse</span><span class="val"><span class="cross">✗</span>Au bac de tri…</span></div>
+        <div class="vsrow"><span class="lbl">Ce qu'elle devient</span><span class="val"><span class="cross">✗</span>Trop petite pour le tri : refusée, puis incinérée</span></div>
+        <div class="vsrow"><span class="lbl">Le geste</span><span class="val"><span class="cross">✗</span>Vider, rincer, trier — pour rien</span></div>
         <div class="vsrow"><span class="lbl">Compatibilité</span><span class="val">Nespresso® Original</span></div>
       </div>
     </div>
+    <div class="vssrc"><b>Sources :</b> CITEO, « Petits emballages en métal » (nov. 2024) et Projet Métal (fév. 2026) — les emballages de moins de 30 à 60 mm sont refusés au tri ; Que Choisir (mars 2025). [liens à afficher avant mise en ligne]</div>
     <div class="vscta">
-      <span class="btn">Goûter le pack découverte — 5 cafés, [prix pack découverte]</span>
+      <span class="btn">Découvrir la boutique — 5 cafés + pack découverte</span>
       <span class="lnk">Nos preuves et sources →</span>
     </div>
   </div>
 </section>
 
-<!-- 7. CALCULATEUR — valeur saisie par l'utilisateur uniquement, pas de prix affiché ici -->
+<!-- 7. CALCULATEUR — consommation réelle → capsules/an + déchets évités en passant à Cafegraal -->
 <section class="calc">
   <div class="box">
     <span class="kick" style="color:var(--vert3)">Votre consommation</span>
@@ -321,12 +351,11 @@ body{padding-bottom:70px}
       <div class="capsnote" id="capsNote">une par jour</div>
       <input type="range" id="caps" min="1" max="70" value="7" step="1">
       <div class="big"><span id="rAn">364</span> capsules par an.</div>
-      <div class="l2">Autant de capsules qui peuvent finir au composteur.</div>
-      <div class="l3">Rien ne change dans votre machine. Seul le geste de fin change : composteur au lieu de bac de tri.</div>
+      <div class="l2">En aluminium, ça fait <b><span id="rG">473</span> g</b> de déchets chaque année — l'équivalent de <b><span id="rCan">34</span> canettes</b>.</div>
+      <div class="l3">Un seul geste change : le composteur.</div>
       <div class="q1">Et votre capsule aluminium, elle finit toujours dans le bon bac ?</div>
       <div class="cta2">
-        <span class="btn vert">Goûter le pack découverte — 5 cafés, [prix pack découverte]</span>
-        <span class="lnk">ou voir toute la boutique</span>
+        <span class="btn vert">Découvrir la boutique</span>
       </div>
     </div>
   </div>
@@ -369,8 +398,8 @@ body{padding-bottom:70px}
     <h2>Ils l'ont essayé.</h2>
     <div class="wdg">
       <div id="avis-garantis-widget"></div>
-      <!-- coller ici le script Avis garantis -->
-      [WIDGET AVIS GARANTIS — conteneur prêt, script à coller]<br>Note réelle au 04/12 : 9,9/10 sur 24 avis publiés (> 20 → moyenne affichée). Verbatims réels ci-dessous en repli si le script n'est pas chargé.
+      <!-- coller ici le script Avis garantis — mode CAROUSEL -->
+      [WIDGET AVIS GARANTIS EN CAROUSEL — conteneur prêt, script à coller]<br>Note réelle au 04/12 : 9,9/10 sur 24 avis publiés (> 20 → moyenne affichée). Verbatims réels ci-dessous en repli si le script n'est pas chargé.
     </div>
     <div class="verbat">
       <div class="vb">« Livraison conforme aux délais annoncés, café de qualité avec indication de la "force" qui est cohérente. »<div class="who">Marc C. · achat vérifié (14/11/2026)</div></div>
@@ -381,43 +410,35 @@ body{padding-bottom:70px}
   </div>
 </section>
 
-<!-- 11. HÔTELS & PROS — ligne discrète en bas de page -->
-<div class="b2b"><div class="wrap">
-  <span>Choisi par des hôtels</span>
-  <span class="logos"><span class="lg">[logo]</span><span class="lg">[logo]</span><span class="lg">[logo]</span></span>
-  <span>[logos à fournir, avec l'accord de chaque hôtel]</span>
-  <span class="lnk">Hôtels &amp; pros →</span>
-</div></div>
+<!-- 11. HÔTELS & PROS — preuve sociale : gros hôtels en défilement (façon Capsme) -->
+<div class="b2b">
+  <div class="bhead">Choisi par des hôtels<small>[gros noms à confirmer — logos à fournir, avec l'accord écrit de chaque hôtel]</small></div>
+  <div class="track">
+    <span class="lg">[logo hôtel 1]</span><span class="lg">[logo hôtel 2]</span><span class="lg">[logo hôtel 3]</span><span class="lg">[logo hôtel 4]</span><span class="lg">[logo hôtel 5]</span><span class="lg">[logo hôtel 6]</span>
+    <span class="lg">[logo hôtel 1]</span><span class="lg">[logo hôtel 2]</span><span class="lg">[logo hôtel 3]</span><span class="lg">[logo hôtel 4]</span><span class="lg">[logo hôtel 5]</span><span class="lg">[logo hôtel 6]</span>
+  </div>
+  <div class="more"><span class="lnk">Hôtels &amp; pros →</span></div>
+</div>
 
-<!-- 12. FAQ COURTE — 6 questions -->
+<!-- 12. FAQ COURTE — 6 questions bâties sur la FAQ existante du site (faqfull), reformulées selon la doctrine -->
 <section class="faq" id="faq">
   <div class="wrap">
     <span class="kick">FAQ</span>
     <h2>Les questions qu'on nous pose.</h2>
     <div class="acc">
-      <details><summary>Quelles machines ?</summary><p>Nos capsules sont compatibles avec les machines Nespresso® Original uniquement. Elles ne sont pas compatibles avec les machines Vertuo.</p></details>
-      <details><summary>Comment composter ma capsule ?</summary><p>Après votre café, la capsule part au composteur : elle est certifiée compostable à domicile (OK Compost HOME, TÜV Austria). Le détail complet est sur la page « Preuves &amp; FAQ ».</p></details>
+      <details><summary>Quelles machines ?</summary><p>Nos capsules sont compatibles avec les machines Nespresso® Original uniquement — sans blocage, sans forcer au retrait. Elles ne sont pas compatibles avec les machines Vertuo.</p></details>
+      <details><summary>Comment composter ma capsule ?</summary><p>Après votre café, la capsule part au composteur : elle est certifiée compostable à domicile (OK Compost HOME, TÜV Austria). Elle se décompose entièrement dans un composteur domestique, à température ambiante. Le détail complet est sur la page « Preuves &amp; FAQ ».</p></details>
+      <details><summary>Vos capsules sont-elles certifiées ?</summary><p>Oui. La certification OK Compost HOME est délivrée par TÜV Austria, un organisme indépendant qui atteste de la compostabilité à domicile de nos capsules.</p></details>
       <details><summary>Et si je n'ai pas de composteur ?</summary><p>Suivez les consignes de tri de votre commune. [texte à valider — ne rien promettre d'autre]</p></details>
-      <details><summary>Combien de temps se conserve-t-elle ?</summary><p>[durée de conservation]</p></details>
-      <details><summary>Livraison et retours ?</summary><p>Point relais gratuit dès [35] €, domicile gratuit dès [45] € (sinon [5,90] €). Pack découverte : port [3,90] € en relais, [5,90] € à domicile [à valider : remboursement éventuel en avoir sur la première commande complète]. Expédition sous 48 h, délais [délai relais] en relais / [délai domicile] à domicile.</p></details>
+      <details><summary>Livraison et retours ?</summary><p>Expédition sous 48 h. Point relais : offert dès [35] €, réception en [5] jours. Domicile : offert dès [45] € (sinon [5,90] €), réception en [3] jours ouvrés. Pack découverte : port [3,90] € en relais, [5,90] € à domicile [à valider : remboursement éventuel en avoir sur la première commande complète]. Abonnés : livraison offerte [à valider].</p></details>
       <details><summary>Garantie ?</summary><p>[durée de garantie]</p></details>
     </div>
     <div class="more"><span class="lnk">Voir la page « Preuves &amp; FAQ » →</span> — matière, certification, compostage : tout le détail, avec les sources.</div>
   </div>
 </section>
 
-<!-- 13. LIVRAISON — récap (à reprendre : barre d'annonce, fiches, panier, FAQ) -->
-<section class="livr">
-  <div class="wrap">
-    <h2>Livraison, en clair.</h2>
-    <div class="grid">
-      <div class="lv"><b>Point relais</b>Mondial Relay / Chronopost Shop2Shop — gratuit dès [35] €. Délai [délai relais]. Expédition sous 48 h.</div>
-      <div class="lv"><b>Domicile</b>Colis Privé — gratuit dès [45] €, sinon [5,90] €. Délai [délai domicile]. Expédition sous 48 h.</div>
-      <div class="lv"><b>Pack découverte &amp; abonnés</b>Pack : port [3,90] € relais / [5,90] € domicile [à valider : avoir sur première commande complète]. Abonnés : livraison offerte [à valider].</div>
-    </div>
-    <!-- Panier : barre de progression « Plus que X € pour la livraison offerte » + suggestion de produit juste en dessous — à implémenter dans le panier -->
-  </div>
-</section>
+<!-- (ancienne section « Livraison, en clair. » supprimée : seuils déjà dans la barre d'annonce et le bandeau défilant, détails déplacés dans la FAQ « Livraison et retours », progression livraison offerte à implémenter dans le panier) -->
+<!-- Panier : barre de progression « Plus que X € pour la livraison offerte » + suggestion de produit juste en dessous — à implémenter dans le panier -->
 
 <!-- 14. PIED DE PAGE -->
 <footer>
@@ -425,7 +446,7 @@ body{padding-bottom:70px}
     <div>
       <div class="flogo">cafegraal<i>.</i></div>
       <span style="margin-top:12px">Capsules certifiées compostables à domicile, compatibles Nespresso® Original.</span>
-      <span>Certificat OK Compost HOME : [n° certificat]</span>
+      <span>Certifié OK Compost HOME — TÜV Austria</span>
     </div>
     <div><b>Boutique</b><span>Pack découverte</span><span>Luxor</span><span>Roma</span><span>Amazon</span><span>Tous les cafés</span></div>
     <div><b>Découvrir</b><span>Abonnement</span><span>Comment ça marche</span><span>FAQ</span><span>Preuves &amp; FAQ</span></div>
@@ -434,20 +455,26 @@ body{padding-bottom:70px}
   <div class="legal">Nespresso® est une marque appartenant à un tiers. Cafegraal n'est ni affilié ni approuvé par Nespresso.<br>© Cafegraal — Mentions légales · CGV · Confidentialité</div>
 </footer>
 
-<!-- 15. MOBILE : barre sticky avec le CTA principal -->
-<div class="stickybuy"><span>Pack découverte</span><span class="btn">Essayer le pack — [prix]</span></div>
+<!-- 15. MOBILE : barre sticky avec le CTA principal — renvoie vers la boutique -->
+<div class="stickybuy"><span>5 cafés + pack</span><span class="btn">Découvrir la boutique</span></div>
 
 <script>
-// 7. CALCULATEUR — capsules/semaine → capsules/an (valeur saisie par l'utilisateur uniquement)
+// 7. CALCULATEUR — capsules/semaine → capsules/an + grammes d'alu évités (hypothèse 1,3 g/capsule [à sourcer]) + équivalent canettes (14 g/canette [à sourcer])
 const caps = document.getElementById('caps');
 const capsOut = document.getElementById('capsOut');
 const capsNote = document.getElementById('capsNote');
 const rAn = document.getElementById('rAn');
+const rG = document.getElementById('rG');
+const rCan = document.getElementById('rCan');
 function maj(){
   const n = parseInt(caps.value, 10);
+  const an = n * 52;
   capsOut.textContent = n;
   capsNote.textContent = n === 7 ? 'une par jour' : '';
-  rAn.textContent = (n * 52).toLocaleString('fr-FR');
+  rAn.textContent = an.toLocaleString('fr-FR');
+  const g = Math.round(an * 1.3);
+  rG.textContent = g >= 1000 ? (g / 1000).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' kg' : g.toLocaleString('fr-FR') + ' g';
+  rCan.textContent = Math.max(1, Math.round(g / 14)).toLocaleString('fr-FR');
 }
 caps.addEventListener('input', maj);
 maj();
@@ -456,22 +483,24 @@ maj();
 </html>
 <!--
 PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE (brief §16) :
-- [prix pack découverte] — valeur actuelle 26,50 € à confirmer (CTA hero, calculateur, sticky mobile)
-- [prix] + [prix/capsule] des SKU Luxor, Roma, Amazon
+- [prix pack découverte] — valeur actuelle 26,50 € à confirmer (CTA hero, carte pack)
+- [prix] + [prix/capsule] des 5 SKU : Luxor, Roma, Amazon, Pompei, Atlantide (décaféiné) + [intensité / profil] de chacun
 - [prix abonnement] / [prix à l'unité] — valeurs actuelles 23,85 € / 26,50 € à confirmer
-- Livraison : seuils [35] € relais et [45] € domicile, tarifs [5,90] € domicile et [3,90] €/[5,90] € pack découverte [à valider, dont l'avoir éventuel sur première commande complète], délais [délai relais] / [délai domicile], livraison offerte abonnés [à valider]
-- Avis : note RÉELLE intégrée (9,9/10, 24 avis — > 20, pastille affichée) ; script Avis garantis à coller dans #avis-garantis-widget ; 2 verbatims réels intégrés (Marc C., Patricia C.), 1 à compléter
-- Catalogue 5 cafés : Luxor, Roma, Amazon, Pompei, Atlantide (décaféiné) — la home n'en montre que 3 (best-sellers) + pack, selon le brief
-- [durée de conservation] et [durée de garantie] (FAQ)
-- [n° certificat] OK Compost HOME (footer)
-- [intensité / profil] des 3 SKU
-- Visuels : hero pack + capsule, pack 5 cafés, Luxor, Roma, Amazon (shooting à planifier)
+- Livraison : seuils [35] € relais et [45] € domicile, tarifs [5,90] € domicile et [3,90] €/[5,90] € pack découverte [à valider, dont l'avoir éventuel sur première commande complète], délais [5] jours relais / [3] jours ouvrés domicile (issus de la FAQ actuelle du site, à revalider avec le prestataire actuel — le site mentionne Colissimo, le brief mentionne Mondial Relay / Chronopost Shop2Shop / Colis Privé), livraison offerte abonnés [à valider]
+- Avis : note RÉELLE intégrée (9,9/10, 24 avis — > 20, pastille affichée) ; script Avis garantis à coller dans #avis-garantis-widget (mode CAROUSEL) ; 2 verbatims réels intégrés (Marc C., Patricia C.), 1 à compléter
+- Catalogue 5 cafés AFFICHÉ sur la home : Pack découverte + Luxor, Roma, Amazon, Pompei, Atlantide (décaféiné)
+- [durée de garantie] (FAQ)
+- Footer : pas de n° de certificat — mention « Certifié OK Compost HOME — TÜV Austria » (validé par Sofiane)
+- Calculateur : équivalents déchets = hypothèse 1,3 g d'alu/capsule [à sourcer] et 14 g/canette [à sourcer] — à afficher avec une source avant mise en ligne
+- Visuels : hero pack + capsule, pack 5 cafés, Luxor, Roma, Amazon, Pompei, Atlantide (shooting à planifier)
 - Vidéo 10–15 s boucle/muette/sous-titrée capsule → tasse → composteur (+ mention « Publicité » / « Collaboration commerciale » si créateur rémunéré)
-- Logos hôtels [à fournir, avec l'accord de chaque hôtel]
+- Logos hôtels : GROS NOMS à confirmer [à fournir, avec l'accord écrit de chaque hôtel] — bandeau en défilement façon Capsme
 - Texte « consignes de la commune » (sans composteur) [à valider — ne rien promettre d'autre]
-- Page « Preuves & FAQ » à créer (matière, certification, compostage détaillé)
+- Page « Preuves & FAQ » à créer (matière, certification, compostage détaillé, délai de décomposition 24–26 semaines issu du site actuel, origines des cafés)
 - Panier : barre de progression « Plus que X € pour la livraison offerte » + suggestion produit
-- Comparatif : volontairement synthétique et neutre sur la home (4 lignes, sans chiffres ni sources) — les allégations sourcées (CITEO nov. 2024 + fév. 2026, Que Choisir mars 2025, Les Échos août 2015, IFOP/ELISE 2023, European Aluminium Association) vont sur la page « Preuves & FAQ », après vérification. Point de vigilance : l'alu va au bac jaune partout en France depuis le 01/01/2026 — ne pas affirmer qu'il n'est pas recyclé
+- Comparatif DURCI (demande Sofiane) : croix rouges côté aluminium + arguments sourcés (CITEO « Petits emballages en métal » nov. 2024 + Projet Métal fév. 2026 — refus de tri des emballages < 30–60 mm ; Que Choisir mars 2025). Les autres allégations (Les Échos août 2015, IFOP/ELISE 2023, European Aluminium Association 95 %) restent pour la page « Preuves & FAQ ». [liens des sources à afficher avant mise en ligne] Point de vigilance : l'alu va au bac jaune partout en France depuis le 01/01/2026 — les formulations choisies (« refusée, puis incinérée », « pour rien ») visent le refus de tri, pas le recyclage en général — ne jamais affirmer que l'aluminium n'est pas recyclé
 - Visuel comparatif : capsule coupée en deux (moitié Cafegraal / moitié aluminium générique, sans marque ni logo) [visuel à fournir]
-RAPPEL RÈGLES : mots interdits « biodégradable », « respectueux de l'environnement », « 0 plastique », « zéro plastique », « EN 13432 » — aucun chiffre hors prix et calculateur — colonne aluminium factuelle et grise, sans croix rouge ni connotation négative — ne jamais évoquer le matériau sur la home — pas de marque nommée dans le comparatif.
+- CTA : renvoient vers la boutique (demande Sofiane), sauf le hero qui garde le pack découverte en action unique
+- Accessoires (machines, tasses sérigraphiées) : NON affichés sur la home — pas assez de gamme pour une catégorie dédiée ; à placer en cross-sell / page boutique si pertinent
+RAPPEL RÈGLES : mots interdits « biodégradable », « respectueux de l'environnement », « 0 plastique », « zéro plastique », « EN 13432 » — comparatif durci avec croix rouges côté aluminium (demande explicite Sofiane, supplante l'ancienne règle « colonne neutre sans croix ») — ne jamais évoquer le matériau sur la home — pas de marque nommée dans le comparatif.
 -->
