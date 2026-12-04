@@ -45,17 +45,14 @@ nav span{white-space:nowrap;cursor:pointer}
 .hero .cta-row .lnk{color:#fff}
 .hero .badge-g{position:absolute;top:24px;right:24px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:12px;border-radius:99px;padding:8px 18px;letter-spacing:.05em;text-transform:uppercase;max-width:220px;text-align:center;line-height:1.3}
 .hero .packshot{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.55);border-radius:28px;aspect-ratio:4/4.2;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;padding:20px;font-weight:600}
-/* 3. BANDEAU SOUS LE HERO — 4 items icônes, défilant sur mobile */
-.bh{background:#fff;border-bottom:1px solid var(--line);padding:0}
-.bh .track{display:flex;gap:0;max-width:1120px;margin:0 auto}
-.bh .it{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 12px;font-size:13px;font-weight:700;white-space:nowrap;border-right:1px solid var(--line)}
-.bh .it:last-child{border-right:none}
-.bh .it .ic{width:34px;height:34px;border-radius:50%;background:var(--creme);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
-/* 4. BANDEAU CONFIANCE — pastilles façon Boku */
-.conf{background:var(--ink);padding:14px 20px}
-.conf .track{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:1120px;margin:0 auto}
-.conf .pl{background:transparent;border:1.5px solid var(--lime);color:var(--lime);border-radius:99px;padding:9px 18px;font-size:12.5px;font-weight:700;white-space:nowrap}
-.conf .pl b{color:var(--jaune)}
+/* 3. BANDEAU DÉFILANT SOUS LE HERO — un seul bandeau, tous les key benefits */
+.marq{background:var(--ink);padding:14px 0;overflow:hidden;border-bottom:1px solid var(--ink)}
+.marq .track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq .it{color:var(--lime);font-weight:700;font-size:13.5px;white-space:nowrap;padding:0 30px;display:flex;align-items:center;gap:10px}
+.marq .it i{font-style:normal;color:var(--jaune);font-size:10px}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq .track{animation:none}}
+/* (l'ancien double bandeau .bh + .conf est remplacé par le bandeau défilant unique .marq ci-dessus) */
 /* 5. NOS ESSENTIELS — 4 cartes, carrousel mobile */
 .essentiels h2{font-size:clamp(28px,3.6vw,42px)}
 .essentiels .sub2{color:var(--mut);margin:10px 0 32px;max-width:56ch}
@@ -175,10 +172,7 @@ nav{display:none}
 .hero .in{grid-template-columns:1fr;padding:52px 20px 60px}
 .hero .packshot{max-width:320px;margin:0 auto}
 .hero .badge-g{position:static;display:inline-block;margin:0 0 18px}
-/* bandeau sous hero : défilant sur mobile */
-.bh{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.bh .track{width:max-content}
-.bh .it{border-right:1px solid var(--line);padding:14px 18px}
+/* bandeau défilant : pas de style mobile spécifique, l'animation suffit */
 /* essentiels : carrousel horizontal avec aperçu carte suivante */
 .prods{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:8px}
 .prod{flex:0 0 78%;scroll-snap-align:start}
@@ -208,8 +202,8 @@ body{padding-bottom:70px}
   <div class="hdr-r"><span class="pill solid">Panier · 0</span></div>
 </header>
 
-<!-- 4. BANDEAU CONFIANCE — pastille avis : à afficher UNIQUEMENT si le widget renvoie plus de 20 avis, sinon la retirer -->
-<div class="trustline"><span class="st">★★★★★</span> <b>[note]</b> sur [N] avis vérifiés</div>
+<!-- 4. BANDEAU CONFIANCE — pastille avis RÉELLE : 9,9/10 sur 24 avis (> 20, donc affichée) -->
+<div class="trustline"><span class="st">★★★★★</span> <b>9,9/10</b> sur 24 avis vérifiés — Société des Avis Garantis</div>
 
 <!-- 2. HERO -->
 <section class="hero">
@@ -227,20 +221,20 @@ body{padding-bottom:70px}
   </div>
 </section>
 
-<!-- 3. BANDEAU SOUS LE HERO — 4 items, défilant sur mobile -->
-<div class="bh"><div class="track">
-  <div class="it"><span class="ic">✓</span>Compatible Nespresso® Original</div>
-  <div class="it"><span class="ic">☕</span>5 cafés à découvrir</div>
-  <div class="it"><span class="ic">🌱</span>Certifié compostable à domicile (OK Compost HOME)</div>
-  <div class="it"><span class="ic">⚡</span>Expédié sous 48 h</div>
-</div></div>
-
-<!-- 4. BANDEAU CONFIANCE — pastilles façon Boku -->
-<div class="conf"><div class="track">
-  <span class="pl">Avis vérifiés <b>[note]</b> <!-- afficher uniquement si > 20 avis, sinon retirer cette pastille --></span>
-  <span class="pl">Compatible Nespresso® Original</span>
-  <span class="pl">Certifié OK Compost HOME (TÜV Austria)</span>
-  <span class="pl">Livraison offerte dès <b>[35]</b> € en relais</span>
+<!-- 3. BANDEAU DÉFILANT — un seul bandeau avec tous les key benefits -->
+<div class="marq"><div class="track">
+  <span class="it"><i>●</i>5 cafés délicieux à découvrir</span>
+  <span class="it"><i>●</i>Certifié compostable à domicile (OK Compost HOME)</span>
+  <span class="it"><i>●</i>Compatible Nespresso® Original</span>
+  <span class="it"><i>●</i>9,9/10 sur 24 avis vérifiés</span>
+  <span class="it"><i>●</i>Expédié sous 48 h</span>
+  <span class="it"><i>●</i>Livraison offerte dès [35] € en relais</span>
+  <span class="it"><i>●</i>5 cafés délicieux à découvrir</span>
+  <span class="it"><i>●</i>Certifié compostable à domicile (OK Compost HOME)</span>
+  <span class="it"><i>●</i>Compatible Nespresso® Original</span>
+  <span class="it"><i>●</i>9,9/10 sur 24 avis vérifiés</span>
+  <span class="it"><i>●</i>Expédié sous 48 h</span>
+  <span class="it"><i>●</i>Livraison offerte dès [35] € en relais</span>
 </div></div>
 
 <!-- 5. NOS ESSENTIELS — 4 cartes -->
@@ -364,14 +358,14 @@ body{padding-bottom:70px}
     <div class="wdg">
       <div id="avis-garantis-widget"></div>
       <!-- coller ici le script Avis garantis -->
-      [WIDGET AVIS GARANTIS — conteneur prêt, script à coller]<br>Si le widget renvoie moins de 20 avis : ne pas afficher de moyenne, montrer 3 verbatims réels ci-dessous.
+      [WIDGET AVIS GARANTIS — conteneur prêt, script à coller]<br>Note réelle au 04/12 : 9,9/10 sur 24 avis publiés (> 20 → moyenne affichée). Verbatims réels ci-dessous en repli si le script n'est pas chargé.
     </div>
     <div class="verbat">
-      <div class="vb">« [Verbatim réel 1 — à fournir] »<div class="who">[Prénom] · achat vérifié</div></div>
-      <div class="vb">« [Verbatim réel 2 — à fournir] »<div class="who">[Prénom] · achat vérifié</div></div>
+      <div class="vb">« Livraison conforme aux délais annoncés, café de qualité avec indication de la "force" qui est cohérente. »<div class="who">Marc C. · achat vérifié (14/11/2026)</div></div>
+      <div class="vb">« Très bien »<div class="who">Patricia C. · achat vérifié (11/11/2026)</div></div>
       <div class="vb">« [Verbatim réel 3 — à fournir] »<div class="who">[Prénom] · achat vérifié</div></div>
     </div>
-    <div class="avisnote">Aucune note ni témoignage inventé — les verbatims ne s'affichent qu'une fois réels.</div>
+    <div class="avisnote">Verbatims réels issus de la page Société des Avis Garantis — le 3e sera complété à l'intégration du widget.</div>
   </div>
 </section>
 
@@ -454,8 +448,8 @@ PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE (brief §16) :
 - [prix] + [prix/capsule] des SKU Luxor, Roma, Amazon
 - [prix abonnement] / [prix à l'unité] — valeurs actuelles 23,85 € / 26,50 € à confirmer
 - Livraison : seuils [35] € relais et [45] € domicile, tarifs [5,90] € domicile et [3,90] €/[5,90] € pack découverte [à valider, dont l'avoir éventuel sur première commande complète], délais [délai relais] / [délai domicile], livraison offerte abonnés [à valider]
-- [note] et [N] avis — pastille confiance affichée uniquement si > 20 avis (widget)
-- Script Avis garantis à coller dans #avis-garantis-widget + 3 verbatims réels de repli
+- Avis : note RÉELLE intégrée (9,9/10, 24 avis — > 20, pastille affichée) ; script Avis garantis à coller dans #avis-garantis-widget ; 2 verbatims réels intégrés (Marc C., Patricia C.), 1 à compléter
+- Catalogue 5 cafés : Luxor, Roma, Amazon, Pompei, Atlantide (décaféiné) — la home n'en montre que 3 (best-sellers) + pack, selon le brief
 - [durée de conservation] et [durée de garantie] (FAQ)
 - [n° certificat] OK Compost HOME (footer)
 - [intensité / profil] des 3 SKU
