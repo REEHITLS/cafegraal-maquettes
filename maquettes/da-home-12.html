@@ -72,7 +72,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .prod .pr small{font-size:12px;font-weight:500;color:var(--mut)}
 .prod.hero-p .pr small{color:rgba(255,255,255,.6)}
 .prod .add{margin-top:auto;background:var(--jaune);color:var(--ink);text-align:center;font-weight:800;font-size:15px;border-radius:14px;padding:14px;min-height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-/* 6. COMPARATIF — « Et après le café, elle devient quoi, votre capsule ? » */
+/* 6. FACE À FACE — « Et après le café, elle devient quoi, votre capsule ? » */
 .comp{background:var(--vert);color:#fff}
 .comp .kick{color:var(--lime)}
 .comp h2{font-size:clamp(26px,3.6vw,40px);max-width:22ch}
@@ -87,6 +87,10 @@ nav span{white-space:nowrap;cursor:pointer}
 .ctable .row.head .cell.cg{color:var(--lime)}
 .ctable .cell.cg{font-weight:600}
 .ctable .cell .tick{color:var(--vert);font-weight:800}
+.ctable .cell .ko{color:#c0392b;font-weight:700}
+.ctable .row.korow .cell{background:#fdf3ef}
+.ctable .row.korow .cell.lbl{background:#faf0e6}
+.srcs{color:rgba(255,255,255,.75);font-size:11.5px;line-height:1.7;margin-top:16px;max-width:70ch}
 /* 7. CALCULATEUR */
 .calc{background:var(--lime)}
 .calc .box{max-width:720px;margin:0 auto;text-align:center}
@@ -277,21 +281,23 @@ body{padding-bottom:70px}
   </div>
 </section>
 
-<!-- 6. ET APRÈS LE CAFÉ, ELLE DEVIENT QUOI, VOTRE CAPSULE ? — aucun chiffre, ton positif -->
+<!-- 6. FACE À FACE — « Et après le café, elle devient quoi, votre capsule ? » (allégations sourcées) -->
 <section class="comp">
   <div class="wrap">
     <span class="kick">Même machine. Pas la même fin.</span>
     <h2>Et après le café, elle devient quoi, votre capsule ?</h2>
-    <div class="band">Aluminium : à trier. Cafegraal : à composter.</div>
+    <div class="band">Bac jaune ne veut pas dire recyclé : trop petite, elle part avec les refus de tri.</div>
     <div class="ctable">
       <div class="row head"><div class="cell lbl"></div><div class="cell cg">Cafegraal</div><div class="cell">Capsule aluminium</div></div>
-      <div class="row"><div class="cell lbl">Matière</div><div class="cell cg">Matière compostable</div><div class="cell">Aluminium</div></div>
-      <div class="row"><div class="cell lbl">Après la tasse</div><div class="cell cg">Au composteur</div><div class="cell">À vider puis à trier (bac jaune)</div></div>
-      <div class="row"><div class="cell lbl">Ce qu'elle devient</div><div class="cell cg">Elle se composte chez vous</div><div class="cell">Recyclée si bien triée</div></div>
-      <div class="row"><div class="cell lbl">Certification</div><div class="cell cg"><span class="tick">✓</span> OK Compost HOME (TÜV Austria)</div><div class="cell">Selon la filière de tri</div></div>
+      <div class="row"><div class="cell lbl">Matière</div><div class="cell cg">Matière compostable certifiée</div><div class="cell">Aluminium — l'un des matériaux les plus énergivores à produire (le recycler évite jusqu'à 95 % de l'énergie de l'aluminium neuf — source : European Aluminium Association [lien à afficher])</div></div>
+      <div class="row"><div class="cell lbl">Après la tasse</div><div class="cell cg">Au composteur, chez vous</div><div class="cell">À vider, à trier… puis à espérer : moins de 30–60 mm, elle part directement avec les refus de tri (CITEO)</div></div>
+      <div class="row korow"><div class="cell lbl">Elle passe le tri ?</div><div class="cell cg"><span class="tick">✓</span> Pas de tri à passer : direct au compost</div><div class="cell"><span class="ko">✗</span> Même dans un centre de tri équipé, on ne capte qu'environ la moitié des petits aluminiums (CITEO, Projet Métal)</div></div>
+      <div class="row korow"><div class="cell lbl">Ce qu'elle devient</div><div class="cell cg">Elle se composte chez vous, certifié OK Compost HOME</div><div class="cell"><span class="ko">✗</span> Recyclée seulement si votre centre de tri est équipé — 65 centres, couvrant 65 % de la population (Projet Métal, 2025) — ou si vous la rapportez vous-même en point de collecte. Sinon : incinérée.</div></div>
+      <div class="row"><div class="cell lbl">Certification</div><div class="cell cg"><span class="tick">✓</span> OK Compost HOME (TÜV Austria)</div><div class="cell">Aucune — tout dépend de votre commune, de votre centre de tri et de votre trajet</div></div>
       <div class="row"><div class="cell lbl">Compatibilité</div><div class="cell cg">Nespresso® Original</div><div class="cell">Nespresso® Original</div></div>
       <div class="row"><div class="cell lbl">Prix par capsule</div><div class="cell cg">[prix/capsule]</div><div class="cell">Selon la marque</div></div>
     </div>
+    <div class="srcs">Sources : CITEO, « Petits emballages en métal : mieux les capter, mieux les recycler » (nov. 2024) ; CITEO, « Petits emballages : comment mieux les trier et les recycler ? » (fév. 2026) ; Que Choisir, « Recyclabilité des capsules et dosettes de café » (mars 2025) ; Les Échos, « Nespresso France veut recycler 50 % de ses capsules en 2025 » (août 2015) ; IFOP via ELISE (2023). [Liens à afficher avant mise en ligne.]</div>
   </div>
 </section>
 
@@ -454,5 +460,6 @@ PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE (brief §16) :
 - Texte « consignes de la commune » (sans composteur) [à valider — ne rien promettre d'autre]
 - Page « Preuves & FAQ » à créer (matière, certification, compostage détaillé)
 - Panier : barre de progression « Plus que X € pour la livraison offerte » + suggestion produit
-RAPPEL RÈGLES : mots interdits « biodégradable », « respectueux de l'environnement », « 0 plastique », « zéro plastique », « EN 13432 » — aucun chiffre hors prix et calculateur — ne jamais évoquer le matériau sur la home — pas de marque nommée dans le comparatif.
+- Comparatif : liens des sources à afficher (CITEO nov. 2024 + fév. 2026, Que Choisir mars 2025, Les Échos août 2015, IFOP/ELISE 2023, European Aluminium Association pour les 95 % d'énergie)
+RAPPEL RÈGLES : mots interdits « biodégradable », « respectueux de l'environnement », « 0 plastique », « zéro plastique », « EN 13432 » — aucun chiffre hors prix, calculateur et allégations sourcées du face à face — ne jamais évoquer le matériau sur la home — pas de marque nommée dans le comparatif.
 -->
