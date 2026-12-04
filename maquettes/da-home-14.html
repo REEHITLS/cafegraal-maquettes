@@ -51,7 +51,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .marq .it{color:var(--lime);font-weight:700;font-size:17px;white-space:nowrap;padding:0 34px;display:flex;align-items:center;gap:12px}
 .marq .it i{font-style:normal;font-size:18px}
 @keyframes marq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marq .track{animation:none}}
+@media(prefers-reduced-motion:reduce){.marq .track{animation:none}.scene .capshape{animation:none}}
 /* 4. RÉASSURANCE — strip SUPPRIMÉ à la demande de Sofiane (04/12) ; styles conservés au cas où il serait réintroduit */
 .rassur{background:var(--creme);border-bottom:1px solid var(--line)}
 .rassur .wrap{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:24px 20px}
@@ -124,15 +124,14 @@ nav span{white-space:nowrap;cursor:pointer}
 .scene.alu{background:#f2f2ef;color:#6f6f66}
 .scene.cg{background:#e9f6ec;color:var(--vert3)}
 .scene .slbl{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
-.scene .icons{display:flex;flex-wrap:wrap;gap:3px;min-height:60px;font-size:10px;line-height:1;letter-spacing:1px}
-.scene .icons i{font-style:normal;animation:pop .22s ease backwards}
-.scene.alu .icons i{color:#a3a39a}
-.scene.cg .icons i{color:var(--vert)}
-.scene .icons b{font-size:12px;animation:pop .22s ease backwards}
-@keyframes pop{from{transform:scale(.3);opacity:0}}
+.scene svg{display:block;width:100%;height:auto;margin:4px auto 0}
+.capshape{animation:drop .35s cubic-bezier(.3,.7,.4,1) backwards}
+@keyframes drop{from{transform:translateY(-90px);opacity:0}}
+.plant-st{display:none}
+.plant-st.on{display:block}
+.calc .q2{font-size:15.5px;font-weight:700;color:var(--vert3);margin:14px 0 2px;text-align:center}
 .scene .cap{font-weight:800;font-size:14.5px;margin-top:10px}
 .scene .cap5{font-size:13px;font-weight:600;margin-top:2px;opacity:.85}
-.scene .bin{margin:2px auto 12px;width:74px;height:74px;border:2px dashed var(--vert);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--vert3);text-align:center;padding:6px;font-weight:600}
 /* Bascule Aujourd'hui / Demain — mobile uniquement */
 .switch{display:none;margin:18px auto 0;gap:6px;background:rgba(11,74,47,.08);border-radius:99px;padding:4px}
 .switch button{border:none;background:transparent;color:var(--vert3);font-weight:800;font-size:13.5px;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;font-family:inherit}
@@ -416,7 +415,7 @@ section{padding:48px 16px}
   </div>
 </section>
 
-<!-- 7. CALCULATEUR V14 — curseur 1–21 (défaut 7), deux scènes côte à côte sur desktop (alu grise / Cafegraal verte avec illustration composteur), bascule Aujourd'hui/Demain sur mobile ; plafond 150 icônes puis « + » ; arithmétique uniquement, aucune statistique extérieure -->
+<!-- 7. CALCULATEUR V14 — curseur 1–21 (défaut 7), question « Chaque tasse laisse une capsule… », deux scènes SVG côte à côte sur desktop (tas gris qui grossit / composteur avec plante symbolique en 4 étapes : graine → pousse → tige → petit arbre, SANS équivalence chiffrée), bascule Aujourd'hui/Demain sur mobile ; plafond 150 icônes puis « + » ; animations désactivées si prefers-reduced-motion ; arithmétique uniquement, aucune statistique extérieure -->
 <section class="calc">
   <div class="box">
     <span class="kick" style="color:var(--vert3)">Votre consommation</span>
@@ -427,6 +426,7 @@ section{padding:48px 16px}
       <div class="capsj" id="capsOut">7</div>
       <div class="capsnote" id="capsNote">une par jour — soit 364 par an</div>
       <input type="range" id="caps" min="1" max="21" value="7" step="1" data-track="calc_slider">
+      <div class="q2">Chaque tasse laisse une capsule. Que doit-elle devenir ?</div>
       <div class="swrow"><div class="switch" role="tablist" aria-label="Choisir la scène">
         <button type="button" class="on" data-scene="alu" role="tab" aria-selected="true">Aujourd'hui</button>
         <button type="button" data-scene="cg" role="tab" aria-selected="false">Demain</button>
@@ -434,14 +434,28 @@ section{padding:48px 16px}
       <div class="scenes">
         <div class="scene alu on" id="sceneAlu">
           <div class="slbl">Aujourd'hui, avec l'aluminium</div>
-          <div class="icons" id="pileAlu" aria-hidden="true"></div>
+          <svg id="svgAlu" viewBox="0 0 300 150" aria-hidden="true">
+            <line x1="20" y1="140" x2="280" y2="140" stroke="#c9c9c0" stroke-width="2"/>
+            <g id="pileAlu"></g>
+            <text id="plusAlu" x="150" y="40" text-anchor="middle" font-weight="800" font-size="14" fill="#6f6f66"></text>
+          </svg>
           <div class="cap"><span id="nAlu">364</span> capsules à trier par an.</div>
           <div class="cap5">Sur 5 ans : <span id="nAlu5">1 820</span> capsules.</div>
         </div>
         <div class="scene cg" id="sceneCg">
           <div class="slbl">Demain, avec Cafegraal</div>
-          <div class="bin">[illustration<br>composteur<br>à fournir]</div>
-          <div class="icons" id="pileCg" aria-hidden="true"></div>
+          <svg id="svgCg" viewBox="0 0 300 200" aria-hidden="true">
+            <!-- Plante symbolique : 4 étapes selon la position du curseur (graine, petite pousse, tige, petit arbre). AUCUN texte ni chiffre ne relie un nombre de capsules à la plante (brief V14 §2). -->
+            <g class="plant-st on" id="pl0"><path d="M138 118 Q150 108 162 118 Z" fill="#8a6a45"/><ellipse cx="150" cy="112" rx="3.2" ry="2.6" fill="#6b4f2f"/></g>
+            <g class="plant-st" id="pl1"><path d="M150 118 V100" stroke="#0e7a4a" stroke-width="3" stroke-linecap="round"/><ellipse cx="141" cy="102" rx="9" ry="4" fill="#0e7a4a" transform="rotate(-25 141 102)"/><ellipse cx="159" cy="102" rx="9" ry="4" fill="#0e7a4a" transform="rotate(25 159 102)"/></g>
+            <g class="plant-st" id="pl2"><path d="M150 118 V82" stroke="#0e7a4a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="140" cy="96" rx="10" ry="4.5" fill="#0e7a4a" transform="rotate(-25 140 96)"/><ellipse cx="160" cy="96" rx="10" ry="4.5" fill="#0e7a4a" transform="rotate(25 160 96)"/><ellipse cx="141" cy="85" rx="9" ry="4" fill="#0e7a4a" transform="rotate(-25 141 85)"/><ellipse cx="159" cy="85" rx="9" ry="4" fill="#0e7a4a" transform="rotate(25 159 85)"/></g>
+            <g class="plant-st" id="pl3"><path d="M150 118 V78" stroke="#7a5a34" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="64" r="16" fill="#0e7a4a"/><circle cx="136" cy="73" r="10" fill="#0e7a4a"/><circle cx="164" cy="73" r="10" fill="#0e7a4a"/><circle cx="144" cy="60" r="4" fill="#c8f06a"/></g>
+            <clipPath id="binClip"><path d="M84 120 L91 176 L209 176 L216 120 Z"/></clipPath>
+            <g clip-path="url(#binClip)"><g id="pileCg"></g></g>
+            <text id="plusCg" x="150" y="132" text-anchor="middle" font-weight="800" font-size="14" fill="#0b4a2f"></text>
+            <path d="M78 118 L86 180 L214 180 L222 118 Z" fill="none" stroke="#0b4a2f" stroke-width="3"/>
+            <line x1="40" y1="183" x2="260" y2="183" stroke="#bfe6cc" stroke-width="2"/>
+          </svg>
           <div class="cap"><span id="nCg">364</span> capsules au composteur par an.</div>
           <div class="cap5">Sur 5 ans : <span id="nCg5">1 820</span> capsules.</div>
         </div>
@@ -549,7 +563,7 @@ section{padding:48px 16px}
 <!-- 15. MOBILE : barre sticky SUPPRIMÉE (brief V14 §6 — « ligne isolée 5 cafés + pack » retirée) -->
 
 <script>
-// 7. CALCULATEUR V14 — capsules/semaine (1–21, défaut 7) → capsules/an ; deux scènes qui se remplissent (plafond 150 icônes, puis « + ») ; bascule Aujourd'hui / Demain sur mobile
+// 7. CALCULATEUR V14 — capsules/semaine (1–21, défaut 7) → capsules/an ; scènes SVG : tas gris qui grossit (alu) / capsules vertes dans le composteur avec plante par étapes (graine → pousse → tige → petit arbre) ; plafond 150 icônes puis « + » ; bascule Aujourd'hui / Demain sur mobile ; animations désactivées si prefers-reduced-motion
 const caps = document.getElementById('caps');
 const capsOut = document.getElementById('capsOut');
 const capsNote = document.getElementById('capsNote');
@@ -559,14 +573,37 @@ const nAlu5 = document.getElementById('nAlu5');
 const nCg5 = document.getElementById('nCg5');
 const pileAlu = document.getElementById('pileAlu');
 const pileCg = document.getElementById('pileCg');
-function renderPile(el, n){
+const plusAlu = document.getElementById('plusAlu');
+const plusCg = document.getElementById('plusCg');
+// Emplacements précalculés : pyramide (alu) et pile dans le composteur (cg)
+function slots(counts, baseY, spacing, cx){
+  const s = [];
+  counts.forEach(function(c, r){
+    const x0 = cx - (c - 1) * spacing / 2;
+    for(let i = 0; i < c; i++) s.push([x0 + i * spacing, baseY - r * 9]);
+  });
+  return s;
+}
+const SLOTS_ALU = slots([22,21,20,19,18,17,16,15,14], 136, 11, 150);
+const SLOTS_CG = slots([12,12,12,12,12,12,12,12,12,12,12,12,12], 172, 11, 150);
+function renderPile(gEl, plusEl, slotsArr, n, fill, stroke){
   const max = 150;
   const k = Math.min(n, max);
   let s = '';
-  for(let i = 0; i < k; i++) s += '<i style="animation-delay:' + (Math.min(i, 40) * 8) + 'ms">●</i>';
-  if(n > max) s += '<b>+' + (n - max).toLocaleString('fr-FR') + '</b>';
-  el.innerHTML = s;
+  for(let i = 0; i < k; i++){
+    s += '<ellipse class="capshape" cx="' + slotsArr[i][0] + '" cy="' + slotsArr[i][1] + '" rx="7" ry="4.2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1" style="animation-delay:' + (Math.min(i, 30) * 18) + 'ms"/>';
+  }
+  gEl.innerHTML = s;
+  if(n > max){
+    plusEl.textContent = '+' + (n - max).toLocaleString('fr-FR');
+    if(gEl === pileAlu) plusEl.setAttribute('y', slotsArr[k - 1][1] - 12);
+  } else {
+    plusEl.textContent = '';
+  }
 }
+// Plante symbolique : 4 étapes selon la position du curseur (aucune équivalence chiffrée, brief V14 §2)
+const PLANT_STAGES = ['pl0','pl1','pl2','pl3'];
+function plantStage(n){ return n <= 5 ? 'pl0' : n <= 10 ? 'pl1' : n <= 15 ? 'pl2' : 'pl3'; }
 function maj(){
   const n = parseInt(caps.value, 10);
   const an = n * 52;
@@ -576,8 +613,10 @@ function maj(){
   nCg.textContent = an.toLocaleString('fr-FR');
   nAlu5.textContent = (an * 5).toLocaleString('fr-FR');
   nCg5.textContent = (an * 5).toLocaleString('fr-FR');
-  renderPile(pileAlu, an);
-  renderPile(pileCg, an);
+  renderPile(pileAlu, plusAlu, SLOTS_ALU, an, '#b9b9b0', '#9a9a90');
+  renderPile(pileCg, plusCg, SLOTS_CG, an, '#0e7a4a', '#0a5c39');
+  const stage = plantStage(n);
+  PLANT_STAGES.forEach(function(id){ document.getElementById(id).classList.toggle('on', id === stage); });
 }
 caps.addEventListener('input', maj);
 maj();
