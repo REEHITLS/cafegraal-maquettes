@@ -85,28 +85,27 @@ nav span{white-space:nowrap;cursor:pointer}
 .tile .tp{width:88px;height:88px;flex:none;background:var(--creme);border:1px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--mut);text-align:center;padding:6px}
 .tile b{display:block;font-size:15.5px;margin-bottom:2px}
 .tile span{font-size:13px;color:var(--mut)}
-/* 6. FACE À FACE — « Et après le café, elle devient quoi, votre capsule ? » */
-.comp{background:var(--vert);color:#fff}
+/* 6. FACE À FACE EN BANDEAU — arguments de part et d'autre de la capsule, à même le fond vert (façon Grind) */
+.comp{background:var(--vert);color:#fff;text-align:center}
 .comp .kick{color:var(--lime)}
-.comp h2{font-size:clamp(26px,3.6vw,40px);max-width:22ch}
-.comp .sub2{color:rgba(255,255,255,.85);margin:10px 0 8px;font-size:17px}
-/* Comparatif synthétique — 4 lignes, colonne alu grise neutre SANS croix ni chiffre (brief V13) */
-.vs{display:grid;grid-template-columns:1fr .85fr 1fr;gap:20px;margin-top:30px;align-items:stretch}
-.vscol{background:#fff;color:var(--ink);border-radius:22px;padding:26px}
-.vscol .vshead{font-weight:900;font-size:17px;margin-bottom:14px}
-.vscol.cg .vshead{color:var(--vert)}
-.vscol.alu{background:#f2f2ef;color:#7a7a72}
-.vsrow{padding:13px 0;border-bottom:1px solid var(--line)}
-.vscol.alu .vsrow{border-bottom-color:#e3e3de}
+.comp h2{font-size:clamp(26px,3.6vw,40px);max-width:24ch;margin:0 auto}
+.comp .sub2{color:rgba(255,255,255,.85);margin:10px auto 8px;font-size:17px}
+/* Comparatif synthétique — 4 lignes de chaque côté, capsule détourée au centre ; colonne alu neutre SANS croix ni chiffre (brief V13) */
+.vs{display:grid;grid-template-columns:1fr minmax(230px,320px) 1fr;gap:32px;margin-top:38px;align-items:center;text-align:left}
+.vscol .vshead{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+.vscol.cg .vshead{color:var(--lime);text-align:right}
+.vscol.alu .vshead{color:rgba(255,255,255,.55)}
+.vsrow{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22)}
 .vsrow:last-child{border-bottom:none}
-.vsrow .lbl{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:4px}
+.vscol.cg .vsrow{text-align:right}
+.vsrow .lbl{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-bottom:4px}
 .vsrow .val{font-size:15.5px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
-.vscol.alu .val{font-weight:500;color:#6f6f66}
-.vsrow .tick{color:var(--vert);font-weight:800;flex:none}
-.vsvis{background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.5);border-radius:22px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;padding:24px;font-weight:600;line-height:1.5;overflow:hidden}
-.vsvis img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
-.vsvis:has(img){padding:10px;border-style:solid}
-.vscta{margin-top:30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.vscol.cg .val{justify-content:flex-end}
+.vscol.alu .val{font-weight:500;color:rgba(255,255,255,.62)}
+.vsrow .tick{color:var(--lime);font-weight:800;flex:none}
+.vsvis{display:flex;align-items:center;justify-content:center}
+.vsvis img{width:100%;max-width:320px;height:auto;display:block;filter:drop-shadow(0 20px 32px rgba(0,0,0,.3))}
+.vscta{margin-top:34px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
 .vscta .lnk{color:#fff}
 /* 7. CALCULATEUR — capsules/an + deux piles qui se remplissent (pas de statistique) */
 .calc{background:var(--lime)}
@@ -204,9 +203,13 @@ nav{display:none}
 .prods{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:14px 2px 8px}
 .prod{flex:0 0 62%;scroll-snap-align:start}
 .pouraller .grid{grid-template-columns:1fr}
-/* comparatif : cartes empilées, visuel au-dessus, CTA pleine largeur */
-.vs{grid-template-columns:1fr}
-.vsvis{order:-1;min-height:160px}
+/* comparatif en bandeau : empilé, capsule au-dessus, lignes alignées à gauche, CTA pleine largeur */
+.vs{grid-template-columns:1fr;gap:22px;margin-top:28px}
+.vsvis{order:-1}
+.vsvis img{max-width:220px;margin:0 auto}
+.vscol.cg .vshead{text-align:left}
+.vscol.cg .vsrow{text-align:left}
+.vscol.cg .val{justify-content:flex-start}
 .vscta .btn{width:100%}
 .abo .avt,.steps .grid,.verbat{grid-template-columns:1fr}
 .calc .cta2 .btn{width:100%}
@@ -356,7 +359,7 @@ body{padding-bottom:70px}
   </div>
 </section>
 
-<!-- 6. COMPARATIF — 4 lignes, colonne alu grise neutre, aucune croix, aucun chiffre (brief V13) -->
+<!-- 6. COMPARATIF EN BANDEAU — arguments à gauche (Cafegraal, ✓ lime) et à droite (aluminium, neutre), capsule détourée au centre, à même le fond vert ; aucune croix, aucun chiffre (brief V13) -->
 <section class="comp">
   <div class="wrap">
     <span class="kick">Même machine. Pas la même fin.</span>
@@ -369,7 +372,7 @@ body{padding-bottom:70px}
         <div class="vsrow"><span class="lbl">Le geste</span><span class="val"><span class="tick">✓</span>Un seul : le composteur</span></div>
         <div class="vsrow"><span class="lbl">Compatibilité</span><span class="val"><span class="tick">✓</span>Nespresso® Original</span></div>
       </div>
-      <div class="vsvis" role="img" aria-label="Visuel d'une capsule coupée en deux : moitié capsule Cafegraal compostable, moitié capsule aluminium générique sans marque"><img src="visuels/capsule-coupee-v3.png" alt="Capsule coupée en deux : moitié capsule Cafegraal compostable, moitié capsule aluminium générique sans marque"></div>
+      <div class="vsvis"><img src="visuels/capsule-coupee-v3-transparent.png" alt="Capsule coupée en deux : moitié capsule Cafegraal compostable, moitié capsule aluminium générique sans marque"></div>
       <div class="vscol alu">
         <div class="vshead">Capsule aluminium</div>
         <div class="vsrow"><span class="lbl">Après la tasse</span><span class="val">Au bac de tri</span></div>
@@ -572,7 +575,7 @@ PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE :
 - Compatibilité : « sans blocage, sans forcer » retiré — à réintroduire seulement après tests sur plusieurs machines
 - FAQ « Conservation ? » : DLUO [1 an — à valider]
 - Footer : pas de n° de certificat — mention « Certifié OK Compost HOME — TÜV Austria » (validé par Sofiane)
-- Visuels : packshots DISPONIBLES (Drive 04-PHOTOS + CDN Shopify, Louxor inclus — tube + capsule) ; capsule coupée en deux GÉNÉRÉE (visuels/capsule-coupee-v3.png, moitié marron façon Louxor jointe à l'alu, style Grind validé par Sofiane) ; tuiles « Pour aller avec » (tasses [pas en vente actuellement], machine [3 modèles en vente : Essenza Mini 99 €, Citiz 189 €, Inissia 90 € rupture])
+- Visuels : packshots DISPONIBLES (Drive 04-PHOTOS + CDN Shopify, Louxor inclus — tube + capsule) ; capsule coupée en deux GÉNÉRÉE (visuels/capsule-coupee-v3.png + visuels/capsule-coupee-v3-transparent.png utilisée dans le bandeau comparatif, moitié marron façon Louxor jointe à l'alu, style Grind validé par Sofiane) ; tuiles « Pour aller avec » (tasses [pas en vente actuellement], machine [3 modèles en vente : Essenza Mini 99 €, Citiz 189 €, Inissia 90 € rupture])
 - Vidéo 10–15 s boucle/muette/sous-titrée capsule → tasse → composteur (+ mention « Publicité » / « Collaboration commerciale » si créateur rémunéré)
 - Hôtels : bloc logos MASQUÉ tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder en commentaire HTML, défilement façon Capsme)
 - Tuiles « Pour aller avec » : affichées seulement si tasses/machines en vente ; badge « NOUVEAU » seulement si vrai
