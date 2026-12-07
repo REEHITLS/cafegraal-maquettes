@@ -84,6 +84,14 @@ nav span{white-space:nowrap;cursor:pointer}
 .prod .pr{font-weight:900;font-size:19px;margin-top:2px}
 .prod .upr{font-size:11.5px;color:var(--mut);font-weight:500}
 .prod .add{margin-top:auto;background:var(--jaune);color:var(--ink);text-align:center;font-weight:800;font-size:14px;border-radius:12px;padding:12px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.intbar{display:flex;gap:2px;margin:2px 0 0}
+.intbar b{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.intbar b.on{background:var(--vert2)}
+.shipbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.shipbar .sb-t{margin-bottom:8px}
+.shipbar .sb-track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.shipbar .sb-track i{display:block;height:100%;background:var(--vert2);border-radius:4px}
+.shipbar .sb-s{margin-top:8px;font-size:12px;font-weight:600;color:var(--mut)}
 .legende-intens{font-size:12px;color:var(--mut);font-weight:600;margin:-4px 0 14px}
 .pouraller{margin-top:32px}
 .pouraller .pa-t{font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
@@ -291,7 +299,7 @@ section{padding:48px 16px}
       <h1>Le même café. <em>Une capsule qui se composte.</em></h1>
       <p class="sub">Compatibles Nespresso® Original. Vous préparez votre café comme d'habitude. Ensuite, la capsule va au composteur.</p>
       <div class="cta-row">
-        <span class="btn" data-track="hero_cta">Essayer le pack découverte — XX,XX €</span>
+        <span class="btn" data-track="hero_cta">Essayer le pack découverte — 19,95 €</span>
         <span class="lnk">Voir tous les cafés</span>
       </div>
       <div class="proof"><span class="st">★★★★★</span> 9,9/10 · 24 avis vérifiés</div>
@@ -344,8 +352,8 @@ section{padding:48px 16px}
         <span class="bdg">Idéal pour commencer</span>
         <h3>Pack découverte — 5 cafés</h3>
         <div class="ph">Goûtez toute la gamme avant de choisir votre préféré.</div>
-        <div class="garanties">Livraison offerte dès 35 € en relais.<br>Satisfait ou remboursé 30 jours, sans renvoi du café.</div>
-        <div class="pr">XX,XX €</div>
+        <div class="garanties">Livraison offerte dès 39 € en point relais.<br>Satisfait ou remboursé 30 jours, sans renvoi du café.</div>
+        <div class="pr">19,95 €</div>
         <span class="btn">Ajouter au panier</span>
       </div>
     </div>
@@ -357,7 +365,7 @@ section{padding:48px 16px}
         <div class="pv" role="img" aria-label="Visuel du café Louxor">[visuel Louxor]</div>
         <h3>Louxor</h3>
         <div class="desc">Tout en douceur — bio &amp; équitable</div>
-        <div class="intens">6/14</div>
+        <div class="intbar" role="img" aria-label="Intensité 6 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="intens">6/14</div>
         <div class="pr">3,99 € les 10</div>
         <div class="upr">soit environ 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
@@ -367,7 +375,7 @@ section{padding:48px 16px}
         <div class="pv" role="img" aria-label="Visuel du café Roma">[visuel Roma]</div>
         <h3>Roma</h3>
         <div class="desc">Puissant, peu amer</div>
-        <div class="intens">10/14</div>
+        <div class="intbar" role="img" aria-label="Intensité 10 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b></div><div class="intens">10/14</div>
         <div class="pr">3,99 € les 10</div>
         <div class="upr">soit environ 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
@@ -376,7 +384,7 @@ section{padding:48px 16px}
         <div class="pv" role="img" aria-label="Visuel du café Amazone">[visuel Amazone]</div>
         <h3>Amazone</h3>
         <div class="desc">Lungo fruité et rond</div>
-        <div class="intens">7/14</div>
+        <div class="intbar" role="img" aria-label="Intensité 7 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="intens">7/14</div>
         <div class="pr">3,99 € les 10</div>
         <div class="upr">soit environ 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
@@ -385,7 +393,7 @@ section{padding:48px 16px}
         <div class="pv" role="img" aria-label="Visuel du café Pompei">[visuel Pompei]</div>
         <h3>Pompei</h3>
         <div class="desc">Le plus corsé, façon italienne</div>
-        <div class="intens">14/14</div>
+        <div class="intbar" role="img" aria-label="Intensité 14 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div><div class="intens">14/14</div>
         <div class="pr">3,99 € les 10</div>
         <div class="upr">soit environ 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
@@ -395,7 +403,7 @@ section{padding:48px 16px}
         <div class="pv" role="img" aria-label="Visuel du café Atlantide, décaféiné">[visuel Atlantide]</div>
         <h3>Atlantide</h3>
         <div class="desc">Décaféiné, finement acidulé</div>
-        <div class="intens">5/14</div>
+        <div class="intbar" role="img" aria-label="Intensité 5 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="intens">5/14</div>
         <div class="pr">3,99 € les 10</div>
         <div class="upr">soit environ 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
@@ -471,7 +479,7 @@ section{padding:48px 16px}
       </div>
     </div>
     <div class="vscta">
-      <span class="btn">Goûter le pack découverte — 5 cafés, XX,XX €</span>
+      <span class="btn">Goûter le pack découverte — 5 cafés, 19,95 €</span>
       <span class="lnk">Voir tous les cafés</span>
       <span class="lnk">Nos preuves et sources →</span>
     </div>
@@ -516,7 +524,7 @@ section{padding:48px 16px}
       </div>
       <div class="q1">Votre consommation ne change pas. Seule la fin de la capsule change.</div>
       <div class="cta2">
-        <span class="btn vert">Goûter le pack découverte — 5 cafés, XX,XX €</span>
+        <span class="btn vert">Goûter le pack découverte — 5 cafés, 19,95 €</span>
         <span class="lnk">ou voir tous les cafés</span>
       </div>
     </div>
@@ -533,7 +541,7 @@ section{padding:48px 16px}
       <div class="av"><b>Nous livrons</b>Livraison offerte, à votre rythme.</div>
       <div class="av"><b>Vous gardez la main</b>Modifiez, mettez en pause ou arrêtez à tout moment.</div>
     </div>
-    <div class="prix"><span><b>-XX %</b> sur chaque commande dès XX tubes</span></div>
+    <div class="prix"><span><b>-5 %</b> sur chaque commande dès 8 tubes (un carton, un seul café)</span><span>Livraison offerte, en point relais comme à domicile.</span></div>
     <span class="btn">Choisir mon café</span>
   </div>
 </section>
@@ -556,9 +564,9 @@ section{padding:48px 16px}
       <details><summary>Comment composter ma capsule ?</summary><p>Après votre café, la capsule part au composteur. Certifiée compostable à domicile (OK Compost HOME, TÜV Austria). Le détail complet est sur la page « Preuves &amp; FAQ ».</p></details>
       <details><summary>Vos capsules sont-elles certifiées ?</summary><p>Oui. La certification OK Compost HOME est délivrée par TÜV Austria, un organisme indépendant qui atteste de la compostabilité à domicile de nos capsules.</p></details>
       <details><summary>Et si je n'ai pas de composteur ?</summary><p>Suivez les consignes de tri de votre commune.</p></details>
-      <details><summary>Comment fonctionne l'abonnement ?</summary><p>Vous choisissez vos cafés et la fréquence de livraison. La livraison est offerte [à valider]. Vous pouvez modifier, mettre en pause ou arrêter à tout moment.</p></details>
+      <details><summary>Comment fonctionne l'abonnement ?</summary><p>Vous choisissez vos cafés et la fréquence de livraison. À partir de 8 tubes : -5 % sur chaque commande et livraison offerte, en point relais comme à domicile. Vous pouvez modifier, mettre en pause ou arrêter à tout moment.</p></details>
       <details><summary>Quelle est la garantie ?</summary><p>Satisfait ou remboursé 30 jours, sans renvoi du café. Contactez-nous, on vous rembourse.</p></details>
-      <details><summary>Livraison et retours ?</summary><p>Expédition sous 48 h. Point relais : offert dès 35 €, réception en [5] jours. Domicile : offert dès 45 € (sinon 5,90 €), réception en [3] jours ouvrés. Pack découverte : port 3,90 € en relais, 5,90 € à domicile. Abonnés : livraison offerte [à valider].</p></details>
+      <details><summary>Livraison et retours ?</summary><p>Expédition sous 48 h. Point relais : 2,00 € TTC, offerte dès 39 €. Domicile : 4,00 € TTC, offerte dès 45 €. Ces règles s'appliquent à tous les produits, pack découverte compris. Abonnés : livraison offerte dès 8 tubes, en point relais comme à domicile. Les frais de livraison sont affichés dès le panier, avant le paiement.</p></details>
       <details><summary>Conservation ?</summary><p>DLUO [1 an — à valider] : la date de durabilité est indiquée sur chaque tube.</p></details>
     </div>
     <div class="more"><span class="lnk">Voir la page « Preuves &amp; FAQ » →</span></div>
@@ -566,7 +574,19 @@ section{padding:48px 16px}
 </section>
 
 <!-- (section « Livraison, en clair. » supprimée : seuils déjà dans la barre d'annonce et le bandeau défilant, détails dans la FAQ « Livraison et retours », progression livraison offerte à implémenter dans le panier) -->
-<!-- Panier : barre de progression « Plus que X € pour la livraison offerte » + suggestion de produit juste en dessous — à implémenter dans le panier -->
+<!-- PANIER / MINI-PANIER — BARRE DE PROGRESSION LIVRAISON OFFERTE (brief 07/12 §2) — snippet prêt pour l'intégration ; styles .shipbar dans le CSS.
+     Calcul en direct sur le total TTC du panier, trois états :
+     - total < 39 € : « Plus que X € pour la livraison offerte en point relais », barre remplie à total/39, sous-texte « Point relais : offerte dès 39 € · Domicile : offerte dès 45 € »
+     - 39 € ≤ total < 45 € : « Livraison offerte en point relais » + « Plus que X € pour la livraison offerte à domicile », barre remplie à (total − 39) / 6
+     - total ≥ 45 € : « Livraison offerte en point relais et à domicile », barre pleine
+     Les frais (2,00 € relais / 4,00 € domicile) sont visibles dès le panier, avant la page de paiement.
+     Exemple d'état 1 (total 31,90 €) :
+     <div class="shipbar" role="progressbar" aria-valuemin="0" aria-valuemax="39" aria-valuenow="31.90" aria-label="Progression vers la livraison offerte">
+       <div class="sb-t">Plus que 7,10 € pour la livraison offerte en point relais</div>
+       <div class="sb-track"><i style="width:81.8%"></i></div>
+       <div class="sb-s">Point relais : offerte dès 39 € · Domicile : offerte dès 45 €</div>
+     </div>
+     + suggestion de produit juste en dessous pour atteindre le franco -->
 
 <!-- 12. POURQUOI ON A CRÉÉ CAFEGRAAL -->
 <section class="pourquoi">
@@ -589,7 +609,7 @@ section{padding:48px 16px}
 <section class="endcta">
   <div class="wrap">
     <h2>Prêt à changer la fin de votre capsule ?</h2>
-    <span class="btn">Goûter le pack découverte — 5 cafés, XX,XX €</span>
+    <span class="btn">Goûter le pack découverte — 5 cafés, 19,95 €</span>
     <div class="gara">Satisfait ou remboursé 30 jours, sans renvoi du café.</div>
   </div>
 </section>
@@ -619,7 +639,7 @@ section{padding:48px 16px}
   <details>
     <summary>Notes de maquette (équipe — à retirer avant mise en ligne)</summary>
     <ul class="notes">
-      <li><b>Valeurs à valider</b> : prix pack découverte « XX,XX € » (à rendre cohérent avec 5 tubes à 3,99 € ≈ 20 € ; ne pas conserver 26,50 €) ; abonnement « -XX % dès XX tubes » [montant de la remise et seuil à valider ; valeurs actuelles 23,85 € / 26,50 € en référence] ; délais livraison [5] jours relais / [3] jours ouvrés domicile [à revalider] ; DLUO 1 an [à valider] ; livraison offerte abonnés [à valider].</li>
+      <li><b>Valeurs confirmées (brief 07/12)</b> : livraison — relais 2,00 € TTC, offerte dès 39 € ; domicile 4,00 € TTC, offerte dès 45 € ; mêmes règles pour le pack découverte (aucune exception). Pack découverte : 19,95 €. Abonnement : -5 % et livraison offerte (relais et domicile) dès 8 tubes. <b>Reste à valider</b> : délais de livraison (relais / domicile) ; DLUO 1 an. <b>⚠️ Signalé à Sofiane</b> : la barre d'annonce et le bandeau défilant mentionnent encore « 35 € » (non modifiés, consigne « ne pas toucher au bandeau du haut ») — à harmoniser vers 39 € sur son accord.</li>
       <li>Script Avis Garantis à coller dans #avis-garantis-widget (mode CAROUSEL) — la note et le nombre d'avis sont fournis par le widget, rien d'écrit en dur. Verbatim supprimé faute d'avis réel parlant du goût ou de la capsule (brief V15 §4) : sélectionner un tel avis dans le widget à l'intégration.</li>
       <li>Visuels du calculateur générés par IA (3 variantes par côté, fondu 1–7 / 8–14 / 15–21), mention « Visuel d'illustration » conservée sur chaque photo, WebP ≤ 150 Ko, chargement différé, texte alternatif descriptif. Interdits respectés : pas de marque, pas de texte, pas de visage, pas de capsule qui se décompose. Prompts conservés en commentaire HTML en bas de fichier (repli si régénération nécessaire).</li>
       <li>Bandeau hôtels : masqué tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder conservé en commentaire HTML).</li>
@@ -631,6 +651,7 @@ section{padding:48px 16px}
       <li>Livraison : transporteurs retenus [Mondial Relay / Chronopost Shop2Shop en relais, Colis Privé à domicile — à confirmer] (V14 §5 — « Colissimo » à ne plus utiliser). Pack découverte : remboursement éventuel du port en avoir sur la première commande complète [à valider].</li>
       <li>Tuiles « Pour aller avec » : affichées seulement si tasses et machines sont bien en vente ; badge « NOUVEAU » seulement si c'est vrai.</li>
       <li>Badges « Best-seller » : au plus deux cafés [à désigner par les ventes réelles] — pas de « N°1 » sans preuve.</li>
+      <li>Barres d'intensité (brief 07/12 §5) : échelle existante /14 conservée, barre fine de 14 graduations sous le nom de chaque café + valeur chiffrée ; intensités issues des fiches boutique (Louxor 6, Roma 10, Amazone 7, Pompei 14, Atlantide 5) — aucun café sans intensité. À répliquer sur les pages produit et liste produits à l'intégration.</li>
     </ul>
   </details>
 </div>
@@ -704,10 +725,10 @@ document.querySelectorAll('[data-track]').forEach(function(el){
 
 <!--
 PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE :
-- Prix pack découverte : affiché « XX,XX € » partout (hero, carte pack, comparatif, calculateur, CTA de fin) tant qu'il n'est pas cohérent avec 5 tubes × 3,99 € ≈ 20 € (ne pas conserver 26,50 €) (V15 — placeholders)
-- Abonnement : « -XX % sur chaque commande dès XX tubes » [montant et seuil à valider ; valeurs actuelles 23,85 € / 26,50 € en référence] (V15 §8)
+- Prix pack découverte : 19,95 € CONFIRMÉ (brief 07/12 §3) — affiché partout (hero, carte pack, comparatif, calculateur, CTA de fin) ; mêmes règles de livraison que les autres produits, aucune exception
+- Abonnement CONFIRMÉ (brief 07/12 §4) : -5 % et livraison offerte en relais et à domicile dès 8 tubes (un carton, un seul café)
 - Fiches des 5 cafés REMPLIES depuis la boutique (04/12) : Louxor 6/14 · Roma 10/14 · Amazone 7/14 · Pompei 14/14 · Atlantide (décaféiné) 5/14 — toutes à 3,99 € les 10 [à revalider]. Descriptions V15 : Roma « Puissant, peu amer », Atlantide « Décaféiné, finement acidulé » (« sans solvant » retiré). ⚠️ Le « pack découverte » N'EXISTE PAS comme produit sur la boutique → à créer (produit groupé) ou à recâbler les CTA. Louxor en rupture de stock (0) au 04/12. Badges « Best-seller » [à désigner par les ventes réelles] ; pas de « N°1 » sans preuve
-- Livraison : valeurs décidées affichées sans crochets (V15) : offerte dès 35 € relais / 45 € domicile, sinon 5,90 € ; pack découverte 3,90 € relais / 5,90 € domicile ; délais [5] jours relais / [3] jours ouvrés domicile [à revalider] ; transporteurs [Mondial Relay / Chronopost Shop2Shop relais, Colis Privé domicile — à confirmer] (« Colissimo » à ne plus utiliser) ; livraison offerte abonnés [à valider]
+- Livraison CONFIRMÉE (brief 07/12 §1) : relais 2,00 € TTC < 39 €, offerte ≥ 39 € ; domicile 4,00 € TTC < 45 €, offerte ≥ 45 € ; aucun palier intermédiaire ; pack découverte sans exception ; frais visibles dès le panier ; anciennes valeurs (2,95 €, 4,50 €, 35 €, 39 € domicile) supprimées partout SAUF barre d'annonce + bandeau défilant qui disent encore « 35 € » (non touchés, consigne « ne pas toucher au bandeau du haut » — signalé à Sofiane, à harmoniser sur son accord). Délais [à revalider] ; transporteurs [Mondial Relay / Chronopost Shop2Shop relais, Colis Privé domicile — à confirmer] (« Colissimo » à ne plus utiliser)
 - Satisfait ou remboursé 30 jours, sans renvoi du café (carte pack, FAQ garantie, CTA de fin) — valeur décidée (V15)
 - Avis : note 9,9/10 · 24 avis en gros au-dessus du carrousel widget Avis Garantis (V15 §4) ; verbatim supprimé faute d'avis goût/capsule — sélectionner un avis réel dans le widget à l'intégration
 - Calculateur : 6 photos générées par IA (visuels/calc-alu-1..3.webp + calc-cg-1..3.webp), fondu 1–7 / 8–14 / 15–21, mention « Visuel d'illustration », WebP ≤ 150 Ko, lazy loading, alt descriptif. Prompts de repli (si régénération) :
@@ -725,6 +746,6 @@ PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE :
 - Hôtels : bloc logos MASQUÉ tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder en commentaire HTML, défilement façon Capsme)
 - Tuiles « Pour aller avec » : affichées seulement si tasses/machines en vente ; badge « NOUVEAU » seulement si vrai
 - Page « Preuves & FAQ » à créer (matière, certification, compostage détaillé, délai de décomposition 24–26 semaines issu du site actuel, origines des cafés) + TOUTES les allégations sourcées retirées de la home (CITEO nov. 2024 + fév. 2026, Que Choisir mars 2025, Les Échos août 2015, IFOP/ELISE 2023, European Aluminium Association 95 %, poids 1,3 g/capsule et 14 g/canette) — [liens des sources à vérifier]
-- Panier : barre de progression « Plus que X € pour la livraison offerte » vers 35 € relais avec suggestion de tubes à ajouter (V14 §3)
+- Panier : barre de progression livraison offerte en 3 états (seuils 39 € relais puis 45 € domicile, brief 07/12 §2) — snippet HTML + styles .shipbar prêts dans la maquette, à brancher sur le total du panier à l'intégration ; suggestion de produit juste en dessous
 RAPPEL RÈGLES (V13) : mots interdits « biodégradable », « respectueux de l'environnement », « 0 plastique », « zéro plastique », « 0 aluminium », « EN 13432 » — AUCUN chiffre sur la home sauf prix et valeur saisie par le visiteur — comparatif NEUTRE (colonne alu grise, sans croix ni citation ni chiffre ; les sources partent sur « Preuves & FAQ ») — une idée par phrase, bénéfice concret avant slogan — pas de marque nommée — matière jamais sur la home.
 -->
