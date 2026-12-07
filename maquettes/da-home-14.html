@@ -51,7 +51,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .marq .it{color:var(--lime);font-weight:700;font-size:17px;white-space:nowrap;padding:0 34px;display:flex;align-items:center;gap:12px}
 .marq .it i{font-style:normal;font-size:18px}
 @keyframes marq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marq .track{animation:none}.scene .capshape{animation:none}}
+@media(prefers-reduced-motion:reduce){.marq .track{animation:none}.scene .capshape{animation:none}.calc .plant-st{transition:none}}
 /* 4. RÉASSURANCE — strip SUPPRIMÉ à la demande de Sofiane (04/12) ; styles conservés au cas où il serait réintroduit */
 .rassur{background:var(--creme);border-bottom:1px solid var(--line)}
 .rassur .wrap{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:24px 20px}
@@ -125,10 +125,10 @@ nav span{white-space:nowrap;cursor:pointer}
 .scene.cg{background:#e9f6ec;color:var(--vert3)}
 .scene .slbl{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
 .scene svg{display:block;width:100%;height:auto;margin:4px auto 0}
-.capshape{animation:drop .35s cubic-bezier(.3,.7,.4,1) backwards}
-@keyframes drop{from{transform:translateY(-90px);opacity:0}}
-.plant-st{display:none}
-.plant-st.on{display:block}
+.capshape{animation:drop .55s cubic-bezier(.34,1.45,.44,1) backwards}
+@keyframes drop{from{transform:translateY(-130px);opacity:0}}
+.plant-st{opacity:0;transform:scale(.5);transform-origin:160px 124px;transition:opacity .45s ease,transform .45s cubic-bezier(.34,1.45,.44,1)}
+.plant-st.on{opacity:1;transform:none}
 .calc .q2{font-size:15.5px;font-weight:700;color:var(--vert3);margin:14px 0 2px;text-align:center}
 .scene .cap{font-weight:800;font-size:14.5px;margin-top:10px}
 .scene .cap5{font-size:13px;font-weight:600;margin-top:2px;opacity:.85}
@@ -434,27 +434,70 @@ section{padding:48px 16px}
       <div class="scenes">
         <div class="scene alu on" id="sceneAlu">
           <div class="slbl">Aujourd'hui, avec l'aluminium</div>
-          <svg id="svgAlu" viewBox="0 0 300 150" aria-hidden="true">
-            <line x1="20" y1="140" x2="280" y2="140" stroke="#c9c9c0" stroke-width="2"/>
+          <svg id="svgAlu" viewBox="0 0 320 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="gAlu" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e2e2dc"/><stop offset="1" stop-color="#a9a99f"/>
+              </linearGradient>
+              <radialGradient id="glowA" cx="0.5" cy="0.3" r="0.85">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+              <g id="capAlu">
+                <path d="M-8.5,-4 L-6.5,6.5 A6.5,3 0 0 0 6.5,6.5 L8.5,-4 Z" fill="url(#gAlu)" stroke="#8f8f85" stroke-width="0.8"/>
+                <ellipse cx="0" cy="-4" rx="8.5" ry="3.4" fill="#ecece6" stroke="#9a9a90" stroke-width="0.8"/>
+                <ellipse cx="-2.4" cy="-4.8" rx="2.6" ry="1.1" fill="#ffffff" opacity=".8"/>
+              </g>
+            </defs>
+            <rect x="0" y="0" width="320" height="200" fill="url(#glowA)"/>
+            <ellipse cx="160" cy="189" rx="124" ry="8" fill="#122b1e" opacity=".08"/>
+            <line x1="30" y1="186" x2="290" y2="186" stroke="#cfccc2" stroke-width="2" stroke-linecap="round"/>
             <g id="pileAlu"></g>
-            <text id="plusAlu" x="150" y="40" text-anchor="middle" font-weight="800" font-size="14" fill="#6f6f66"></text>
+            <text id="plusAlu" x="160" y="26" text-anchor="middle" font-weight="800" font-size="15" fill="#6f6f66" style="paint-order:stroke" stroke="#f2f2ef" stroke-width="5"></text>
           </svg>
           <div class="cap"><span id="nAlu">364</span> capsules à trier par an.</div>
           <div class="cap5">Sur 5 ans : <span id="nAlu5">1 820</span> capsules.</div>
         </div>
         <div class="scene cg" id="sceneCg">
           <div class="slbl">Demain, avec Cafegraal</div>
-          <svg id="svgCg" viewBox="0 0 300 200" aria-hidden="true">
+          <svg id="svgCg" viewBox="0 0 320 230" aria-hidden="true">
+            <defs>
+              <linearGradient id="gCg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1ba968"/><stop offset="1" stop-color="#0a5c39"/>
+              </linearGradient>
+              <linearGradient id="gBin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0f7048"/><stop offset="1" stop-color="#083d26"/>
+              </linearGradient>
+              <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22b573"/><stop offset="1" stop-color="#0a5c39"/>
+              </linearGradient>
+              <radialGradient id="glowC" cx="0.5" cy="0.3" r="0.85">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+              <g id="capCg">
+                <path d="M-5.4,-2.6 L-4.1,4.2 A4.1,1.9 0 0 0 4.1,4.2 L5.4,-2.6 Z" fill="url(#gCg)" stroke="#084d2e" stroke-width="0.6"/>
+                <ellipse cx="0" cy="-2.6" rx="5.4" ry="2.2" fill="#7fdcae" stroke="#0a5c39" stroke-width="0.6"/>
+              </g>
+              <g id="leaf"><path d="M0,0 C6,-7.5 16,-8.5 20,-1 C13,5.5 4,5 0,0 Z" fill="url(#gLeaf)"/></g>
+              <clipPath id="binClip"><path d="M67 128 L78 207 L242 207 L253 128 Z"/></clipPath>
+            </defs>
+            <rect x="0" y="0" width="320" height="230" fill="url(#glowC)"/>
+            <circle cx="284" cy="26" r="20" fill="#ffd23f" opacity=".22"/>
+            <circle cx="284" cy="26" r="12" fill="#ffd23f" opacity=".85"/>
             <!-- Plante symbolique : 4 étapes selon la position du curseur (graine, petite pousse, tige, petit arbre). AUCUN texte ni chiffre ne relie un nombre de capsules à la plante (brief V14 §2). -->
-            <g class="plant-st on" id="pl0"><path d="M138 118 Q150 108 162 118 Z" fill="#8a6a45"/><ellipse cx="150" cy="112" rx="3.2" ry="2.6" fill="#6b4f2f"/></g>
-            <g class="plant-st" id="pl1"><path d="M150 118 V100" stroke="#0e7a4a" stroke-width="3" stroke-linecap="round"/><ellipse cx="141" cy="102" rx="9" ry="4" fill="#0e7a4a" transform="rotate(-25 141 102)"/><ellipse cx="159" cy="102" rx="9" ry="4" fill="#0e7a4a" transform="rotate(25 159 102)"/></g>
-            <g class="plant-st" id="pl2"><path d="M150 118 V82" stroke="#0e7a4a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="140" cy="96" rx="10" ry="4.5" fill="#0e7a4a" transform="rotate(-25 140 96)"/><ellipse cx="160" cy="96" rx="10" ry="4.5" fill="#0e7a4a" transform="rotate(25 160 96)"/><ellipse cx="141" cy="85" rx="9" ry="4" fill="#0e7a4a" transform="rotate(-25 141 85)"/><ellipse cx="159" cy="85" rx="9" ry="4" fill="#0e7a4a" transform="rotate(25 159 85)"/></g>
-            <g class="plant-st" id="pl3"><path d="M150 118 V78" stroke="#7a5a34" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="64" r="16" fill="#0e7a4a"/><circle cx="136" cy="73" r="10" fill="#0e7a4a"/><circle cx="164" cy="73" r="10" fill="#0e7a4a"/><circle cx="144" cy="60" r="4" fill="#c8f06a"/></g>
-            <clipPath id="binClip"><path d="M84 120 L91 176 L209 176 L216 120 Z"/></clipPath>
+            <g class="plant-st on" id="pl0"><path d="M140 124 Q160 111 180 124 Z" fill="#8a6a45"/><ellipse cx="160" cy="117" rx="3.6" ry="3" fill="#6b4f2f"/><circle cx="158.6" cy="115.8" r="0.9" fill="#a5855c"/></g>
+            <g class="plant-st" id="pl1"><path d="M140 124 Q160 113 180 124 Z" fill="#8a6a45"/><path d="M160 122 C158 115 158 109 160 103" stroke="#0e7a4a" stroke-width="3" stroke-linecap="round" fill="none"/><use href="#leaf" transform="translate(159 108) scale(-0.85 0.85) rotate(-28)"/><use href="#leaf" transform="translate(161 106) scale(0.85) rotate(-24)"/></g>
+            <g class="plant-st" id="pl2"><path d="M140 124 Q160 113 180 124 Z" fill="#8a6a45"/><path d="M160 122 C157 111 158 97 160 86" stroke="#0e7a4a" stroke-width="3.5" stroke-linecap="round" fill="none"/><use href="#leaf" transform="translate(159 112) scale(-0.95 0.95) rotate(-26)"/><use href="#leaf" transform="translate(161 106) scale(0.95) rotate(-22)"/><use href="#leaf" transform="translate(159 97) scale(-0.8 0.8) rotate(-30)"/><use href="#leaf" transform="translate(161 92) scale(0.8) rotate(-18)"/></g>
+            <g class="plant-st" id="pl3"><path d="M140 124 Q160 113 180 124 Z" fill="#8a6a45"/><path d="M160 122 C158 111 159 100 160 90" stroke="#7a5a34" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="160" cy="66" r="17" fill="url(#gLeaf)"/><circle cx="144" cy="78" r="11" fill="url(#gLeaf)"/><circle cx="176" cy="78" r="11" fill="url(#gLeaf)"/><circle cx="150" cy="58" r="3.6" fill="#c8f06a"/><circle cx="170" cy="64" r="2.6" fill="#c8f06a"/></g>
+            <ellipse cx="160" cy="216" rx="116" ry="8" fill="#122b1e" opacity=".08"/>
+            <path d="M64 126 L76 209 L244 209 L256 126 Z" fill="url(#gBin)" opacity=".94"/>
+            <path d="M67 128 L78 207 L242 207 L253 128 Z" fill="#052e1c" opacity=".55"/>
             <g clip-path="url(#binClip)"><g id="pileCg"></g></g>
-            <text id="plusCg" x="150" y="132" text-anchor="middle" font-weight="800" font-size="14" fill="#0b4a2f"></text>
-            <path d="M78 118 L86 180 L214 180 L222 118 Z" fill="none" stroke="#0b4a2f" stroke-width="3"/>
-            <line x1="40" y1="183" x2="260" y2="183" stroke="#bfe6cc" stroke-width="2"/>
+            <text id="plusCg" x="160" y="172" text-anchor="middle" font-weight="800" font-size="15" fill="#eafaf0" style="paint-order:stroke" stroke="#052e1c" stroke-width="5"></text>
+            <line x1="68.7" y1="152" x2="251.3" y2="152" stroke="#062f1d" stroke-width="3" opacity=".55"/>
+            <line x1="73.3" y1="178" x2="246.7" y2="178" stroke="#062f1d" stroke-width="3" opacity=".55"/>
+            <rect x="56" y="118" width="208" height="10" rx="5" fill="#0b4a2f"/>
+            <rect x="150" y="120.5" width="20" height="5" rx="2.5" fill="#c8f06a"/>
+            <line x1="40" y1="214" x2="280" y2="214" stroke="#bfe6cc" stroke-width="2" stroke-linecap="round"/>
           </svg>
           <div class="cap"><span id="nCg">364</span> capsules au composteur par an.</div>
           <div class="cap5">Sur 5 ans : <span id="nCg5">1 820</span> capsules.</div>
@@ -575,28 +618,29 @@ const pileAlu = document.getElementById('pileAlu');
 const pileCg = document.getElementById('pileCg');
 const plusAlu = document.getElementById('plusAlu');
 const plusCg = document.getElementById('plusCg');
-// Emplacements précalculés : pyramide (alu) et pile dans le composteur (cg)
-function slots(counts, baseY, spacing, cx){
+// Emplacements précalculés : pyramide organique (alu) et pile dans le composteur (cg)
+function slots(counts, baseY, spacing, cx, rowH){
   const s = [];
   counts.forEach(function(c, r){
-    const x0 = cx - (c - 1) * spacing / 2;
-    for(let i = 0; i < c; i++) s.push([x0 + i * spacing, baseY - r * 9]);
+    const x0 = cx - (c - 1) * spacing / 2 + ((r % 2) ? spacing / 4 : -spacing / 4);
+    for(let i = 0; i < c; i++) s.push([x0 + i * spacing, baseY - r * rowH]);
   });
   return s;
 }
-const SLOTS_ALU = slots([22,21,20,19,18,17,16,15,14], 136, 11, 150);
-const SLOTS_CG = slots([12,12,12,12,12,12,12,12,12,12,12,12,12], 172, 11, 150);
-function renderPile(gEl, plusEl, slotsArr, n, fill, stroke){
+const SLOTS_ALU = slots([17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1], 182, 17, 160, 9.5);
+const SLOTS_CG = slots([13,13,13,13,13,13,13,13,13,13,13,13], 204, 11.5, 160, 6);
+function renderPile(gEl, plusEl, slotsArr, n, capId){
   const max = 150;
   const k = Math.min(n, max);
   let s = '';
   for(let i = 0; i < k; i++){
-    s += '<ellipse class="capshape" cx="' + slotsArr[i][0] + '" cy="' + slotsArr[i][1] + '" rx="7" ry="4.2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1" style="animation-delay:' + (Math.min(i, 30) * 18) + 'ms"/>';
+    const rot = ((i * 137) % 50) - 25;
+    s += '<g transform="translate(' + slotsArr[i][0].toFixed(1) + ' ' + slotsArr[i][1].toFixed(1) + ') rotate(' + rot + ')"><use href="#' + capId + '" class="capshape" style="animation-delay:' + (Math.min(i, 40) * 16) + 'ms"/></g>';
   }
   gEl.innerHTML = s;
   if(n > max){
     plusEl.textContent = '+' + (n - max).toLocaleString('fr-FR');
-    if(gEl === pileAlu) plusEl.setAttribute('y', slotsArr[k - 1][1] - 12);
+    if(gEl === pileAlu) plusEl.setAttribute('y', Math.max(20, slotsArr[k - 1][1] - 18));
   } else {
     plusEl.textContent = '';
   }
@@ -613,8 +657,8 @@ function maj(){
   nCg.textContent = an.toLocaleString('fr-FR');
   nAlu5.textContent = (an * 5).toLocaleString('fr-FR');
   nCg5.textContent = (an * 5).toLocaleString('fr-FR');
-  renderPile(pileAlu, plusAlu, SLOTS_ALU, an, '#b9b9b0', '#9a9a90');
-  renderPile(pileCg, plusCg, SLOTS_CG, an, '#0e7a4a', '#0a5c39');
+  renderPile(pileAlu, plusAlu, SLOTS_ALU, an, 'capAlu');
+  renderPile(pileCg, plusCg, SLOTS_CG, an, 'capCg');
   const stage = plantStage(n);
   PLANT_STAGES.forEach(function(id){ document.getElementById(id).classList.toggle('on', id === stage); });
 }
