@@ -279,8 +279,8 @@ section{padding:48px 16px}
 </head>
 <body>
 
-<!-- 1. EN-TÊTE : barre d'annonce (seuil relais) -->
-<div class="promo">Livraison offerte dès <b>35 €</b> en point relais · Expédié sous <b>48 h</b></div>
+<!-- 1. EN-TÊTE : barre d'annonce (seuils livraison offerte) -->
+<div class="promo">Livraison offerte dès <b>39 €</b> en point relais · dès <b>45 €</b> à domicile · Expédié sous <b>48 h</b></div>
 
 <!-- 1. EN-TÊTE : navigation collante -->
 <header>
@@ -321,20 +321,20 @@ section{padding:48px 16px}
      </section>
      Ne pas activer tant que la photo du shooting n'est pas livrée. -->
 
-<!-- 3. BANDEAU DÉFILANT — NE PAS TOUCHER (brief V13) : contenu et design conservés -->
+<!-- 3. BANDEAU DÉFILANT — contenu et design conservés ; message livraison harmonisé 39/45 € (08/12) -->
 <div class="marq"><div class="track">
   <span class="it"><i>☕</i>5 cafés délicieux à découvrir</span>
   <span class="it"><i>🌱</i>Certifié compostable à domicile (OK Compost HOME)</span>
   <span class="it"><i>⚙️</i>Compatible Nespresso® Original</span>
   <span class="it"><i>⭐</i>9,9/10 sur 24 avis vérifiés</span>
   <span class="it"><i>🚚</i>Expédié sous 48 h</span>
-  <span class="it"><i>📦</i>Livraison offerte dès 35 € en relais</span>
+  <span class="it"><i>📦</i>Livraison offerte dès 39 € en relais · dès 45 € à domicile</span>
   <span class="it"><i>☕</i>5 cafés délicieux à découvrir</span>
   <span class="it"><i>🌱</i>Certifié compostable à domicile (OK Compost HOME)</span>
   <span class="it"><i>⚙️</i>Compatible Nespresso® Original</span>
   <span class="it"><i>⭐</i>9,9/10 sur 24 avis vérifiés</span>
   <span class="it"><i>🚚</i>Expédié sous 48 h</span>
-  <span class="it"><i>📦</i>Livraison offerte dès 35 € en relais</span>
+  <span class="it"><i>📦</i>Livraison offerte dès 39 € en relais · dès 45 € à domicile</span>
 </div></div>
 
 <!-- 4. RÉASSURANCE — strip SUPPRIMÉ à la demande de Sofiane (04/12) : les 4 éléments (avis vérifiés, OK Compost HOME, entreprise française, expédition 48 h) ne s'affichent plus sur la home. Les preuves restent portées par la trustline (note avis), le badge hero (OK Compost HOME) et la barre d'annonce (livraison). -->
@@ -573,7 +573,7 @@ section{padding:48px 16px}
   </div>
 </section>
 
-<!-- (section « Livraison, en clair. » supprimée : seuils déjà dans la barre d'annonce et le bandeau défilant, détails dans la FAQ « Livraison et retours », progression livraison offerte à implémenter dans le panier) -->
+<!-- (section « Livraison, en clair. » supprimée : seuils dans la barre d'annonce et le bandeau défilant, détails dans la FAQ « Livraison et retours », progression livraison offerte à implémenter dans le panier) -->
 <!-- PANIER / MINI-PANIER — BARRE DE PROGRESSION LIVRAISON OFFERTE (brief 07/12 §2) — snippet prêt pour l'intégration ; styles .shipbar dans le CSS.
      Calcul en direct sur le total TTC du panier, trois états :
      - total < 39 € : « Plus que X € pour la livraison offerte en point relais », barre remplie à total/39, sous-texte « Point relais : offerte dès 39 € · Domicile : offerte dès 45 € »
@@ -639,7 +639,7 @@ section{padding:48px 16px}
   <details>
     <summary>Notes de maquette (équipe — à retirer avant mise en ligne)</summary>
     <ul class="notes">
-      <li><b>Valeurs confirmées (brief 07/12)</b> : livraison — relais 2,00 € TTC, offerte dès 39 € ; domicile 4,00 € TTC, offerte dès 45 € ; mêmes règles pour le pack découverte (aucune exception). Pack découverte : 19,95 €. Abonnement : -5 % et livraison offerte (relais et domicile) dès 8 tubes. <b>Reste à valider</b> : délais de livraison (relais / domicile) ; DLUO 1 an. <b>⚠️ Signalé à Sofiane</b> : la barre d'annonce et le bandeau défilant mentionnent encore « 35 € » (non modifiés, consigne « ne pas toucher au bandeau du haut ») — à harmoniser vers 39 € sur son accord.</li>
+      <li><b>Valeurs confirmées (brief 07/12)</b> : livraison — relais 2,00 € TTC, offerte dès 39 € ; domicile 4,00 € TTC, offerte dès 45 € ; mêmes règles pour le pack découverte (aucune exception). Pack découverte : 19,95 €. Abonnement : -5 % et livraison offerte (relais et domicile) dès 8 tubes. <b>Reste à valider</b> : délais de livraison (relais / domicile) ; DLUO 1 an. Barre d'annonce + bandeau défilant harmonisés (08/12) : « Livraison offerte dès 39 € en point relais · dès 45 € à domicile · Expédié sous 48 h ».</li>
       <li>Script Avis Garantis à coller dans #avis-garantis-widget (mode CAROUSEL) — la note et le nombre d'avis sont fournis par le widget, rien d'écrit en dur. Verbatim supprimé faute d'avis réel parlant du goût ou de la capsule (brief V15 §4) : sélectionner un tel avis dans le widget à l'intégration.</li>
       <li>Visuels du calculateur générés par IA (3 variantes par côté, fondu 1–7 / 8–14 / 15–21), mention « Visuel d'illustration » conservée sur chaque photo, WebP ≤ 150 Ko, chargement différé, texte alternatif descriptif. Interdits respectés : pas de marque, pas de texte, pas de visage, pas de capsule qui se décompose. Prompts conservés en commentaire HTML en bas de fichier (repli si régénération nécessaire).</li>
       <li>Bandeau hôtels : masqué tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder conservé en commentaire HTML).</li>
@@ -728,7 +728,7 @@ PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE :
 - Prix pack découverte : 19,95 € CONFIRMÉ (brief 07/12 §3) — affiché partout (hero, carte pack, comparatif, calculateur, CTA de fin) ; mêmes règles de livraison que les autres produits, aucune exception
 - Abonnement CONFIRMÉ (brief 07/12 §4) : -5 % et livraison offerte en relais et à domicile dès 8 tubes (un carton, un seul café)
 - Fiches des 5 cafés REMPLIES depuis la boutique (04/12) : Louxor 6/14 · Roma 10/14 · Amazone 7/14 · Pompei 14/14 · Atlantide (décaféiné) 5/14 — toutes à 3,99 € les 10 [à revalider]. Descriptions V15 : Roma « Puissant, peu amer », Atlantide « Décaféiné, finement acidulé » (« sans solvant » retiré). ⚠️ Le « pack découverte » N'EXISTE PAS comme produit sur la boutique → à créer (produit groupé) ou à recâbler les CTA. Louxor en rupture de stock (0) au 04/12. Badges « Best-seller » [à désigner par les ventes réelles] ; pas de « N°1 » sans preuve
-- Livraison CONFIRMÉE (brief 07/12 §1) : relais 2,00 € TTC < 39 €, offerte ≥ 39 € ; domicile 4,00 € TTC < 45 €, offerte ≥ 45 € ; aucun palier intermédiaire ; pack découverte sans exception ; frais visibles dès le panier ; anciennes valeurs (2,95 €, 4,50 €, 35 €, 39 € domicile) supprimées partout SAUF barre d'annonce + bandeau défilant qui disent encore « 35 € » (non touchés, consigne « ne pas toucher au bandeau du haut » — signalé à Sofiane, à harmoniser sur son accord). Délais [à revalider] ; transporteurs [Mondial Relay / Chronopost Shop2Shop relais, Colis Privé domicile — à confirmer] (« Colissimo » à ne plus utiliser)
+- Livraison CONFIRMÉE (brief 07/12 §1) : relais 2,00 € TTC < 39 €, offerte ≥ 39 € ; domicile 4,00 € TTC < 45 €, offerte ≥ 45 € ; aucun palier intermédiaire ; pack découverte sans exception ; frais visibles dès le panier ; anciennes valeurs (2,95 €, 4,50 €, 35 €, 39 € domicile) supprimées partout, barre d'annonce + bandeau défilant harmonisés 39/45 € le 08/12. Délais [à revalider] ; transporteurs [Mondial Relay / Chronopost Shop2Shop relais, Colis Privé domicile — à confirmer] (« Colissimo » à ne plus utiliser)
 - Satisfait ou remboursé 30 jours, sans renvoi du café (carte pack, FAQ garantie, CTA de fin) — valeur décidée (V15)
 - Avis : note 9,9/10 · 24 avis en gros au-dessus du carrousel widget Avis Garantis (V15 §4) ; verbatim supprimé faute d'avis goût/capsule — sélectionner un avis réel dans le widget à l'intégration
 - Calculateur : 6 photos générées par IA (visuels/calc-alu-1..3.webp + calc-cg-1..3.webp), fondu 1–7 / 8–14 / 15–21, mention « Visuel d'illustration », WebP ≤ 150 Ko, lazy loading, alt descriptif. Prompts de repli (si régénération) :
