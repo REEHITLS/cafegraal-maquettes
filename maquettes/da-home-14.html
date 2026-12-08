@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cafegraal — Le même café. Une capsule qui se composte.</title>
+<title>Cafegraal — Les capsules aluminium se trient. La nôtre se composte.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -11,17 +11,17 @@
 --vert:#0b4a2f;--vert2:#0e7a4a;--vert3:#083d26;--lime:#c8f06a;--jaune:#ffd23f;
 --creme:#f8f5ec;--blanc:#ffffff;--ink:#122b1e;--mut:#6b7f72;--line:#e2ddd0}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--creme);color:var(--ink);font-family:'Outfit',sans-serif;font-size:16px;line-height:1.55}
+body{background:var(--creme);color:var(--ink);font-family:'Outfit',sans-serif;font-size:18px;line-height:1.55}
 h1,h2,h3{font-family:'Outfit',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em}
 section{padding:64px 20px}
 .wrap{max-width:1120px;margin:0 auto}
 /* Boutons : 44px minimum (brief §16) */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:16px;padding:14px 32px;border-radius:99px;border:none;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:17px;padding:14px 32px;border-radius:99px;border:none;cursor:pointer;text-decoration:none}
 .btn.vert{background:var(--vert);color:#fff}
-.lnk{color:var(--vert);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-.kick{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;display:block}
+.lnk{color:var(--vert);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.kick{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;display:block}
 /* 1. EN-TÊTE — barre d'annonce + nav collante */
-.promo{background:var(--ink);color:var(--lime);text-align:center;padding:10px 14px;font-size:13px;font-weight:600;letter-spacing:.03em}
+.promo{background:var(--ink);color:var(--lime);text-align:center;padding:10px 14px;font-size:14px;font-weight:600;letter-spacing:.03em}
 .promo b{color:var(--jaune)}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;background:var(--creme);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
 .logo{font-weight:900;font-size:22px;color:var(--vert);letter-spacing:-.02em;flex:none}
@@ -31,31 +31,34 @@ nav span{white-space:nowrap;cursor:pointer}
 .hdr-r{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;flex:none}
 .hdr-r .pill{border:1.5px solid var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .hdr-r .pill.solid{background:var(--ink);color:var(--creme)}
-/* TRUSTLINE (pastille avis — la note vient du widget Avis Garantis à l'intégration) */
+/* TRUSTLINE — SUPPRIMÉE de la page (brief global 08/12 §1 : la note reste dans le hero et la section avis) ; styles conservés au cas où */
 .trustline{display:flex;justify-content:center;gap:8px;align-items:center;background:var(--creme);padding:10px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line)}
 .trustline .st{color:#f5a623;letter-spacing:2px}
 .trustline b{color:var(--ink)}
 /* 2. HERO — bloc saturé, action unique */
 .hero{background:var(--vert);padding:0;position:relative;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;max-width:1120px;margin:0 auto;padding:72px 28px 80px}
-.hero h1{color:#fff;font-size:clamp(36px,5.4vw,60px);font-weight:900;max-width:15ch}
+.hero h1{color:#fff;font-size:clamp(36px,5.4vw,60px);font-weight:900;max-width:15ch;margin-top:16px}
 .hero h1 em{font-style:normal;color:var(--lime)}
-.hero .sub{color:rgba(255,255,255,.9);margin:20px 0 28px;font-size:17px;max-width:46ch;font-weight:400}
+.hero .sub{color:rgba(255,255,255,.9);margin:20px 0 28px;font-size:18px;max-width:46ch;font-weight:400}
 .hero .cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .hero .cta-row .lnk{color:#fff}
-.hero .proof{display:flex;gap:8px;align-items:center;margin-top:16px;color:rgba(255,255,255,.9);font-size:13.5px;font-weight:600}
+.hero .proof{display:flex;gap:8px;align-items:center;margin-top:16px;color:rgba(255,255,255,.9);font-size:14px;font-weight:600}
 .hero .proof .st{color:var(--jaune);letter-spacing:2px}
 .hero .viscol{display:flex;flex-direction:column;gap:12px;align-items:stretch}
-.hero .badge-g{align-self:flex-start;background:var(--jaune);color:var(--ink);font-weight:800;font-size:12px;border-radius:99px;padding:8px 18px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;border-left:6px solid var(--vert2)}
-.hero .badge-note{color:rgba(255,255,255,.75);font-size:12px;line-height:1.4;max-width:34ch}
-.hero .packshot{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.55);border-radius:28px;aspect-ratio:4/3.6;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:13px;text-align:center;padding:20px;font-weight:600}
+.hero .badge-g{align-self:flex-start;position:relative;background:var(--jaune);color:var(--ink);font-weight:800;font-size:14px;border-radius:99px;padding:8px 18px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;border-left:6px solid var(--vert2);cursor:pointer}
+.badge-pop{display:none;position:absolute;top:calc(100% + 10px);left:0;z-index:5;width:280px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;line-height:1.45;border-radius:14px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.28);text-align:left}
+.badge-pop a{color:var(--vert);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.badge-g:hover .badge-pop,.badge-g:focus .badge-pop,.badge-g.open .badge-pop{display:block}
+.compat-mini{margin-top:12px;color:rgba(255,255,255,.75);font-size:14px;font-weight:500}
+.hero .packshot{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.55);border-radius:28px;aspect-ratio:4/3.6;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:14px;text-align:center;padding:20px;font-weight:600}
 /* 3. BANDEAU DÉFILANT SOUS LE HERO — NE PAS TOUCHER (brief V13) */
 .marq{background:var(--ink);padding:20px 0;overflow:hidden;border-bottom:1px solid var(--ink)}
 .marq .track{display:flex;width:max-content;animation:marq 36s linear infinite}
 .marq .it{color:var(--lime);font-weight:700;font-size:17px;white-space:nowrap;padding:0 34px;display:flex;align-items:center;gap:12px}
 .marq .it i{font-style:normal;font-size:18px}
 @keyframes marq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marq .track{animation:none}.calc .photo img{transition:none}.calc .bigres{transition:none}}
+@media(prefers-reduced-motion:reduce){.marq .track{animation:none}}
 /* 4. RÉASSURANCE — strip SUPPRIMÉ à la demande de Sofiane (04/12) ; styles conservés au cas où il serait réintroduit */
 .rassur{background:var(--creme);border-bottom:1px solid var(--line)}
 .rassur .wrap{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:24px 20px}
@@ -67,22 +70,21 @@ nav span{white-space:nowrap;cursor:pointer}
 .cafes h2{font-size:clamp(28px,3.6vw,42px)}
 .cafes .sub2{color:var(--mut);margin:10px 0 32px;max-width:56ch}
 .packhero{display:grid;grid-template-columns:1fr 1.1fr;background:var(--vert3);color:var(--creme);border-radius:24px;overflow:hidden;margin-bottom:16px}
-.packhero .pv{background:var(--vert2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:13px;text-align:center;padding:28px;border-right:2px dashed rgba(255,255,255,.4);min-height:280px;font-weight:600;line-height:1.5}
+.packhero .pv{background:var(--vert2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:14px;text-align:center;padding:28px;border-right:2px dashed rgba(255,255,255,.4);min-height:280px;font-weight:600;line-height:1.5}
 .packhero .tx{padding:34px;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start}
 .packhero .bdg{display:inline-block;background:var(--jaune);color:var(--ink);font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:6px 14px}
 .packhero h3{font-size:clamp(22px,2.8vw,30px)}
-.packhero .ph{font-size:15px;color:rgba(255,248,236,.85)}
+.packhero .ph{font-size:16px;color:rgba(255,248,236,.85)}
 .packhero .pr{font-weight:900;font-size:28px}
-.packhero .garanties{font-size:13px;font-weight:600;color:var(--lime);line-height:1.5}
+.packhero .garanties{font-size:14px;font-weight:600;color:var(--lime);line-height:1.5}
 .prods{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .prod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
 .prod .bdg{position:absolute;top:-11px;left:14px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
-.prod .pv{background:var(--creme);border-radius:12px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11.5px;text-align:center;padding:10px;border:1px dashed var(--line)}
+.prod .pv{background:var(--creme);border-radius:12px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:10px;border:1px dashed var(--line)}
 .prod h3{font-size:16.5px}
-.prod .desc{font-size:12.5px;color:var(--mut);font-weight:500;min-height:38px}
-.prod .intens{font-size:12px;color:var(--mut);font-weight:600}
-.prod .pr{font-weight:900;font-size:19px;margin-top:2px}
-.prod .upr{font-size:11.5px;color:var(--mut);font-weight:500}
+.prod .desc{font-size:14px;color:var(--mut);font-weight:500;min-height:38px}
+.prod .intens{font-size:14px;color:var(--mut);font-weight:600}
+.prod .pr{font-weight:900;font-size:16px;margin-top:2px}
 .prod .add{margin-top:auto;background:var(--jaune);color:var(--ink);text-align:center;font-weight:800;font-size:14px;border-radius:12px;padding:12px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .intbar{display:flex;gap:2px;margin:2px 0 0}
 .intbar b{flex:1;height:6px;border-radius:3px;background:var(--line)}
@@ -92,93 +94,79 @@ nav span{white-space:nowrap;cursor:pointer}
 .shipbar .sb-track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .shipbar .sb-track i{display:block;height:100%;background:var(--vert2);border-radius:4px}
 .shipbar .sb-s{margin-top:8px;font-size:12px;font-weight:600;color:var(--mut)}
-.legende-intens{font-size:12px;color:var(--mut);font-weight:600;margin:-4px 0 14px}
 .pouraller{margin-top:32px}
 .pouraller .pa-t{font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
 .pouraller .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .tile{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer}
-.tile .tp{width:88px;height:88px;flex:none;background:var(--creme);border:1px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--mut);text-align:center;padding:6px}
+.tile .tp{width:88px;height:88px;flex:none;background:var(--creme);border:1px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mut);text-align:center;padding:6px}
 .tile b{display:block;font-size:15.5px;margin-bottom:2px}
-.tile span{font-size:13px;color:var(--mut)}
+.tile span{font-size:14px;color:var(--mut)}
 /* 6. FACE À FACE EN BANDEAU — arguments de part et d'autre de la capsule, à même le fond vert (façon Grind) */
 .comp{background:var(--vert);color:#fff;text-align:center}
 .comp .kick{color:var(--lime)}
 .comp h2{font-size:clamp(26px,3.6vw,40px);max-width:24ch;margin:0 auto}
 .comp .sub2{color:rgba(255,255,255,.85);margin:10px auto 8px;font-size:17px}
-/* Comparatif synthétique — lignes de chaque côté, capsule détourée au centre ; colonne alu neutre SANS croix ni chiffre (brief V13) */
-.vs{display:grid;grid-template-columns:1fr minmax(230px,320px) 1fr;gap:32px;margin-top:38px;align-items:center;text-align:left}
-.vscol .vshead{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
-.vscol.cg .vshead{color:var(--lime);text-align:right}
-.vscol.alu .vshead{color:rgba(255,255,255,.55)}
-.vsrow{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22)}
-.vsrow:last-child{border-bottom:none}
-.vscol.cg .vsrow{text-align:right}
-.vsrow .lbl{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-bottom:4px}
-.vsrow .val{font-size:15.5px;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.35}
-.vscol.cg .val{justify-content:flex-end}
-.vscol.alu .val{font-weight:500;color:rgba(255,255,255,.62)}
-.vsrow .tick{color:var(--lime);font-weight:800;flex:none}
-.vsvis{display:flex;align-items:center;justify-content:center}
-.vsvis img{width:100%;max-width:320px;height:auto;display:block;filter:drop-shadow(0 20px 32px rgba(0,0,0,.3))}
-.vsvis.noimg img{display:none}
-.vsvis.noimg::after{content:"[visuel capsule coupée à venir]";display:flex;align-items:center;justify-content:center;max-width:320px;aspect-ratio:1;border:2px dashed rgba(255,255,255,.5);border-radius:20px;color:rgba(255,255,255,.8);font-size:13px;font-weight:600;text-align:center;padding:20px}
+/* Comparatif tableau 2 colonnes (brief global 08/12 §7) : Cafegraal plus grande et en accent, aluminium plus petite en gris */
+.vs2{display:grid;grid-template-columns:.85fr 1.2fr .95fr;gap:4px;margin-top:38px;text-align:left;max-width:960px;margin-left:auto;margin-right:auto}
+.v2h{font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:16px 18px;font-size:15px;border-radius:14px 14px 0 0}
+.v2h.cg{background:var(--lime);color:var(--ink);font-size:19px;position:relative}
+.v2h.alu{background:rgba(255,255,255,.14);color:rgba(255,255,255,.65);font-size:14px}
+.v2sub{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:none;margin-top:4px;cursor:help;position:relative}
+.v2pop{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:5;width:250px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;line-height:1.45;border-radius:12px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.3);text-align:left}
+.v2sub:hover .v2pop,.v2sub:focus .v2pop{display:block}
+.v2l{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.75);display:flex;align-items:center;padding:14px 6px 14px 0}
+.v2c{padding:16px 18px;font-size:15px;line-height:1.45}
+.v2c.cg{background:rgba(200,240,106,.14);color:#fff;font-weight:700}
+.v2c.alu{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);font-weight:500}
+.v2c .ok{color:var(--lime);font-weight:900;margin-right:6px}
+.v2c .ko{color:#ff9d8a;font-weight:900;margin-right:6px}
+.v2c.cg.last{border-radius:0 0 14px 0}
+.v2c.alu.last{border-radius:0 0 14px 14px}
 .vscta{margin-top:34px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
 .vscta .lnk{color:#fff}
-/* 7. CALCULATEUR — photos générées (3 variantes par côté, fondu selon le curseur) + résultat unique animé par-dessus */
+.vscta .byeline{width:100%;font-weight:800;font-size:clamp(19px,2.6vw,26px);color:#fff;margin-bottom:6px}
+/* 7. CALCULATEUR (brief global 08/12 §8) — curseur + chiffre géant + grand emplacement photo + 2 lignes dynamiques ; aucune animation */
 .calc{background:#f2e9d2}
 .calc .box{max-width:760px;margin:0 auto;text-align:center}
 .calc h2{font-size:clamp(26px,3.4vw,40px)}
-.calc p{margin:14px 0 26px;color:var(--vert3);font-weight:500}
-.calc .panel{background:#fff;border-radius:26px;padding:36px;box-shadow:0 18px 40px rgba(11,74,47,.15)}
-.calc label{font-weight:800;font-size:15px;display:block;margin-bottom:12px}
-.calc input[type=range]{width:100%;accent-color:var(--vert);height:34px}
-.calc .capsj{font-weight:900;font-size:32px;color:var(--vert);margin:2px 0 2px}
-.calc .capsnote{color:var(--mut);font-size:13px;margin:0 0 14px;min-height:17px}
-.photogrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 6px;text-align:left}
-.photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:#e6e2d8}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
-.photo img.on{opacity:1}
-.photo.noimg img{display:none}
-.photo.noimg::before{content:"Visuel d\'illustration à venir";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;font-weight:600;border:2px dashed var(--line);border-radius:18px;text-align:center;padding:16px}
-.photo .side-lbl{position:absolute;top:10px;left:10px;z-index:2;background:rgba(18,43,30,.82);color:#fff;font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;border-radius:99px;padding:5px 12px;pointer-events:none}
-.photo.cg .side-lbl{background:rgba(11,74,47,.9)}
-.photo .illus{position:absolute;bottom:8px;right:10px;z-index:2;color:rgba(255,255,255,.85);font-size:10px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
-.photo.noimg .illus{text-shadow:none;color:var(--mut)}
-.bigres{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s}
-.bigres .chip{background:rgba(255,255,255,.92);border-radius:18px;padding:18px 28px;box-shadow:0 10px 28px rgba(11,74,47,.25);text-align:center}
-.bigres .chip .n{font-weight:900;font-size:clamp(24px,3.4vw,34px);color:var(--vert);line-height:1.1}
-.bigres .chip .y5{font-size:14px;font-weight:700;color:var(--vert3);margin-top:4px}
-.legendes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 0;text-align:left}
-.legendes .leg{font-size:13.5px;font-weight:600;line-height:1.4}
-.legendes .leg.alu{color:#6f6f66}
-.legendes .leg.cg{color:var(--vert3)}
-/* Bascule Aujourd'hui / Demain — mobile uniquement */
-.switch{display:none;margin:18px auto 0;gap:6px;background:rgba(11,74,47,.08);border-radius:99px;padding:4px}
-.switch button{border:none;background:transparent;color:var(--vert3);font-weight:800;font-size:13.5px;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;font-family:inherit}
-.switch button.on{background:var(--vert);color:#fff}
-.calc .q1{font-size:17px;font-weight:700;margin-top:20px}
+.calc .panel{background:#fff;border-radius:26px;padding:36px;box-shadow:0 18px 40px rgba(11,74,47,.15);margin-top:26px}
+.calc label{font-weight:800;font-size:18px;display:block;margin-bottom:12px}
+.calc input[type=range]{width:100%;accent-color:var(--vert);height:34px;margin-top:14px}
+.calc .capsj{font-weight:700;font-size:18px;color:var(--vert3);margin:2px 0 2px}
+.calc .capsj b{font-weight:900;color:var(--vert)}
+.big2{font-weight:900;font-size:clamp(28px,4.4vw,44px);color:var(--vert);line-height:1.15;margin:26px 0 18px}
+.photobig{border:2px dashed var(--line);border-radius:20px;aspect-ratio:16/8;background:#efe9db;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;font-weight:600;text-align:center;padding:20px}
+.photocap{margin-top:10px;font-size:14px;font-weight:600;color:var(--vert3)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0;text-align:left}
+.duo p{font-size:15px;line-height:1.5;margin:0;background:var(--creme);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.duo .duo-a{color:#6f6f66}
+.duo .duo-c{color:var(--vert3)}
+.duo b{font-weight:800}
+.petit{margin-top:12px;font-size:14px;color:var(--mut)}
+.calc .q1{font-size:18px;font-weight:700;margin-top:24px}
 .calc .cta2{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:22px}
 /* 8. ABONNEMENT */
 .abo{background:var(--vert3);color:var(--creme)}
 .abo .kick{color:var(--lime)}
 .abo h2{font-size:clamp(26px,3.6vw,40px)}
 .abo .avt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
-.abo .av{background:rgba(255,248,236,.08);border:1px solid rgba(255,248,236,.25);border-radius:16px;padding:20px 16px;font-size:14px;font-weight:600}
-.abo .av b{display:block;color:var(--lime);font-size:15px;margin-bottom:4px}
-.abo .prix{display:flex;gap:26px;align-items:baseline;flex-wrap:wrap;margin-bottom:24px;font-size:15px;color:rgba(255,248,236,.8)}
+.abo .av{background:rgba(255,248,236,.08);border:1px solid rgba(255,248,236,.25);border-radius:16px;padding:20px 16px;font-size:15px;font-weight:600}
+.abo .av b{display:block;color:var(--lime);font-size:16px;margin-bottom:4px}
+.abo .prix{display:flex;gap:26px;align-items:baseline;flex-wrap:wrap;margin-bottom:24px;font-size:16px;color:rgba(255,248,236,.85);line-height:1.5}
 .abo .prix b{font-weight:900;font-size:30px;color:var(--jaune)}
 /* 9. COMMENT ÇA MARCHE */
 .steps{background:#fff;border-top:1px solid var(--line)}
 .steps h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
+.steps .sub2{text-align:center;color:var(--mut);margin-top:10px;font-size:18px}
 .steps .kick{text-align:center;color:var(--vert)}
 .steps .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .steps .st{background:var(--creme);border-radius:18px;padding:24px;text-align:center}
 .steps .ic{width:52px;height:52px;border-radius:50%;background:var(--vert);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .steps .num{position:absolute;left:50%;transform:translate(-50%,0)}
 .steps .st b{display:block;font-size:15.5px;margin-bottom:6px}
-.steps .st span{font-size:13px;color:var(--mut)}
-.steps .st a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--vert);margin-top:8px;text-decoration:underline;text-underline-offset:3px}
-.video{margin-top:30px;background:var(--ink);border:2px dashed rgba(255,255,255,.4);border-radius:20px;aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;color:#9db3a6;font-size:13px;text-align:center;padding:20px;font-weight:600}
+.steps .st span{font-size:14px;color:var(--mut)}
+.steps .st a{display:inline-block;font-size:14px;font-weight:700;color:var(--vert);margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.video{margin-top:30px;background:var(--ink);border:2px dashed rgba(255,255,255,.4);border-radius:20px;aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;color:#9db3a6;font-size:14px;text-align:center;padding:20px;font-weight:600}
 /* 10. AVIS — widget Avis Garantis : la note et le nombre d'avis viennent du widget, rien en dur */
 .avis{background:var(--creme)}
 .avis h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
@@ -186,6 +174,8 @@ nav span{white-space:nowrap;cursor:pointer}
 .avis .notebig{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:14px;font-weight:900;font-size:clamp(20px,2.6vw,26px);color:var(--vert)}
 .avis .notebig .st{color:#f5a623;letter-spacing:2px}
 .wdg{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:44px 24px;text-align:center;color:var(--mut);font-size:14px;margin-top:26px}
+.avisgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.avislot{background:#fff;border:2px dashed var(--line);border-radius:16px;min-height:150px}
 /* 11. HÔTELS & PROS — bloc logos MASQUÉ tant que les accords écrits ne sont pas obtenus (placeholder en commentaire HTML) */
 /* 12. FAQ */
 .faq{background:var(--creme)}
@@ -193,17 +183,17 @@ nav span{white-space:nowrap;cursor:pointer}
 .faq .kick{text-align:center;color:var(--vert)}
 .faq .acc{max-width:760px;margin:26px auto 0}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
-.faq summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.faq summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .faq summary::after{content:'+';font-size:22px;font-weight:400;color:var(--vert);flex:none;margin-left:14px}
 .faq details[open] summary::after{content:'–'}
-.faq details p{padding:0 22px 18px;font-size:14px;color:var(--mut)}
+.faq details p{padding:0 22px 18px;font-size:15px;color:var(--mut)}
 .faq .more{text-align:center;margin-top:18px;font-size:14.5px}
 /* 13. POURQUOI ON A CRÉÉ CAFEGRAAL */
 .pourquoi{background:#fff;border-top:1px solid var(--line)}
 .pourquoi .in{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center}
 .pourquoi .phf{background:var(--creme);border:2px dashed var(--line);border-radius:20px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:20px;font-weight:600}
 .pourquoi h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:14px}
-.pourquoi p{font-size:15.5px;color:var(--ink);margin-bottom:8px;max-width:52ch}
+.pourquoi p{font-size:16px;color:var(--ink);margin-bottom:8px;max-width:52ch}
 .pourquoi .lnk{margin-top:10px;display:inline-block}
 /* 14. CTA DE FIN */
 .endcta{background:var(--vert);color:#fff;text-align:center}
@@ -212,27 +202,27 @@ nav span{white-space:nowrap;cursor:pointer}
 /* 15. PIED DE PAGE */
 footer{background:var(--ink);color:#9db3a6;padding:56px 20px 110px}
 .fnews{max-width:1120px;margin:0 auto 40px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #2c4a3a;border-radius:18px;padding:22px 26px}
-.fnews b{color:var(--creme);font-size:15px;display:block;margin-bottom:4px}
-.fnews span{font-size:13px}
+.fnews b{color:var(--creme);font-size:16px;display:block;margin-bottom:4px}
+.fnews span{font-size:14px}
 .fnews form{display:flex;gap:8px;flex:1;min-width:260px;max-width:420px}
-.fnews input{flex:1;background:#173326;border:1px solid #2c4a3a;border-radius:12px;padding:12px 16px;color:var(--creme);font-family:inherit;font-size:14px;min-height:48px}
+.fnews input{flex:1;background:#173326;border:1px solid #2c4a3a;border-radius:12px;padding:12px 16px;color:var(--creme);font-family:inherit;font-size:15px;min-height:48px}
 .fnews input::placeholder{color:#6f8a7a}
 .fnews button{border:none;background:var(--jaune);color:var(--ink);font-weight:800;font-size:14px;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;max-width:1120px;margin:0 auto;font-size:13.5px}
-.fcols b{color:var(--creme);display:block;margin-bottom:12px;font-size:14px}
+.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:24px;max-width:1120px;margin:0 auto;font-size:14px}
+.fcols b{color:var(--creme);display:block;margin-bottom:12px;font-size:15px}
 .fcols .flogo{font-weight:900;font-size:24px;color:var(--creme)}
 .fcols .flogo i{color:var(--lime);font-style:normal}
 .fcols span{display:block;margin-bottom:6px;cursor:pointer}
 .pay{max-width:1120px;margin:26px auto 0;display:flex;gap:8px;flex-wrap:wrap}
-.pay span{border:1px solid #2c4a3a;border-radius:6px;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#c3d4c8;background:#173326}
-.legal{max-width:1120px;margin:34px auto 0;padding-top:18px;border-top:1px solid #2c4a3a;font-size:11px;line-height:1.9}
+.pay span{border:1px solid #2c4a3a;border-radius:6px;padding:5px 12px;font-size:14px;font-weight:800;letter-spacing:.04em;color:#c3d4c8;background:#173326}
+.legal{max-width:1120px;margin:34px auto 0;padding-top:18px;border-top:1px solid #2c4a3a;font-size:14px;line-height:1.7}
 /* NOTES DE MAQUETTE — panneau repliable fermé par défaut, en bas de page (équipe uniquement) */
 .notesmaq{max-width:1120px;margin:0 auto;padding:0 20px 60px}
 .notesmaq details{background:#fdf6e3;border:1px dashed var(--line);border-radius:14px}
-.notesmaq summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:13px;color:var(--mut);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.notesmaq summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:14px;color:var(--mut);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .notesmaq summary::after{content:'+';color:var(--vert);font-size:20px}
 .notesmaq details[open] summary::after{content:'–'}
-.notesmaq .notes{padding:0 18px 16px;font-size:12.5px;color:var(--mut);line-height:1.7}
+.notesmaq .notes{padding:0 18px 16px;font-size:14px;color:var(--mut);line-height:1.7}
 .notesmaq .notes li{margin-bottom:4px}
 /* Barre sticky mobile SUPPRIMÉE (brief V14 §6) */
 @media(max-width:900px){
@@ -246,26 +236,16 @@ nav{display:none}
 .prods{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:14px 2px 8px}
 .prod{flex:0 0 62%;scroll-snap-align:start}
 .pouraller .grid{grid-template-columns:1fr}
-/* comparatif en bandeau : empilé, capsule au-dessus, lignes alignées à gauche, CTA pleine largeur */
-.vs{grid-template-columns:1fr;gap:22px;margin-top:28px}
-.vsvis{order:-1}
-.vsvis img{max-width:220px;margin:0 auto}
-.vscol.cg .vshead{text-align:left}
-.vscol.cg .vsrow{text-align:left}
-.vscol.cg .val{justify-content:flex-start}
+/* comparatif tableau : étiquette de ligne en pleine largeur, les 2 colonnes côte à côte */
+.vs2{grid-template-columns:1.2fr 1fr;gap:3px;margin-top:28px}
+.v2h:empty{display:none}
+.v2l{grid-column:1/-1;padding:12px 4px 4px}
+.v2h{font-size:14px}
+.v2h.cg{font-size:16px}
+.v2c{padding:14px;font-size:14px}
+.badge-pop{width:240px}
 .vscta .btn{width:100%}
-.abo .avt,.steps .grid{grid-template-columns:1fr}
-/* calculateur : bascule Aujourd'hui / Demain au-dessus d'une seule photo */
-.photogrid{grid-template-columns:1fr}
-.photo{display:none}
-.photo.on{display:block}
-.bigres{grid-column:1;position:relative;inset:auto;display:flex;margin:-6px 0 0}
-.bigres .chip{width:100%}
-.legendes{grid-template-columns:1fr}
-.legendes .leg{display:none}
-.legendes .leg.on{display:block}
-.switch{display:inline-flex}
-.calc .swrow{text-align:center}
+.abo .avt,.steps .grid,.avisgrid,.duo{grid-template-columns:1fr}
 .calc .cta2 .btn{width:100%}
 .pourquoi .in{grid-template-columns:1fr}
 .endcta .btn{width:100%;max-width:420px}
@@ -279,7 +259,7 @@ section{padding:48px 16px}
 </head>
 <body>
 
-<!-- 1. EN-TÊTE : barre d'annonce (seuils livraison offerte) -->
+<!-- 1. EN-TÊTE : barre d'annonce (message exact du brief global 08/12 §1 ; un seul message, statique, 14 px — lisible à 390 px) -->
 <div class="promo">Livraison offerte dès <b>39 €</b> en point relais · dès <b>45 €</b> à domicile · Expédié sous <b>48 h</b></div>
 
 <!-- 1. EN-TÊTE : navigation collante -->
@@ -289,25 +269,24 @@ section{padding:48px 16px}
   <div class="hdr-r"><span class="pill solid">Panier · 0</span></div>
 </header>
 
-<!-- BANDEAU CONFIANCE — NE PAS TOUCHER (brief V13) ; la note réelle viendra du widget Avis Garantis -->
-<div class="trustline"><span class="st">★★★★★</span> <b>9,9/10</b> sur 24 avis vérifiés — Société des Avis Garantis</div>
+<!-- BANDEAU CONFIANCE SUPPRIMÉ (brief global 08/12 §1) : la note 9,9/10 · 24 avis reste affichée dans le hero et dans la section avis -->
 
 <!-- 2. HERO -->
 <section class="hero">
   <div class="in">
     <div>
-      <h1>Le même café. <em>Une capsule qui se composte.</em></h1>
-      <p class="sub">Compatibles Nespresso® Original. Vous préparez votre café comme d'habitude. Ensuite, la capsule va au composteur.</p>
+      <span class="badge-g" id="badgeComp" tabindex="0">Compostable<span class="badge-pop">Certifié OK Compost HOME (TÜV Austria). Compostable dans un composteur de jardin.<br><a href="#faq">Voir le certificat</a></span></span>
+      <h1>Les capsules aluminium se trient. <em>La nôtre se composte.</em></h1>
+      <p class="sub">Bye bye l'aluminium. Bonjour le compostable.</p>
       <div class="cta-row">
-        <span class="btn" data-track="hero_cta">Essayer le pack découverte — 19,95 €</span>
-        <span class="lnk">Voir tous les cafés</span>
+        <span class="btn" data-track="hero_cta">Déguster nos cafés</span>
+        <span class="lnk">ou commencer par le pack découverte</span>
       </div>
+      <div class="compat-mini">Compatible Nespresso® Original*</div>
       <div class="proof"><span class="st">★★★★★</span> 9,9/10 · 24 avis vérifiés</div>
     </div>
     <div class="viscol">
-      <span class="badge-g">Certifié OK Compost HOME</span>
-      <span class="badge-note">Label indépendant (TÜV Austria). La capsule se composte dans un composteur de jardin, sans installation industrielle.</span>
-      <div class="packshot" role="img" aria-label="Visuel du pack découverte Cafegraal et d'une capsule compostable">[VISUEL PRODUIT RÉEL<br>pack découverte + capsule<br>placeholder en attente du shooting]</div>
+      <div class="packshot" role="img" aria-label="Visuel du pack découverte Cafegraal et d'une capsule compostable">VISUEL PRODUIT RÉEL<br>pack découverte + capsule<br>en attente du shooting</div>
     </div>
   </div>
 </section>
@@ -321,20 +300,18 @@ section{padding:48px 16px}
      </section>
      Ne pas activer tant que la photo du shooting n'est pas livrée. -->
 
-<!-- 3. BANDEAU DÉFILANT — contenu et design conservés ; message livraison harmonisé 39/45 € (08/12) -->
+<!-- 3. BANDEAU DÉFILANT — message livraison SUPPRIMÉ (brief global 08/12 §3 : la livraison est dans la barre d'annonce) ; les 5 autres messages, le style et la vitesse sont inchangés -->
 <div class="marq"><div class="track">
   <span class="it"><i>☕</i>5 cafés délicieux à découvrir</span>
   <span class="it"><i>🌱</i>Certifié compostable à domicile (OK Compost HOME)</span>
   <span class="it"><i>⚙️</i>Compatible Nespresso® Original</span>
   <span class="it"><i>⭐</i>9,9/10 sur 24 avis vérifiés</span>
   <span class="it"><i>🚚</i>Expédié sous 48 h</span>
-  <span class="it"><i>📦</i>Livraison offerte dès 39 € en relais · dès 45 € à domicile</span>
   <span class="it"><i>☕</i>5 cafés délicieux à découvrir</span>
   <span class="it"><i>🌱</i>Certifié compostable à domicile (OK Compost HOME)</span>
   <span class="it"><i>⚙️</i>Compatible Nespresso® Original</span>
   <span class="it"><i>⭐</i>9,9/10 sur 24 avis vérifiés</span>
   <span class="it"><i>🚚</i>Expédié sous 48 h</span>
-  <span class="it"><i>📦</i>Livraison offerte dès 39 € en relais · dès 45 € à domicile</span>
 </div></div>
 
 <!-- 4. RÉASSURANCE — strip SUPPRIMÉ à la demande de Sofiane (04/12) : les 4 éléments (avis vérifiés, OK Compost HOME, entreprise française, expédition 48 h) ne s'affichent plus sur la home. Les preuves restent portées par la trustline (note avis), le badge hero (OK Compost HOME) et la barre d'annonce (livraison). -->
@@ -343,69 +320,63 @@ section{padding:48px 16px}
 <section class="cafes">
   <div class="wrap">
     <span class="kick" style="color:var(--vert)">Nos cafés</span>
-    <h2>Par où commencer ?</h2>
-    <p class="sub2">Le pack découverte pour goûter, nos cafés pour ne plus changer.</p>
+    <h2>Des cafés à déguster, pas des capsules à trier.</h2>
+    <p class="sub2">Goûtez-les tous. Gardez vos préférés.</p>
 
     <div class="packhero">
-      <div class="pv" role="img" aria-label="Visuel du pack découverte : les cinq tubes de cafés">[visuel pack découverte<br>les 5 tubes]</div>
+      <div class="pv" role="img" aria-label="Visuel du pack découverte : les cinq tubes de cafés">Visuel pack découverte — les 5 tubes, à venir</div>
       <div class="tx">
         <span class="bdg">Idéal pour commencer</span>
         <h3>Pack découverte — 5 cafés</h3>
-        <div class="ph">Goûtez toute la gamme avant de choisir votre préféré.</div>
-        <div class="garanties">Livraison offerte dès 39 € en point relais.<br>Satisfait ou remboursé 30 jours, sans renvoi du café.</div>
+        <div class="ph">5 cafés à goûter, pour trouver celui que vous ne quitterez plus.</div>
+        <div class="garanties">Livraison 2 € en point relais.<br>Satisfait ou remboursé 30 jours, sans renvoi du café.</div>
         <div class="pr">19,95 €</div>
         <span class="btn">Ajouter au panier</span>
       </div>
     </div>
 
-    <div class="legende-intens">Intensité, échelle Cafegraal : 1 = doux, 14 = très corsé.</div>
     <div class="prods">
       <div class="prod">
         <span class="bdg">Best-seller</span>
-        <div class="pv" role="img" aria-label="Visuel du café Louxor">[visuel Louxor]</div>
+        <div class="pv" role="img" aria-label="Visuel du café Louxor">Visuel Louxor — à venir</div>
         <h3>Louxor</h3>
         <div class="desc">Tout en douceur — bio &amp; équitable</div>
         <div class="intbar" role="img" aria-label="Intensité 6 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="intens">6/14</div>
-        <div class="pr">3,99 € les 10</div>
-        <div class="upr">soit environ 0,40 € la capsule</div>
+        <div class="pr">3,99 € les 10 · 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
       </div>
       <div class="prod">
-        <span class="bdg">Best-seller</span>
-        <div class="pv" role="img" aria-label="Visuel du café Roma">[visuel Roma]</div>
+        <span class="bdg">Puissant</span>
+        <div class="pv" role="img" aria-label="Visuel du café Roma">Visuel Roma — à venir</div>
         <h3>Roma</h3>
-        <div class="desc">Puissant, peu amer</div>
+        <div class="desc">Corsé, peu amer</div>
         <div class="intbar" role="img" aria-label="Intensité 10 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b></div><div class="intens">10/14</div>
-        <div class="pr">3,99 € les 10</div>
-        <div class="upr">soit environ 0,40 € la capsule</div>
+        <div class="pr">3,99 € les 10 · 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
       </div>
       <div class="prod">
-        <div class="pv" role="img" aria-label="Visuel du café Amazone">[visuel Amazone]</div>
+        <div class="pv" role="img" aria-label="Visuel du café Amazone">Visuel Amazone — à venir</div>
         <h3>Amazone</h3>
-        <div class="desc">Lungo fruité et rond</div>
+        <div class="desc">Lungo, pour les grandes tasses</div>
         <div class="intbar" role="img" aria-label="Intensité 7 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="intens">7/14</div>
-        <div class="pr">3,99 € les 10</div>
-        <div class="upr">soit environ 0,40 € la capsule</div>
+        <div class="pr">3,99 € les 10 · 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
       </div>
       <div class="prod">
-        <div class="pv" role="img" aria-label="Visuel du café Pompei">[visuel Pompei]</div>
+        <div class="pv" role="img" aria-label="Visuel du café Pompei">Visuel Pompei — à venir</div>
         <h3>Pompei</h3>
         <div class="desc">Le plus corsé, façon italienne</div>
         <div class="intbar" role="img" aria-label="Intensité 14 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div><div class="intens">14/14</div>
-        <div class="pr">3,99 € les 10</div>
-        <div class="upr">soit environ 0,40 € la capsule</div>
+        <div class="pr">3,99 € les 10 · 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
       </div>
       <div class="prod">
         <span class="bdg">Décaféiné</span>
-        <div class="pv" role="img" aria-label="Visuel du café Atlantide, décaféiné">[visuel Atlantide]</div>
+        <div class="pv" role="img" aria-label="Visuel du café Atlantide, décaféiné">Visuel Atlantide — à venir</div>
         <h3>Atlantide</h3>
-        <div class="desc">Décaféiné, finement acidulé</div>
+        <div class="desc">Décaféiné, pour bien finir la journée</div>
         <div class="intbar" role="img" aria-label="Intensité 5 sur 14"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="intens">5/14</div>
-        <div class="pr">3,99 € les 10</div>
-        <div class="upr">soit environ 0,40 € la capsule</div>
+        <div class="pr">3,99 € les 10 · 0,40 € la capsule</div>
         <span class="add" data-track="quick_add">Ajout rapide</span>
       </div>
     </div>
@@ -415,11 +386,11 @@ section{padding:48px 16px}
       <div class="pa-t">Pour aller avec</div>
       <div class="grid">
         <div class="tile">
-          <div class="tp" role="img" aria-label="Visuel des tasses sérigraphiées Cafegraal">[visuel tasses]</div>
+          <div class="tp" role="img" aria-label="Visuel des tasses sérigraphiées Cafegraal">Visuel tasses — à venir</div>
           <div><b>Tasses &amp; accessoires</b><span>Les tasses sérigraphiées Cafegraal, pour le rituel complet.</span></div>
         </div>
         <div class="tile">
-          <div class="tp" role="img" aria-label="Visuel d'une machine compatible Nespresso Original">[visuel machine]</div>
+          <div class="tp" role="img" aria-label="Visuel d'une machine compatible Nespresso Original">Visuel machine — à venir</div>
           <div><b>Machines</b><span>Une machine compatible Nespresso® Original, prête pour vos capsules.</span></div>
         </div>
       </div>
@@ -427,12 +398,17 @@ section{padding:48px 16px}
   </div>
 </section>
 
-<!-- 5b. AVIS — note en gros au-dessus du carrousel widget Avis Garantis ; note et nombre fournis par le widget à l'intégration, rien d'écrit en dur dans le widget ; verbatim supprimé faute d'avis goût/capsule (brief V15 §4) -->
+<!-- 5b. AVIS (brief global 08/12 §5) — grille de 3 emplacements VIDES prêts à recevoir de vraies citations ; aucun faux avis ; le widget Avis Garantis (mode carrousel) se colle à l'intégration -->
 <section class="avis">
   <div class="wrap">
     <span class="kick">Les avis</span>
-    <h2>Ils l'ont essayé.</h2>
+    <h2>Ils ont changé de capsule. Voici ce qu'ils en disent.</h2>
     <div class="notebig"><span class="st">★★★★★</span> 9,9/10 · 24 avis vérifiés</div>
+    <div class="avisgrid">
+      <div class="avislot"></div>
+      <div class="avislot"></div>
+      <div class="avislot"></div>
+    </div>
     <div class="wdg">
       <div id="avis-garantis-widget"></div>
       <!-- coller ici le script Avis Garantis — mode CAROUSEL ; la note et le nombre d'avis sont fournis par le widget -->
@@ -444,88 +420,65 @@ section{padding:48px 16px}
 <section class="steps">
   <div class="wrap">
     <span class="kick">Comment ça marche</span>
-    <h2>Ça marche comme d'habitude. La différence, c'est l'après.</h2>
+    <h2>Vous gardez votre machine. Vous changez de capsule.</h2>
+    <p class="sub2">Changer de capsule, pas d'habitudes.</p>
     <div class="grid">
       <div class="st"><div class="ic">⚙️</div><b>Insérez-la dans votre machine</b><span>Compatible Nespresso® Original (pas Vertuo).</span></div>
       <div class="st"><div class="ic">☕</div><b>Savourez votre café</b><span>Vous le préparez exactement comme d'habitude.</span></div>
-      <div class="st"><div class="ic">🌱</div><b>Mettez la capsule au composteur</b><span>Label indépendant : la capsule se composte dans un composteur de jardin, sans installation industrielle.</span><a href="#faq">Pas de composteur ? Voir les consignes</a></div>
+      <div class="st"><div class="ic">🌱</div><b>Mettez la capsule au composteur</b><span>Certifiée OK Compost HOME : elle se composte dans un composteur de jardin.</span><a href="#faq">Pas de composteur ? Pas de panique, on vous explique quoi faire.</a></div>
     </div>
-    <div class="video">[VIDÉO 10–15 s EN BOUCLE, MUETTE, SOUS-TITRÉE<br>capsule → tasse → composteur — à fournir]</div>
+    <div class="video">VIDÉO 10–15 s EN BOUCLE, MUETTE, SOUS-TITRÉE<br>capsule → tasse → composteur — à fournir</div>
   </div>
 </section>
 
-<!-- 7. COMPARATIF EN BANDEAU — arguments à gauche (Cafegraal, ✓ lime) et à droite (aluminium, neutre), capsule détourée au centre, à même le fond vert ; aucune croix, aucun chiffre (brief V13) ; image avec repli propre si indisponible (brief V15 §6) -->
+<!-- 7. COMPARATIF TABLEAU (brief global 08/12 §7) — 2 colonnes (Cafegraal plus grande, accent ; aluminium plus petite, grise), 3 lignes ; visuel « capsule coupée » et lignes machine/café/certification longue SUPPRIMÉS ; bouton « Nos preuves et sources » SUPPRIMÉ -->
 <section class="comp">
   <div class="wrap">
     <span class="kick">Après la tasse</span>
-    <h2>Et après le café, elle devient quoi, votre capsule ?</h2>
-    <div class="vs">
-      <div class="vscol cg">
-        <div class="vshead">Cafegraal</div>
-        <div class="vsrow"><span class="lbl">Après la tasse</span><span class="val"><span class="tick">✓</span>Au composteur</span></div>
-        <div class="vsrow"><span class="lbl">Ce qu'elle devient</span><span class="val"><span class="tick">✓</span>Du compost, chez vous</span></div>
-        <div class="vsrow"><span class="lbl">Le geste</span><span class="val"><span class="tick">✓</span>Un seul : le composteur</span></div>
-        <div class="vsrow"><span class="lbl">Certification</span><span class="val"><span class="tick">✓</span>OK Compost HOME (TÜV Austria) — label indépendant : la capsule se composte dans un composteur de jardin, sans installation industrielle.</span></div>
-        <div class="vsrow"><span class="lbl">Compatibilité</span><span class="val"><span class="tick">✓</span>Nespresso® Original</span></div>
-      </div>
-      <div class="vsvis" id="vsvis"><img src="visuels/capsule-coupee-v3-transparent.webp" alt="Capsule coupée en deux : moitié capsule Cafegraal compostable, moitié capsule aluminium générique sans marque" onerror="document.getElementById('vsvis').classList.add('noimg')"></div>
-      <div class="vscol alu">
-        <div class="vshead">Capsule aluminium</div>
-        <div class="vsrow"><span class="lbl">Après la tasse</span><span class="val">Au bac de tri</span></div>
-        <div class="vsrow"><span class="lbl">Ce qu'elle devient</span><span class="val">Recyclée si bien triée</span></div>
-        <div class="vsrow"><span class="lbl">Le geste</span><span class="val">À trier correctement</span></div>
-        <div class="vsrow"><span class="lbl">Certification</span><span class="val">—</span></div>
-        <div class="vsrow"><span class="lbl">Compatibilité</span><span class="val">Nespresso® Original</span></div>
-      </div>
+    <h2>Dernière gorgée. Et la capsule, elle finit où ?</h2>
+    <div class="vs2">
+      <div class="v2h"></div>
+      <div class="v2h cg">Compostable<span class="v2sub" tabindex="0">OK Compost HOME · TÜV Austria<span class="v2pop">Label indépendant délivré par TÜV Austria. La capsule se composte dans un composteur de jardin.</span></span></div>
+      <div class="v2h alu">Capsule aluminium</div>
+      <div class="v2l">Se composte à la maison</div>
+      <div class="v2c cg"><span class="ok">✓</span>Compostable à la maison</div>
+      <div class="v2c alu bad"><span class="ko">✕</span>Non compostable</div>
+      <div class="v2l">Après la tasse</div>
+      <div class="v2c cg"><span class="ok">✓</span>Au composteur, comme les épluchures</div>
+      <div class="v2c alu">Au bac jaune. Recyclée seulement si bien triée et captée au centre de tri.</div>
+      <div class="v2l">Dépend de votre centre de tri</div>
+      <div class="v2c cg last"><span class="ok">✓</span>Non</div>
+      <div class="v2c alu bad last"><span class="ko">✕</span>Oui</div>
     </div>
     <div class="vscta">
-      <span class="btn">Goûter le pack découverte — 5 cafés, 19,95 €</span>
+      <div class="byeline">Bye bye l'aluminium. Bonjour le compostable.</div>
+      <span class="btn">Changer de capsule</span>
       <span class="lnk">Voir tous les cafés</span>
-      <span class="lnk">Nos preuves et sources →</span>
     </div>
   </div>
 </section>
 
-<!-- 8. CALCULATEUR V15 — photos générées par IA (3 variantes par côté : petit/moyen/grand tas alu ; pousse/plant/jeune arbre), fondu selon le curseur 1–7 / 8–14 / 15–21, un seul résultat animé par-dessus, bascule Aujourd'hui/Demain mobile ; arithmétique uniquement, aucune statistique extérieure ; mention « Visuel d'illustration » sur chaque photo (brief V15 §7) -->
+<!-- 8. VOTRE CONSOMMATION (brief global 08/12 §8) — animations CSS et cartes Aujourd'hui/Demain SUPPRIMÉES ; titre et chiffres dynamiques ; grand emplacement photo provisoire (vraie photo capsule au composteur avec épluchures à fournir) -->
 <section class="calc">
   <div class="box">
     <span class="kick" style="color:var(--vert3)">Votre consommation</span>
-    <h2>Une année de café, ça fait combien de capsules ?</h2>
-    <p>Faites glisser selon votre consommation.</p>
+    <h2>Vos <span id="capN">364</span> capsules de l'année. Où vont-elles ?</h2>
     <div class="panel">
-      <label for="caps">Cafés par semaine</label>
-      <div class="capsj" id="capsOut">7</div>
-      <div class="capsnote" id="capsNote">un par jour</div>
+      <label for="caps">Combien de cafés buvez-vous par semaine ?</label>
+      <div class="capsj"><b><span id="capsOut">7</span> cafés par semaine</b><span id="capsNote">, un par jour</span></div>
       <input type="range" id="caps" min="1" max="21" value="7" step="1" data-track="calc_slider">
-      <div class="swrow"><div class="switch" role="tablist" aria-label="Choisir la scène">
-        <button type="button" class="on" data-scene="alu" role="tab" aria-selected="true">Aujourd'hui</button>
-        <button type="button" data-scene="cg" role="tab" aria-selected="false">Demain</button>
-      </div></div>
-      <div class="photogrid" id="photogrid">
-        <div class="photo alu on" id="photoAlu">
-          <span class="side-lbl">Aujourd'hui</span>
-          <img src="visuels/calc-alu-1.webp" alt="Illustration : une main trie un petit tas de capsules de café usagées grises en aluminium sur un plan de travail" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
-          <img src="visuels/calc-alu-2.webp" alt="Illustration : une main trie un tas moyen de capsules usagées grises en aluminium sur un plan de travail" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
-          <img src="visuels/calc-alu-3.webp" alt="Illustration : une main trie un très grand tas de capsules usagées grises en aluminium sur un plan de travail" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
-          <span class="illus">Visuel d'illustration</span>
-        </div>
-        <div class="photo cg" id="photoCg">
-          <span class="side-lbl">Demain</span>
-          <img src="visuels/calc-cg-1.webp" alt="Illustration : une main dépose une capsule usagée beige-vert dans un composteur de jardin, une jeune pousse verte à côté" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
-          <img src="visuels/calc-cg-2.webp" alt="Illustration : une main dépose une capsule usagée beige-vert dans un composteur de jardin, un petit plant vert à côté" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
-          <img src="visuels/calc-cg-3.webp" alt="Illustration : une main dépose une capsule usagée beige-vert dans un composteur de jardin, un jeune arbre à côté" loading="lazy" onerror="this.parentNode.classList.add('noimg')">
-          <span class="illus">Visuel d'illustration</span>
-        </div>
-        <div class="bigres"><div class="chip"><div class="n"><span id="resAn">364</span> capsules par an.</div><div class="y5">Sur 5 ans : <span id="res5">1 820</span>.</div></div></div>
+      <div class="big2"><span id="resAn">364</span> capsules par an · <span id="res5">1 820</span> sur 5 ans</div>
+      <div class="photobig" role="img" aria-label="Photo à venir : une capsule Cafegraal dans un composteur avec des épluchures">PHOTO À VENIR<br>une capsule Cafegraal au composteur, parmi les épluchures</div>
+      <div class="photocap">Elle va où vous jetez déjà vos épluchures.</div>
+      <div class="duo">
+        <p class="duo-a">Aluminium : <b><span class="dyn">364</span> capsules à trier.</b> Recyclées seulement si bien triées et captées au centre de tri.</p>
+        <p class="duo-c">Cafegraal : <b><span class="dyn">364</span> capsules au composteur.</b></p>
       </div>
-      <div class="legendes">
-        <div class="leg alu on" id="legAlu">En aluminium : à trier, une par une.</div>
-        <div class="leg cg" id="legCg">Avec Cafegraal : au composteur, pour faire du compost.</div>
-      </div>
-      <div class="q1">Votre consommation ne change pas. Seule la fin de la capsule change.</div>
+      <div class="petit">Calcul : 1 capsule par café.</div>
+      <div class="q1">Vous buvez pareil. La capsule finit autrement.</div>
       <div class="cta2">
-        <span class="btn vert">Goûter le pack découverte — 5 cafés, 19,95 €</span>
-        <span class="lnk">ou voir tous les cafés</span>
+        <span class="btn vert">Changer de capsule</span>
+        <span class="lnk">Voir tous les cafés</span>
       </div>
     </div>
   </div>
@@ -535,14 +488,14 @@ section{padding:48px 16px}
 <section class="abo">
   <div class="wrap">
     <span class="kick">L'abonnement</span>
-    <h2>Votre café, sans y penser.</h2>
+    <h2>Vos capsules compostables, livrées sans y penser.</h2>
     <div class="avt">
       <div class="av"><b>Vous choisissez</b>Vos cafés préférés, quand vous voulez.</div>
-      <div class="av"><b>Nous livrons</b>Livraison offerte, à votre rythme.</div>
+      <div class="av"><b>Nous livrons</b>Livraison offerte, en point relais ou à domicile, à votre rythme.</div>
       <div class="av"><b>Vous gardez la main</b>Modifiez, mettez en pause ou arrêtez à tout moment.</div>
     </div>
-    <div class="prix"><span><b>-5 %</b> sur chaque commande dès 8 tubes (un carton, un seul café)</span><span>Livraison offerte, en point relais comme à domicile.</span></div>
-    <span class="btn">Choisir mon café</span>
+    <div class="prix"><span><b>−5 %</b> dès 8 tubes d'un même café : 30,32 € au lieu de 31,92 €, soit 0,38 € la capsule. Livraison offerte. Sans engagement.</span></div>
+    <span class="btn">Lancer mon abonnement</span>
   </div>
 </section>
 
@@ -554,31 +507,48 @@ section{padding:48px 16px}
        <div class="more"><span class="lnk">Hôtels &amp; pros →</span></div>
      </div> -->
 
-<!-- 11. FAQ COURTE — bâtie sur la FAQ existante du site, reformulée selon la doctrine -->
+<!-- 10. SECTION FONDATEURS (brief global 08/12 §10) — « Pourquoi nous avons changé de capsule. » : emplacement photo + texte de 6 à 8 lignes FOURNIS PAR CAFEGRAAL (rien de rédigé ici). Section MASQUÉE tant qu'elle est vide — à activer à réception du texte et de la photo :
+<section class="pourquoi">
+  <div class="wrap">
+    <div class="in">
+      <div class="phf" role="img" aria-label="Photo des fondateurs de Cafegraal">PHOTO DES FONDATEURS — à fournir</div>
+      <div>
+        <span class="kick" style="color:var(--vert)">Notre histoire</span>
+        <h2>Pourquoi nous avons changé de capsule.</h2>
+        <p>Texte de 6 à 8 lignes à fournir par Cafegraal.</p>
+        <span class="lnk">Découvrir notre histoire</span>
+      </div>
+    </div>
+  </div>
+</section>
+-->
+
+<!-- 12. FAQ (brief global 08/12 §12) — les 8 questions de la page d'accueil, dans l'ordre demandé ; lien vers la page complète -->
 <section class="faq" id="faq">
   <div class="wrap">
     <span class="kick">FAQ</span>
     <h2>Les questions qu'on nous pose.</h2>
     <div class="acc">
-      <details><summary>Quelles machines ?</summary><p>Nos capsules sont compatibles avec les machines Nespresso® Original uniquement. Elles ne sont pas compatibles avec les machines Vertuo.</p></details>
-      <details><summary>Comment composter ma capsule ?</summary><p>Après votre café, la capsule part au composteur. Certifiée compostable à domicile (OK Compost HOME, TÜV Austria). Le détail complet est sur la page « Preuves &amp; FAQ ».</p></details>
-      <details><summary>Vos capsules sont-elles certifiées ?</summary><p>Oui. La certification OK Compost HOME est délivrée par TÜV Austria, un organisme indépendant qui atteste de la compostabilité à domicile de nos capsules.</p></details>
-      <details><summary>Et si je n'ai pas de composteur ?</summary><p>Suivez les consignes de tri de votre commune.</p></details>
-      <details><summary>Comment fonctionne l'abonnement ?</summary><p>Vous choisissez vos cafés et la fréquence de livraison. À partir de 8 tubes : -5 % sur chaque commande et livraison offerte, en point relais comme à domicile. Vous pouvez modifier, mettre en pause ou arrêter à tout moment.</p></details>
-      <details><summary>Quelle est la garantie ?</summary><p>Satisfait ou remboursé 30 jours, sans renvoi du café. Contactez-nous, on vous rembourse.</p></details>
-      <details><summary>Livraison et retours ?</summary><p>Expédition sous 48 h. Point relais : 2,00 € TTC, offerte dès 39 €. Domicile : 4,00 € TTC, offerte dès 45 €. Ces règles s'appliquent à tous les produits, pack découverte compris. Abonnés : livraison offerte dès 8 tubes, en point relais comme à domicile. Les frais de livraison sont affichés dès le panier, avant le paiement.</p></details>
-      <details><summary>Conservation ?</summary><p>DLUO [1 an — à valider] : la date de durabilité est indiquée sur chaque tube.</p></details>
+      <details><summary>Mes capsules sont-elles compatibles avec ma machine ?</summary><p>Oui, avec toutes les machines Nespresso® Original (hors Vertuo). Nos capsules s'insèrent et s'éjectent sans blocage.</p></details>
+      <details><summary>Vos capsules sont-elles compostables ?</summary><p>Oui, à la maison. Elles sont certifiées OK Compost HOME par TÜV Austria : elles se compostent dans un composteur de jardin, sans installation industrielle.</p></details>
+      <details><summary>Comment composter ma capsule ?</summary><p>Après votre café, mettez la capsule, marc compris, dans votre composteur de jardin. Il n'y a rien à séparer.</p></details>
+      <details><summary>Et si je n'ai pas de composteur ?</summary><p>Pas de panique. Vous pouvez la confier à un composteur partagé (voisin, jardin partagé, point de compostage de quartier) si son gestionnaire l'accepte. À défaut, elle va avec vos ordures ménagères. Dans tous les cas, ne la jetez jamais dans la nature.</p></details>
+      <details><summary>Vos capsules sont-elles certifiées par un organisme ?</summary><p>Oui. OK Compost HOME est un label délivré par TÜV Austria, un organisme indépendant. Voir le certificat.</p></details>
+      <details><summary>Quand vais-je recevoir ma commande ?</summary><p>Votre commande est expédiée sous 48 h ouvrées. Livraison en point relais avec Chronopost Shop2Shop en 2 à 4 jours, à domicile avec Colis Privé en 2 à 3 jours ouvrés après l'expédition. Ces délais sont indicatifs. Point relais : 2 € sous 39 € d'achat, offerte dès 39 €. Domicile : 4 € sous 45 € d'achat, offerte dès 45 €.</p></details>
+      <details><summary>Comment fonctionne le satisfait ou remboursé 30 jours ?</summary><p>Si vous n'êtes pas satisfait, écrivez-nous dans les 30 jours après la réception. Nous vous remboursons, sans que vous ayez à nous renvoyer le café. Offre valable une fois par client.</p></details>
+      <details><summary>Comment fonctionne l'abonnement ?</summary><p>Vous choisissez vos cafés et votre rythme. Dès 8 tubes d'un même café (un carton), vous bénéficiez de 5 % de remise et de la livraison offerte, en point relais comme à domicile.</p></details>
     </div>
-    <div class="more"><span class="lnk">Voir la page « Preuves &amp; FAQ » →</span></div>
+    <div class="more"><span class="lnk">Voir toutes les questions →</span></div>
   </div>
 </section>
 
 <!-- (section « Livraison, en clair. » supprimée : seuils dans la barre d'annonce et le bandeau défilant, détails dans la FAQ « Livraison et retours », progression livraison offerte à implémenter dans le panier) -->
-<!-- PANIER / MINI-PANIER — BARRE DE PROGRESSION LIVRAISON OFFERTE (brief 07/12 §2) — snippet prêt pour l'intégration ; styles .shipbar dans le CSS.
+<!-- PANIER / MINI-PANIER — BARRE DE PROGRESSION LIVRAISON OFFERTE (brief 07/12 §2 + brief global 08/12 §11) — snippet prêt pour l'intégration ; styles .shipbar dans le CSS.
      Calcul en direct sur le total TTC du panier, trois états :
-     - total < 39 € : « Plus que X € pour la livraison offerte en point relais », barre remplie à total/39, sous-texte « Point relais : offerte dès 39 € · Domicile : offerte dès 45 € »
+     - total < 39 € : « Plus que X € pour la livraison offerte en point relais », barre remplie à total/39
      - 39 € ≤ total < 45 € : « Livraison offerte en point relais » + « Plus que X € pour la livraison offerte à domicile », barre remplie à (total − 39) / 6
      - total ≥ 45 € : « Livraison offerte en point relais et à domicile », barre pleine
+     Avant le choix du mode, afficher « Point relais : offerte dès 39 € » et « Domicile : offerte dès 45 € » (sous-texte ci-dessous).
      Les frais (2,00 € relais / 4,00 € domicile) sont visibles dès le panier, avant la page de paiement.
      Exemple d'état 1 (total 31,90 €) :
      <div class="shipbar" role="progressbar" aria-valuemin="0" aria-valuemax="39" aria-valuenow="31.90" aria-label="Progression vers la livraison offerte">
@@ -587,23 +557,6 @@ section{padding:48px 16px}
        <div class="sb-s">Point relais : offerte dès 39 € · Domicile : offerte dès 45 €</div>
      </div>
      + suggestion de produit juste en dessous pour atteindre le franco -->
-
-<!-- 12. POURQUOI ON A CRÉÉ CAFEGRAAL -->
-<section class="pourquoi">
-  <div class="wrap">
-    <div class="in">
-      <div class="phf" role="img" aria-label="Photo des fondateurs de Cafegraal">[PHOTO DES FONDATEURS<br>à fournir]</div>
-      <div>
-        <span class="kick" style="color:var(--vert)">Notre histoire</span>
-        <h2>Pourquoi on a créé Cafegraal.</h2>
-        <p>[Ligne 1 — pourquoi, en une phrase.]</p>
-        <p>[Ligne 2 — le déclic, en une phrase.]</p>
-        <p>[Ligne 3 — ce qu'on veut changer, en une phrase.]</p>
-        <span class="lnk">Découvrir notre histoire</span>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- 13. CTA DE FIN -->
 <section class="endcta">
@@ -629,6 +582,7 @@ section{padding:48px 16px}
     <div><b>Boutique</b><span>Pack découverte</span><span>Louxor</span><span>Roma</span><span>Amazone</span><span>Tous les cafés</span></div>
     <div><b>Découvrir</b><span>Abonnement</span><span>Comment ça marche</span><span>FAQ</span><span>Preuves &amp; FAQ</span></div>
     <div><b>Aide &amp; pros</b><span>Livraison</span><span>Contact</span><span>Hôtels &amp; pros</span><span>Mentions légales</span><span>CGV</span></div>
+    <div><b>Livraison</b><span>Point relais : 2 €, offerte dès 39 €</span><span>Domicile : 4 €, offerte dès 45 €</span><span>Expédié sous 48 h ouvrées</span></div>
   </div>
   <div class="pay"><span>CB</span><span>VISA</span><span>MASTERCARD</span><span>PAYPAL</span><span>APPLE PAY</span></div>
   <div class="legal">Nespresso® est une marque appartenant à un tiers. Cafegraal n'est ni affilié ni approuvé par Nespresso.<br>© Cafegraal — Mentions légales · CGV · Confidentialité</div>
@@ -639,19 +593,17 @@ section{padding:48px 16px}
   <details>
     <summary>Notes de maquette (équipe — à retirer avant mise en ligne)</summary>
     <ul class="notes">
-      <li><b>Valeurs confirmées (brief 07/12)</b> : livraison — relais 2,00 € TTC, offerte dès 39 € ; domicile 4,00 € TTC, offerte dès 45 € ; mêmes règles pour le pack découverte (aucune exception). Pack découverte : 19,95 €. Abonnement : -5 % et livraison offerte (relais et domicile) dès 8 tubes. <b>Reste à valider</b> : délais de livraison (relais / domicile) ; DLUO 1 an. Barre d'annonce + bandeau défilant harmonisés (08/12) : « Livraison offerte dès 39 € en point relais · dès 45 € à domicile · Expédié sous 48 h ».</li>
-      <li>Script Avis Garantis à coller dans #avis-garantis-widget (mode CAROUSEL) — la note et le nombre d'avis sont fournis par le widget, rien d'écrit en dur. Verbatim supprimé faute d'avis réel parlant du goût ou de la capsule (brief V15 §4) : sélectionner un tel avis dans le widget à l'intégration.</li>
-      <li>Visuels du calculateur générés par IA (3 variantes par côté, fondu 1–7 / 8–14 / 15–21), mention « Visuel d'illustration » conservée sur chaque photo, WebP ≤ 150 Ko, chargement différé, texte alternatif descriptif. Interdits respectés : pas de marque, pas de texte, pas de visage, pas de capsule qui se décompose. Prompts conservés en commentaire HTML en bas de fichier (repli si régénération nécessaire).</li>
+      <li><b>Brief « MODIFICATIONS GLOBALES » (08/12) appliqué</b> : bandeau (message exact, 14 px, statique), trustline supprimée, hero réécrit (macaron COMPOSTABLE + fenêtre certificat, nouveau titre, « Compatible Nespresso® Original* » sous les boutons), message livraison retiré du bandeau défilant, section cafés (nouveaux titres, accroches, badge Roma PUISSANT, prix « 3,99 € les 10 · 0,40 € la capsule », légende d'intensité supprimée), avis (3 emplacements vides, aucun faux avis), comment ça marche, comparatif tableau 2 colonnes 3 lignes, calculateur simplifié (aucune animation, chiffres dynamiques), abonnement (ligne 30,32 € / 31,92 € / 0,38 €), FAQ 8 questions, section fondateurs MASQUÉE (texte à fournir), typographie (texte ≥ 18 px, légendes ≥ 14 px), aucune formulation entre crochets dans le contenu visible.</li>
+      <li><b>Livraison (confirmée)</b> : relais 2,00 € TTC, offerte dès 39 € ; domicile 4,00 € TTC, offerte dès 45 € ; mêmes règles pour tous les produits, pack découverte compris ; frais visibles dès le panier. Présente dans : barre d'annonce, carte pack (« Livraison 2 € en point relais »), abonnement, FAQ « Quand vais-je recevoir ma commande ? », colonne « Livraison » du pied de page, barre de progression panier (snippet commenté).</li>
+      <li><b>Section fondateurs MASQUÉE</b> (commentaire HTML avant la FAQ) : texte de 6 à 8 lignes + photo à fournir par Cafegraal — à activer à réception.</li>
+      <li><b>Éléments vides à remplir</b> : visuel hero (pack + capsule), visuels pack et 5 cafés, tasses et machines, vidéo 10–15 s, photo du calculateur (capsule au composteur avec épluchures), 3 avis réels (ou widget Avis Garantis en mode carrousel).</li>
+      <li>Compatibilité : « s'insèrent et s'éjectent sans blocage » réintroduit dans la FAQ sur demande expresse du brief global §12.</li>
+      <li>Page FAQ complète à créer à l'intégration : contenu complet fourni au §12 du brief (Produit / Commande et livraison / Garantie / Abonnement / Engagements EcoTree / Professionnels + contact@cafegraal.fr).</li>
+      <li>Script Avis Garantis à coller dans #avis-garantis-widget (mode CAROUSEL) — la note et le nombre d'avis sont fournis par le widget, rien d'écrit en dur.</li>
       <li>Bandeau hôtels : masqué tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder conservé en commentaire HTML).</li>
-      <li>Strip réassurance SUPPRIMÉ à la demande de Sofiane (04/12) — l'adresse du siège n'apparaît nulle part sur la home (mentions légales uniquement).</li>
-      <li>Compatibilité : « sans blocage, sans forcer » retiré — à réintroduire seulement après tests sur plusieurs machines.</li>
-      <li>Vidéo 10–15 s en boucle, muette, sous-titrée (capsule → tasse → composteur) [à fournir]. Si créateur rémunéré : mention visible « Publicité » ou « Collaboration commerciale ».</li>
-      <li>Photo des fondateurs + trois lignes de la section « Pourquoi on a créé Cafegraal » [à fournir par Sofiane].</li>
-      <li>Logos de paiement (CB, Visa, Mastercard, PayPal, Apple Pay) : pastilles texte provisoires — remplacer par les pictogrammes officiels à l'intégration. Formulaire newsletter : à brancher sur l'outil e-mail retenu [à confirmer].</li>
-      <li>Livraison : transporteurs retenus [Mondial Relay / Chronopost Shop2Shop en relais, Colis Privé à domicile — à confirmer] (V14 §5 — « Colissimo » à ne plus utiliser). Pack découverte : remboursement éventuel du port en avoir sur la première commande complète [à valider].</li>
-      <li>Tuiles « Pour aller avec » : affichées seulement si tasses et machines sont bien en vente ; badge « NOUVEAU » seulement si c'est vrai.</li>
-      <li>Badges « Best-seller » : au plus deux cafés [à désigner par les ventes réelles] — pas de « N°1 » sans preuve.</li>
-      <li>Barres d'intensité (brief 07/12 §5) : échelle existante /14 conservée, barre fine de 14 graduations sous le nom de chaque café + valeur chiffrée ; intensités issues des fiches boutique (Louxor 6, Roma 10, Amazone 7, Pompei 14, Atlantide 5) — aucun café sans intensité. À répliquer sur les pages produit et liste produits à l'intégration.</li>
+      <li>Logos de paiement : pastilles texte provisoires — remplacer par les pictogrammes officiels à l'intégration. Newsletter : à brancher sur l'outil e-mail retenu (à confirmer).</li>
+      <li>Barres d'intensité : 14 graduations + valeur sous chaque café (Louxor 6, Roma 10, Amazone 7, Pompei 14, Atlantide 5) — aucun café sans intensité. À répliquer sur les pages produit à l'intégration.</li>
+      <li>Adresse du siège absente de la home (mentions légales uniquement).</li>
     </ul>
   </details>
 </div>
@@ -659,58 +611,33 @@ section{padding:48px 16px}
 <!-- 15. MOBILE : barre sticky SUPPRIMÉE (brief V14 §6 — « ligne isolée 5 cafés + pack » retirée) -->
 
 <script>
-// 8. CALCULATEUR V15 — cafés/semaine (1–21, défaut 7) → capsules/an ; 3 variantes de photo par côté (fondu 1–7 / 8–14 / 15–21), résultat unique animé par-dessus, bascule Aujourd'hui / Demain mobile ; fondu désactivé si prefers-reduced-motion
+// 8. VOTRE CONSOMMATION (brief global 08/12 §8) — cafés/semaine (1–21, défaut 7) → capsules/an (× 52) et sur 5 ans (× 5) ; titre, chiffre géant et 2 lignes mis à jour en direct ; aucune animation
 const caps = document.getElementById('caps');
 const capsOut = document.getElementById('capsOut');
 const capsNote = document.getElementById('capsNote');
+const capN = document.getElementById('capN');
 const resAn = document.getElementById('resAn');
 const res5 = document.getElementById('res5');
-const photoAlu = document.getElementById('photoAlu');
-const photoCg = document.getElementById('photoCg');
-function variant(n){ return n <= 7 ? 0 : n <= 14 ? 1 : 2; }
-// Résultat : petit compteur animé (fondu + translation légers)
-let timer = null;
-function animRes(cible){
-  const debut = parseInt(resAn.textContent.replace(/\s|&nbsp;/g, ''), 10) || 0;
-  if(timer) cancelAnimationFrame(timer);
-  const t0 = performance.now(), duree = 350;
-  function boucle(t){
-    const p = Math.min(1, (t - t0) / duree);
-    const v = Math.round(debut + (cible - debut) * p);
-    resAn.textContent = v.toLocaleString('fr-FR');
-    res5.textContent = (v * 5).toLocaleString('fr-FR');
-    if(p < 1) timer = requestAnimationFrame(boucle);
-  }
-  timer = requestAnimationFrame(boucle);
-}
+const dyns = document.querySelectorAll('.dyn');
 function maj(){
   const n = parseInt(caps.value, 10);
   const an = n * 52;
   capsOut.textContent = n;
-  capsNote.textContent = n === 7 ? 'un par jour' : 'soit ' + n + ' cafés par semaine';
-  animRes(an);
-  const v = variant(n);
-  [photoAlu, photoCg].forEach(function(ph){
-    const imgs = ph.querySelectorAll('img');
-    imgs.forEach(function(im, i){ im.classList.toggle('on', i === v); });
-  });
+  capsNote.textContent = n === 7 ? ', un par jour' : '';
+  capN.textContent = an.toLocaleString('fr-FR');
+  resAn.textContent = an.toLocaleString('fr-FR');
+  res5.textContent = (an * 5).toLocaleString('fr-FR');
+  dyns.forEach(function(el){ el.textContent = an.toLocaleString('fr-FR'); });
 }
 caps.addEventListener('input', maj);
-// Première photo visible au chargement (les autres se préchargent en différé)
 maj();
-// Bascule mobile Aujourd'hui / Demain
-const legAlu = document.getElementById('legAlu');
-const legCg = document.getElementById('legCg');
-document.querySelectorAll('.switch button').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    document.querySelectorAll('.switch button').forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-selected','false'); });
-    btn.classList.add('on'); btn.setAttribute('aria-selected','true');
-    const alu = btn.dataset.scene === 'alu';
-    photoAlu.classList.toggle('on', alu);
-    photoCg.classList.toggle('on', !alu);
-    legAlu.classList.toggle('on', alu);
-    legCg.classList.toggle('on', !alu);
-  });
+// 2. HERO — macaron « Compostable » : ouverture/fermeture de la fenêtre au clic (le survol est géré en CSS)
+const badgeComp = document.getElementById('badgeComp');
+badgeComp.addEventListener('click', function(e){
+  if(e.target.tagName !== 'A'){ badgeComp.classList.toggle('open'); }
+});
+document.addEventListener('click', function(e){
+  if(!badgeComp.contains(e.target)) badgeComp.classList.remove('open');
 });
 // MESURE (V14 §8 / V15 §11) — événements poussés dans dataLayer ; à brancher sur le tag manager retenu [à confirmer]
 document.querySelectorAll('[data-track]').forEach(function(el){
@@ -724,28 +651,8 @@ document.querySelectorAll('[data-track]').forEach(function(el){
 </html>
 
 <!--
-PLACEHOLDERS RESTANT À RENSEIGNER AVANT MISE EN LIGNE :
-- Prix pack découverte : 19,95 € CONFIRMÉ (brief 07/12 §3) — affiché partout (hero, carte pack, comparatif, calculateur, CTA de fin) ; mêmes règles de livraison que les autres produits, aucune exception
-- Abonnement CONFIRMÉ (brief 07/12 §4) : -5 % et livraison offerte en relais et à domicile dès 8 tubes (un carton, un seul café)
-- Fiches des 5 cafés REMPLIES depuis la boutique (04/12) : Louxor 6/14 · Roma 10/14 · Amazone 7/14 · Pompei 14/14 · Atlantide (décaféiné) 5/14 — toutes à 3,99 € les 10 [à revalider]. Descriptions V15 : Roma « Puissant, peu amer », Atlantide « Décaféiné, finement acidulé » (« sans solvant » retiré). ⚠️ Le « pack découverte » N'EXISTE PAS comme produit sur la boutique → à créer (produit groupé) ou à recâbler les CTA. Louxor en rupture de stock (0) au 04/12. Badges « Best-seller » [à désigner par les ventes réelles] ; pas de « N°1 » sans preuve
-- Livraison CONFIRMÉE (brief 07/12 §1) : relais 2,00 € TTC < 39 €, offerte ≥ 39 € ; domicile 4,00 € TTC < 45 €, offerte ≥ 45 € ; aucun palier intermédiaire ; pack découverte sans exception ; frais visibles dès le panier ; anciennes valeurs (2,95 €, 4,50 €, 35 €, 39 € domicile) supprimées partout, barre d'annonce + bandeau défilant harmonisés 39/45 € le 08/12. Délais [à revalider] ; transporteurs [Mondial Relay / Chronopost Shop2Shop relais, Colis Privé domicile — à confirmer] (« Colissimo » à ne plus utiliser)
-- Satisfait ou remboursé 30 jours, sans renvoi du café (carte pack, FAQ garantie, CTA de fin) — valeur décidée (V15)
-- Avis : note 9,9/10 · 24 avis en gros au-dessus du carrousel widget Avis Garantis (V15 §4) ; verbatim supprimé faute d'avis goût/capsule — sélectionner un avis réel dans le widget à l'intégration
-- Calculateur : 6 photos générées par IA (visuels/calc-alu-1..3.webp + calc-cg-1..3.webp), fondu 1–7 / 8–14 / 15–21, mention « Visuel d'illustration », WebP ≤ 150 Ko, lazy loading, alt descriptif. Prompts de repli (si régénération) :
-  • Gauche : « Photorealistic lifestyle photo, close-up of a hand sorting a big heap of used grey-silver aluminium coffee capsules on a kitchen counter, two small bins beside it, coffee stains, tired mood, cool neutral light, 3:2 horizontal, shallow depth of field. Generic capsules only: small truncated cone with flared rim, no logos, no text, no brand colors. » (variantes : a few capsules / a medium heap / a very large heap)
-  • Droite : « Photorealistic lifestyle photo, close-up of a hand dropping a used coffee capsule (colour of our real capsule, otherwise neutral beige-green) into an open garden compost bin with dark soil and kitchen scraps, a small green seedling growing next to it, warm morning light, 3:2 horizontal, shallow depth of field. Generic capsule shape: small truncated cone with flared rim, no logos, no text. » (variantes : a seedling / a small sapling / a young tree)
-- Mesure (V15 §11) : data-track posés sur le CTA hero (hero_cta), le curseur du calculateur (calc_slider), « Hôtels & pros » nav (hotels_pros), les « Ajout rapide » (quick_add) + newsletter (newsletter_signup) ; événements poussés dans window.dataLayer — à brancher sur le tag manager retenu [à confirmer]
-- Section « Pourquoi on a créé Cafegraal » : photo des fondateurs + trois lignes [à fournir par Sofiane] + page histoire à créer pour le lien « Découvrir notre histoire »
-- FAQ « Conservation ? » : DLUO [1 an — à valider]
-- Footer : pastilles paiement provisoires (CB, Visa, Mastercard, PayPal, Apple Pay) → pictogrammes officiels à l'intégration ; newsletter à brancher [outil à confirmer]
-- Comparatif : image « capsule coupée » servie en WebP (visuels/capsule-coupee-v3-transparent.webp) avec repli propre si indisponible (V15 §6) ; surtitre « Après la tasse » ; ligne Certification ajoutée avec la phrase du label indépendant
-- Compatibilité : « sans blocage, sans forcer » retiré — à réintroduire seulement après tests sur plusieurs machines
-- Strip réassurance SUPPRIMÉ à la demande de Sofiane (04/12) — adresse du siège absente de la home (mentions légales uniquement)
-- Visuels : packshots DISPONIBLES (Drive 04-PHOTOS + CDN Shopify, Louxor inclus — tube + capsule) ; tuiles « Pour aller avec » (tasses [pas en vente actuellement], machine [3 modèles en vente : Essenza Mini 99 €, Citiz 189 €, Inissia 90 € rupture])
-- Vidéo 10–15 s boucle/muette/sous-titrée capsule → tasse → composteur (+ mention « Publicité » / « Collaboration commerciale » si créateur rémunéré)
-- Hôtels : bloc logos MASQUÉ tant que l'accord écrit de chaque hôtel n'est pas obtenu (placeholder en commentaire HTML, défilement façon Capsme)
-- Tuiles « Pour aller avec » : affichées seulement si tasses/machines en vente ; badge « NOUVEAU » seulement si vrai
-- Page « Preuves & FAQ » à créer (matière, certification, compostage détaillé, délai de décomposition 24–26 semaines issu du site actuel, origines des cafés) + TOUTES les allégations sourcées retirées de la home (CITEO nov. 2024 + fév. 2026, Que Choisir mars 2025, Les Échos août 2015, IFOP/ELISE 2023, European Aluminium Association 95 %, poids 1,3 g/capsule et 14 g/canette) — [liens des sources à vérifier]
-- Panier : barre de progression livraison offerte en 3 états (seuils 39 € relais puis 45 € domicile, brief 07/12 §2) — snippet HTML + styles .shipbar prêts dans la maquette, à brancher sur le total du panier à l'intégration ; suggestion de produit juste en dessous
-RAPPEL RÈGLES (V13) : mots interdits « biodégradable », « respectueux de l'environnement », « 0 plastique », « zéro plastique », « 0 aluminium », « EN 13432 » — AUCUN chiffre sur la home sauf prix et valeur saisie par le visiteur — comparatif NEUTRE (colonne alu grise, sans croix ni citation ni chiffre ; les sources partent sur « Preuves & FAQ ») — une idée par phrase, bénéfice concret avant slogan — pas de marque nommée — matière jamais sur la home.
+ÉTAT AU 08/12 — brief « MODIFICATIONS GLOBALES » appliqué sur l'ensemble de la maquette.
+CONFIRMÉ : livraison relais 2,00 € TTC < 39 € / offerte ≥ 39 € ; domicile 4,00 € TTC < 45 € / offerte ≥ 45 € (mêmes règles pour le pack, aucune exception) ; pack découverte 19,95 € ; abonnement −5 % dès 8 tubes d'un même café (30,32 € au lieu de 31,92 €, 0,38 € la capsule) + livraison offerte relais et domicile ; satisfait ou remboursé 30 jours sans renvoi ; délais — expédition 48 h ouvrées, Chronopost Shop2Shop 2–4 j, Colis Privé 2–3 j ouvrés (indicatifs) ; DLUO : la date est sur chaque tube (durée non écrite sur la home).
+RESTE À FOURNIR PAR CAFEGRAAL : texte fondateurs 6–8 lignes + photo (section masquée) ; photo du calculateur (capsule au composteur avec épluchures) ; visuels produits (hero, pack, 5 cafés, tasses, machines) ; vidéo 10–15 s ; 3 avis réels ou branchement du widget Avis Garantis ; création du produit « pack découverte » sur la boutique ; page FAQ complète (contenu §12 du brief) et page des preuves (lien « Voir le certificat ») ; accords écrits des hôtels.
+RAPPEL RÈGLES : jamais « biodégradable », « respectueux de l'environnement », « 0 plastique », « zéro plastique », « 0 aluminium », « EN 13432 », ni « écologique », « vertueux », « durable », « pollue » — la formule autorisée est « compostable » ; mention Nespresso® « marque appartenant à un tiers » conservée ; aucun chiffre inventé ; aucune formulation entre crochets dans le contenu visible ; texte courant ≥ 18 px, légendes ≥ 14 px ; mobile 390 px, boutons ≥ 44 px.
 -->
