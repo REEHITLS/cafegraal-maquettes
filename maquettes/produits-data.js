@@ -5,6 +5,12 @@
    custom.nombre_capsules, custom.produits_du_pack, custom.certificat.
    type_fiche : pack | cafe | accessoire.
    Si un champ est vide, l'élément correspondant disparaît de la fiche. */
+/* MODE APERÇU : true dans la maquette — les sections encore vides (avis,
+   logos d'hôtels, notre histoire) s'affichent avec un contenu provisoire
+   clairement pointillé. false : ces sections sont masquées.
+   Dans les deux modes, un champ texte vide n'affiche jamais de texte
+   provisoire ; seuls les cadres d'image provisoires restent. */
+const MODE_APERCU = true;
 const PRODUITS = {
   "pack-decouverte": {
     slug: "pack-decouverte",
@@ -151,4 +157,4 @@ const PRODUITS = {
     }
   }
 };
-if (typeof module !== "undefined") { module.exports = PRODUITS; }
+if (typeof module !== "undefined") { module.exports = { PRODUITS, MODE_APERCU }; }
