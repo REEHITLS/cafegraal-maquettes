@@ -9,11 +9,11 @@ const HEADER = '<div class="promo">Livraison offerte dès <b>39&nbsp;€</b> en 
 '<div class="mmenu" id="mmenu"><a href="da-home-15.html">Nos cafés</a><a href="pack-decouverte.html">Pack découverte</a><a href="abonnement.html">Abonnement</a><span>Hôtels &amp; pros</span><span>Compte</span></div>';
 
 const FOOTER = '<div class="nws"><div class="in"><h2>−10&nbsp;% sur votre première commande.</h2>' +
-'<p class="sub">Laissez votre e-mail, recevez votre code et nos nouveautés café.</p>' +
+'<p class="sub">Inscrivez-vous à nos e-mails : nouveautés, offres et conseils.</p>' +
 '<form><input type="email" placeholder="Votre e-mail" aria-label="Votre e-mail" required><button type="submit">Recevoir mon code</button></form>' +
-'<p class="petit">En vous inscrivant, vous acceptez de recevoir nos e-mails. Désinscription en un clic, à tout moment.</p></div></div>' +
+'<p class="petit">En vous inscrivant, vous acceptez de recevoir nos e-mails. Désinscription à tout moment. Offre valable une fois, sur la première commande, non cumulable avec l\'abonnement.</p></div></div>' +
 '<footer><div class="wrap" style="padding:0"><div class="fcols">' +
-'<details class="fcol" open><summary>Boutique</summary><div class="fc-b"><span class="flogo">Cafegraal<i>.</i></span>' +
+'<details class="fcol" open><summary>Boutique</summary><div class="fc-b">' +
 '<span>Tous les cafés</span><span><a style="color:inherit;text-decoration:none" href="pack-decouverte.html">Pack découverte</a></span><span><a style="color:inherit;text-decoration:none" href="abonnement.html">Abonnement</a></span><span>Tasses &amp; accessoires</span><span>Machines</span></div></details>' +
 '<details class="fcol" open><summary>Aide</summary><div class="fc-b"><span><a style="color:inherit;text-decoration:none" href="faq.html">FAQ</a></span><span><a style="color:inherit;text-decoration:none" href="livraison-et-retours.html">Livraison et retours</a></span><span>Suivi de commande</span><span>contact@cafegraal.fr</span><span>Hôtels &amp; pros</span></div></details>' +
 '<details class="fcol" open><summary>Informations</summary><div class="fc-b"><span>CGV</span><span>Mentions légales</span><span>Politique de confidentialité</span></div></details>' +
@@ -66,7 +66,7 @@ const ABO_CSS = `
 .abo-faq{background:var(--creme)}
 .abo-faq .wrap{max-width:820px}
 .abo-faq h2{font-size:clamp(24px,3vw,32px);color:var(--vert);margin-bottom:18px}
-@media(max-width:900px){.abo-grid{grid-template-columns:1fr}.abocard{position:static}.abo-avt .grid{grid-template-columns:1fr}}
+@media(max-width:900px){.abo-grid{grid-template-columns:1fr}.abocard{position:static}.abo-avt .grid{grid-template-columns:1fr}.aboline{grid-template-columns:64px 1fr}.aboline .av{width:64px;height:64px}.abosel{grid-column:1/-1}}
 `;
 
 const cafelist = ["louxor", "roma", "amazone", "pompei", "atlantide"];
