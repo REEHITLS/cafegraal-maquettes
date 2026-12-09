@@ -2,179 +2,150 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cafegraal — Galerie des maquettes (EN COURS · À REVOIR)</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Cafegraal — Maquettes</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+:root{--vert:#1e2a5e;--vert3:#0f1738;--lime:#e4c878;--jaune:#ffd23f;--creme:#faf6ec;--sable:#f2e9d2;--ink:#101a3f;--mut:#5d6280;--line:#e6dfc8}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Space Grotesk',sans-serif;background:#121212;color:#f2ede4;line-height:1.5}
-.wrap{max-width:1200px;margin:0 auto;padding:64px 24px 96px}
-h1{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.05;margin-bottom:18px}
-h1 em{font-style:normal;color:#3ddc6e}
-.intro{color:#b8b0a2;max-width:48rem;font-size:1.05rem;margin-bottom:14px}
-.note{background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:18px 22px;color:#cfc7b8;font-size:.95rem;max-width:48rem;margin-bottom:20px}
-.note b{color:#3ddc6e}
-.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:#a89f90;margin-bottom:20px}
-.legend span{display:flex;align-items:center;gap:8px}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.d-yes{background:#3ddc6e}.d-maybe{background:#f5c93d}.d-no{background:#e05656}
-/* sections de catégories */
-.cathead{display:flex;align-items:center;gap:14px;margin:56px 0 8px}
-.cathead h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(1.2rem,3vw,1.7rem)}
-.cathead .pill{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:5px 14px;border-radius:100px}
-.cathead .pill.p-oui{background:#3ddc6e;color:#0c2b16}
-.cathead .pill.p-peut{background:#f5c93d;color:#3a2f05}
-.cathead .pill.p-non{background:#e05656;color:#3d0e0e}
-.catdesc{color:#a89f90;font-size:.92rem;max-width:48rem;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
-.card{display:flex;flex-direction:column;background:#1b1b1b;border:2px solid #2c2c2c;border-radius:18px;overflow:hidden;transition:transform .18s,border-color .18s}
-.card:hover{transform:translateY(-4px)}
-.card.v-oui{border-color:#3ddc6e}
-.card.v-peut{border-color:#f5c93d}
-.card.v-non{border-color:#e05656}
-.section-ecarte .card{opacity:.6}
-.section-ecarte .card:hover{opacity:1}
-.thumb{aspect-ratio:16/8;background:#242424;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #2c2c2c;position:relative}
-.thumb span{font-family:'Archivo Black',sans-serif;font-size:2.2rem;color:#3ddc6e}
-.thumb .verdict{position:absolute;top:12px;right:12px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:100px;display:none}
-.card.v-oui .verdict{background:#3ddc6e;color:#0c2b16;display:block}
-.card.v-peut .verdict{background:#f5c93d;color:#3a2f05;display:block}
-.card.v-non .verdict{background:#e05656;color:#3d0e0e;display:block}
-.meta{padding:20px 22px 24px}
-.meta h2{font-size:1.05rem;margin-bottom:8px;color:#f2ede4}
-.meta p{font-size:.88rem;color:#a89f90;margin-bottom:12px}
-.chips{display:flex;gap:6px;margin-bottom:14px}
-.chips i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid rgba(255,255,255,.2)}
-.links{display:flex;gap:14px;margin-bottom:16px;font-size:.82rem;font-weight:700}
-.links a.mk{color:#3ddc6e}
-.links a.src{color:#8f8878}
-.links a.src:hover{color:#f2ede4}
-.vote{display:flex;gap:8px}
-.vote button{flex:1;border:1.5px solid #3a3a3a;background:transparent;color:#b8b0a2;border-radius:10px;padding:9px 4px;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;transition:all .15s}
-.vote button:hover{border-color:#777}
-.vote button.on-oui{background:#3ddc6e;border-color:#3ddc6e;color:#0c2b16}
-.vote button.on-peut{background:#f5c93d;border-color:#f5c93d;color:#3a2f05}
-.vote button.on-non{background:#e05656;border-color:#e05656;color:#3d0e0e}
-.active{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#1e2a5e;border:2px solid #ffd23f;border-radius:18px;padding:22px 26px;margin:26px 0 8px}
-.active .at{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(1rem,2.6vw,1.5rem);color:#fff;line-height:1.15}
-.active .at em{font-style:normal;color:#ffd23f}
-.active .ad{color:#c9d2f2;font-size:.9rem;margin-top:6px;max-width:44rem}
-.active a.ab{flex:none;background:#ffd23f;color:#101a3f;font-weight:700;font-size:1rem;text-decoration:none;border-radius:100px;padding:16px 32px;min-height:52px;display:inline-flex;align-items:center}
-.active a.ab:hover{background:#fff}
-.recap{position:fixed;bottom:0;left:0;right:0;background:#0d0d0d;border-top:1px solid #2c2c2c;padding:12px 24px;display:flex;gap:20px;justify-content:center;font-size:.82rem;color:#a89f90;z-index:20;flex-wrap:wrap}
-.recap b{color:#f2ede4}
-.recap .r-oui b{color:#3ddc6e}.recap .r-peut b{color:#f5c93d}.recap .r-non b{color:#e05656}
+body{font-family:'Outfit',sans-serif;background:var(--creme);color:var(--ink);font-size:18px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:56px 20px 96px}
+h1{font-weight:900;font-size:clamp(28px,4vw,44px);color:var(--vert);letter-spacing:-.01em}
+.intro{color:var(--mut);font-size:16px;margin-top:10px;max-width:46rem}
+section{margin-top:48px}
+h2{font-weight:800;font-size:clamp(20px,2.6vw,26px);color:var(--vert);margin-bottom:6px}
+.sub{color:var(--mut);font-size:15px;margin-bottom:20px}
+/* HOME FIGÉE */
+.homefigee{background:var(--vert);border-radius:24px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.homefigee .t{font-weight:900;font-size:clamp(20px,3vw,30px);color:#fff;line-height:1.15}
+.homefigee .t em{font-style:normal;color:var(--jaune)}
+.homefigee .d{color:#c9d2f2;font-size:15px;margin-top:8px;max-width:38rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:17px;padding:14px 32px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(.96)}
+/* BOUTONS PAGES */
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pg{display:flex;flex-direction:column;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;transition:box-shadow .15s}
+.pg:hover{box-shadow:0 8px 24px rgba(15,23,56,.14)}
+.pg b{font-size:17px;color:var(--vert)}
+.pg span{font-size:14px;color:var(--mut)}
+.pg .go{margin-top:8px;font-size:14px;font-weight:800;color:var(--vert);text-decoration:underline;text-underline-offset:3px}
+.pg.pack{background:var(--vert);border-color:var(--vert)}
+.pg.pack b,.pg.pack .go{color:var(--jaune)}
+.pg.pack span{color:#c9d2f2}
+/* ARCHIVES */
+details.arch{margin-top:56px;background:var(--sable);border-radius:18px;padding:8px 24px 20px}
+details.arch summary{cursor:pointer;list-style:none;font-weight:800;font-size:17px;color:var(--vert);padding:16px 0;min-height:44px;display:flex;align-items:center}
+details.arch summary::-webkit-details-marker{display:none}
+details.arch summary::after{content:'+';margin-left:auto;font-size:24px;font-weight:400}
+details.arch[open] summary::after{content:'–'}
+.arch p{font-size:14px;color:var(--mut);margin-bottom:14px}
+.arch ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.arch a{color:var(--vert);font-size:15px;font-weight:600;text-decoration:none;display:block;padding:8px 0;min-height:44px}
+.arch a:hover{text-decoration:underline}
+footer{margin-top:64px;font-size:14px;color:var(--mut)}
 </style>
 </head>
 <body><div class="wrap">
-<h1>Cafegraal — <em>les maquettes</em>, triées par décision</h1>
-<p class="intro">Deux dossiers : <b style="color:#3ddc6e">EN COURS</b> (la famille CAPS'ME v4–v7 et les wireframes de structure — le travail actif) et <b style="color:#e05656">À REVOIR</b> (toutes les autres pistes, conservées pour mémoire).</p>
-<div class="note"><b>Votez sur chaque carte</b> (vous et votre associé, chacun depuis son poste — le choix est enregistré dans le navigateur) : le récapitulatif s'affiche en bas de page. Polices : les équivalents libres les plus proches sont utilisés ; la licence réelle pourra être achetée à l'intégration Shopify.</div>
-<div class="legend"><span><i class="dot d-yes"></i>Retenu</span><span><i class="dot d-maybe"></i>À discuter</span><span><i class="dot d-no"></i>Écarté</span></div>
-<div class="active">
-  <div><div class="at">Maquette active : <em>da-home-15 (bleue)</em></div>
-  <div class="ad">Reconstruction complète du 09/12 — la seule version maintenue. C'est ici que se fait le travail.</div></div>
-  <a class="ab" href="maquettes/da-home-15.html" target="_blank">Ouvrir la maquette active →</a>
+<h1>Cafegraal — les maquettes.</h1>
+<p class="intro">La home figée, les fiches produit (gabarit unique Phase 2), les pages utiles. Les anciennes directions artistiques sont rangées en bas, dans les archives.</p>
+
+<section>
+<div class="homefigee">
+  <div>
+    <div class="t">Accueil — <em>version figée</em></div>
+    <div class="d">da-home-15, reconstruction du 09/12. C'est la référence : charte, textes et sections validés. Ne pas modifier sans accord.</div>
+  </div>
+  <a class="btn" href="maquettes/da-home-15.html" target="_blank">Ouvrir l'accueil →</a>
 </div>
-<div id="groups"></div>
+</section>
+
+<section>
+<h2>Fiches produit — gabarit unique</h2>
+<p class="sub">Une seule trame pour toutes les fiches, alimentée par un seul fichier de données. Chaque fiche : galerie, achat, accordéons, questions rapides, barre d'achat mobile.</p>
+<div class="pages">
+  <a class="pg pack" href="maquettes/pack-decouverte.html" target="_blank"><b>Pack découverte</b><span>19,95 € — 5 cafés, 50 capsules</span><span class="go">Voir la fiche →</span></a>
+  <a class="pg" href="maquettes/louxor.html" target="_blank"><b>Louxor</b><span>Intensité 6/14 — best-seller</span><span class="go">Voir la fiche →</span></a>
+  <a class="pg" href="maquettes/roma.html" target="_blank"><b>Roma</b><span>Intensité 10/14 — puissant</span><span class="go">Voir la fiche →</span></a>
+  <a class="pg" href="maquettes/amazone.html" target="_blank"><b>Amazone</b><span>Intensité 7/14 — lungo</span><span class="go">Voir la fiche →</span></a>
+  <a class="pg" href="maquettes/pompei.html" target="_blank"><b>Pompei</b><span>Intensité 14/14 — ristretto</span><span class="go">Voir la fiche →</span></a>
+  <a class="pg" href="maquettes/atlantide.html" target="_blank"><b>Atlantide</b><span>Intensité 5/14 — décaféiné</span><span class="go">Voir la fiche →</span></a>
+  <a class="pg" href="maquettes/machine-essenza-mini.html" target="_blank"><b>Machine Essenza Mini</b><span>99,00 € — accessoire</span><span class="go">Voir la fiche →</span></a>
+  <a class="pg" href="maquettes/tasse.html" target="_blank"><b>Tasse</b><span>Accessoire — prix à définir</span><span class="go">Voir la fiche →</span></a>
 </div>
-<div class="recap"><span class="r-oui">Retenus : <b id="c-oui">0</b></span><span class="r-peut">À discuter : <b id="c-peut">0</b></span><span class="r-non">Écartés : <b id="c-non">0</b></span><span>Sans vote : <b id="c-vide">0</b></span></div>
-<script>
-// [id, titre, description, palette, url original, catégorie]
-const cards = [
-// ——— PAGES DE CONVERSION ———
-// ——— STRUCTURE · WIREFRAMES (squelette du thème, avant DA) ———
-["da-home-01","DA v1.1 · HOME « Noir Crème Corail » ★ MAJ 03/12","La structure validée (wf-home v2) habillée : crème éditorial + noir (logo, footer) + corail #ff5c1c en accent unique, typos Fredoka/Quicksand/Space Mono. Mécaniques Grind intégrées : TICKER de preuves à pastilles ✓ sous le hero (EN 13432, OK Compost HOME, 0 alu 0 plastique*, compatibilité Nespresso® Original, abo -10 %, expé 48 h) et COMPARATIF en liste façon « Our pods vs their pods » (visuel capsule coupée au centre, ✓ verts / ✗ rouges, CTA « Essayer Cafegraal — 26,50 € »). + réassurance 5 pictos, gamme avec pack noir mis en avant, 3 pas, preuve certifs, abonnement, avis, portes B2B, FAQ, lettre, footer wordmark, sticky buy mobile. Placeholders [crochets] conservés.",["#faf6ef","#171310","#ff5c1c","#f0b429"],"","arevoir"],
-["da-home-02","DA v2 · HOME « Pop Solaire » ★ NOUVEAU","Variante chaude et colorée, 100 % centrée produit (abonnement retiré partout : nav, ticker, comparatif, FAQ, footer) : bandeau annonce corail, hero en dégradé miel, BANDEAU ILLUSTRATION DÉFILANT façon Grind (généré par IA : capsules, tasses, grains, feuilles, ✓ miel), gamme sur fond miel pâle, comparatif « nos capsules vs leurs capsules » sur bloc miel bordé noir, lettre sur fond pêche. CTA unique : pack découverte 26,50 € + ajout panier par café. Sticky buy mobile.",["#fff7ea","#ff5c1c","#f0b429","#171310"],"","arevoir"],
-["da-home-03","DA v3 · HOME « Menthe Citron » ★ NOUVEAU","Variante verte pop, 100 % centrée produit (zéro mention abonnement) : accent vert forêt #14684c (boutons, logo, kickers) + citron #ffd23f en à-plats (annonce, badge pack, pastilles, ronds 1-2-3), BANDEAU ILLUSTRATION DÉFILANT façon Grind décliné en vert (moka, capsules, branches de caféier, soleils), comparatif ✓/✗ sur bloc menthe bordé noir, hero en dégradé menthe. CTA unique : pack découverte 26,50 €. Sticky buy mobile.",["#fbfaf2","#14684c","#ffd23f","#171310"],"","arevoir"],
-["da-home-04","DA v4 · « Vert forêt » ★ STRUCTURE PROPRE","RESTRUCTURÉE (risque parasitisme écarté) : hero en arche arrondie, nav propre, section « Pourquoi pas l'aluminium ? » (≈500 ans / [x %] recyclées / 0 reste), codes de normes retirés de l'affichage, typos rondes. Base : (vert profond #11312B, crème #FBF8F6, CTA jaune assagi #F0C24B) et TYPOS RONDES (Fredoka titres + Quicksand textes) : annonce verte + header centré logo → hero photo plein cadre (H1 blanc + CTA jaune + 3 puces ✓) → 3 cartes colorées bleu/rose/vert + lien guide compatibilité → bénéfices ✓ + split vert « extraction parfaite » → bandeau presse [placeholders] → bloc preuve certifications façon médaillon Lépine (EN 13432 / OK Compost HOME) → produits avec onglets, pastilles couleur, variantes capsules et CTA jaune « Ajouter au panier » → « Complétez votre routine café » → strip réassurance vert → histoire fondateurs + stats → « Ils ont dit stop à l'aluminium » → avis 4 cartes → parrainage [à valider] → footer newsletter jaune + 4 colonnes. 100 % achat produit, zéro abonnement.",["#11312b","#fbf8f6","#ffc91f","#d97b8a"],"","arevoir"],
-["da-home-05","DA v5 · « Sauge & Ocre » ★ STRUCTURE PROPRE","Structure propre identique à la v4 (angle « Pourquoi pas l'aluminium ? », codes de normes retirés), typos rondes (Fredoka + Quicksand), coloris doux : vert mousse #42523F, crème #F8F5EE, CTA ocre doux #D3A955, cartes gris-bleu/vieux rose/sauge. Aucun ton flashy, 100 % achat produit, zéro abonnement.",["#42523f","#f8f5ee","#d3a955","#c08a7e"],"","arevoir"],
-["da-home-06","DA v6 · « Terracotta doux » ★ STRUCTURE PROPRE","Structure propre identique à la v4 (angle « Pourquoi pas l'aluminium ? », codes de normes retirés), typos rondes (Fredoka + Quicksand), coloris chaud assagi : brun terracotta #5C3A2E, crème rosé #FAF5F0, CTA abricot #D69C5E, cartes bleu grisé/terre cuite/sauge. Aucun ton flashy, 100 % achat produit, zéro abonnement.",["#5c3a2e","#faf5f0","#d69c5e","#c98d7a"],"","arevoir"],
-["da-home-07","DA v7 · « Ardoise & Sable » ★ STRUCTURE PROPRE","Structure propre identique à la v4 (angle « Pourquoi pas l'aluminium ? », codes de normes retirés), typos rondes (Fredoka + Quicksand), coloris premium feutré : bleu ardoise #2F3E46, crème #F7F4EF, CTA sable #CBB083, cartes ardoise/taupe/vert grisé. Aucun ton flashy, 100 % achat produit, zéro abonnement.",["#2f3e46","#f7f4ef","#cbb083","#b08d92"],"","arevoir"],
-["da-home-08","DA v8 · « Beurre Sauge » — Grind retravaillé ★ NOUVEAU","Proposition façon Grind mais à notre main : crème beurre #F8F1DE, boutons sauge profond #5B7153, miel doux #D9A94F — pas de rose. Ticker de preuves à pastilles ✓ (compostable à domicile certifiée, 0 alu*, compatibilité, 5 cafés, 48 h), BANDEAU ILLUSTRATION DÉFILANT (version verte), comparatif « Pourquoi pas l'aluminium ? » en liste ✓ verts / ✗ rouges avec visuel capsule coupée, gamme pack noir + 5 cafés avec ajout panier, preuve compostable en langage clair (codes de normes retirés), avis, B2B, FAQ. 100 % achat produit, zéro abonnement.",["#f8f1de","#5b7153","#d9a94f","#1c1a15"],"","arevoir"],
-["da-home-15","DA v15 · « Refonte Home B2C » BLEUE — MAQUETTE ACTIVE ★ RECONSTRUCTION 09/12","La seule version maintenue. Reconstruite selon le brief « Reconstruction » du 09/12 (remplace tous les précédents) : bandeau livraison 39/45 €, MENU mobile, hero « Les capsules aluminium se trient. Les nôtres se compostent. », marquee 40 s 5 arguments, pack découverte + 5 cafés en carrousel (sans prix ni ajout), « Ils nous font confiance », avis, « Pour aller avec », 3 étapes + vidéo, tableau « Et la capsule, elle finit où ? », calculateur ×365, abonnement −5 % dès 10 tubes, FAQ 8 questions, « Prêt à changer de capsule ? », footer 4 colonnes. Palette bleu nuit + jaune + crème, typo Outfit.",["#1e2a5e","#0f1738","#ffd23f","#faf6ec"],"","encours"],
-["da-home-09","DA v9 · « Saturé » — façon Boku ★ NOUVEAU","Proposition sur la FORME Boku (helloboku.com), formule commerciale adaptée Cafegraal : VERT SATURÉ #0E7A4A + lime #C8F06A + CTA jaune #FFD23F, typo Outfit (la leur). Mécaniques reprises : trustline « Excellent — [4,x/5] » dès le top, hero bloc saturé à ACTION UNIQUE (pack 26,50 €), marquee noir à claims, « Nos essentiels » avec badges (Best-seller…), GROS CHIFFRES (≈500 ans / [x %] / 0), CALCULATEUR interactif « Combien de capsules jetez-vous par an ? » (curseur → capsules/an + kg d'alu évités, hypothèse 1,3 g [à sourcer]), mission « Remplacer l'aluminium par le compost », badge garantie Satisfait ou remboursé [à valider], avis, 4 piliers. 100 % achat produit, zéro abonnement, codes de normes non affichés.",["#0e7a4a","#c8f06a","#ffd23f","#122b1e"],"","encours"],
-["da-home-10","DA v10 · « Saturé Encre & Ciel » — déclinaison Boku ★ NOUVEAU","Déclinaison couleur de la v9 (structure façon Boku conservée à l'identique : trustline, hero action unique pack 26,50 €, marquee, essentiels à badges, gros chiffres, CALCULATEUR capsules → kg d'alu, mission, garantie [à valider], avis, piliers). Palette : bleu saturé #1450B4 + ciel #9FD8FF + CTA jaune #FFD23F sur crème froide #F6F8FC. 100 % achat produit, zéro abonnement, codes de normes non affichés.",["#1450b4","#9fd8ff","#ffd23f","#101c2e"],"","encours"],
-["da-home-11","DA v11 · « Saturé Braise » — déclinaison Boku ★ NOUVEAU","Déclinaison couleur de la v9 (structure façon Boku conservée à l'identique : trustline, hero action unique pack 26,50 €, marquee, essentiels à badges, gros chiffres, CALCULATEUR capsules → kg d'alu, mission, garantie [à valider], avis, piliers). Palette : terracotta saturé #C9501F + abricot #FFC48F + CTA jaune #FFD23F sur crème chaude #FFF6EE. 100 % achat produit, zéro abonnement, codes de normes non affichés.",["#c9501f","#ffc48f","#ffd23f","#2b1710"],"","encours"],
-["da-home-13","DA v13 · « Refonte Home B2C » — base Boku, correctifs Claude ★ TRAVAIL ACTIF","v12 + correctifs du brief « HOME V12 → V13 » (impulsés par Claude) : SECTION CAFÉS restructurée « Par où commencer ? » — pack découverte en GRANDE CARTE pleine largeur (badge « Idéal pour commencer », phrase, prix, CTA Ajouter au panier) + rangée de 5 cafés COMPACTS (arôme, intensité, prix, ajout rapide ; badges « Best-seller » sur Luxor/Roma [à désigner], « Décaféiné » sur Atlantide ; pas de carrousel desktop) + rangée « Pour aller avec » (2 tuiles : Tasses & accessoires, Machines [si en vente]). COMPARATIF revenu NEUTRE (4 lignes, colonne alu grise sans croix ni chiffre ni citation, CTA « Goûter le pack découverte » + « Voir tous les cafés » + « Nos preuves et sources → »). CALCULATEUR sans statistique : 2 PILES de capsules qui se remplissent (grise « à trier » / verte « au composteur », plafond 100 icônes puis « + »), question « Chaque tasse laisse une capsule. Que doit-elle devenir ? ». FAQ : certification en ligne claire, « sans blocage, sans forcer » retiré [tests machines]. AVIS : note/nombre fournis par le widget (rien en dur), 2 verbatims réels, pas de 3e. HÔTELS : bloc logos MASQUÉ (placeholder en commentaire, affichage seulement avec accords écrits). Toutes les notes de travail regroupées dans un panneau « Notes de maquette » repliable fermé en bas de page. Sticky mobile « Goûter le pack découverte ».",["#0e7a4a","#c8f06a","#ffd23f","#122b1e"],"","encours"],
-["da-home-12","DA v12 · « Refonte Home B2C » — base Boku, brief du 04/12","Version précédente (supplantée par la v13) : refonte complète de la home selon le brief du 04/12 — bandeau défilant agrandi à flat icons + strip réassurance façon Boku, 6 essentiels, comparatif durci (croix rouges + arguments sourcés CITEO / Que Choisir, depuis revenu neutre en v13), calculateur avec g d'alu et équivalent canettes (depuis retirés), avis widget CAROUSEL, hôtels en défilement, FAQ du site actuel, livraison redistribuée. Conservée pour mémoire.",["#0e7a4a","#c8f06a","#ffd23f","#122b1e"],"","arevoir"],
-["wf-home","Structure · Wireframe HOME v2 ★ MAJ 03/12","Refonte complète selon le brief : produits au 2e écran (pack 26,50 € en carte mise en avant « Idéal pour commencer » + 5 cartes cafés avec étoiles/prix/ajout rapide en modale) → barre de réassurance 5 pictos → comment ça marche → comparatif vs alu → preuve compostable → section abonnement dédiée (23,85 €, souplesse) → avis détaillés avec répartition → portes B2B → FAQ rédigée (6 Q) → lettre. Annotations colorées (gris/orange/rouge) + récap « À fournir / À valider » en bas de page + CTA d’achat collant sur mobile.",["#f4f4f1","#e3e3de","#e8a33d","#e05a45"],"","arevoir"],
-["wf-produit","Structure · Wireframe FICHE PRODUIT v3 ★ MAJ 03/12","Refonte standards fiche 2026 : prix + bouton visibles sans scroller (H1 « Pack découverte », slogan en accroche, note ancre → avis, prix/capsule, 4 puces fusionnées, rangée d’icônes supprimée) → étape 1 machine (Original par défaut ✓, carte Vertuo non compatible, état désactivé montré) → étape 2 offres (achat unique 26,50 € par défaut / abonnement 23,85 € avec sélecteur de fréquence / Pack ×2 [à définir]) → réassurance complète sous le bouton → bulles vidéo déplacées après l’achat → « Ce que contient le pack » → accordéons → avis → histoire descendue en bas → cross-sell. + vignettes d’état (machine non compatible, panier + barre livraison offerte), sticky buy, récap À fournir/À valider.",["#f4f4f1","#e3e3de","#e8a33d","#e05a45"],"","encours"],
-["wf-produit-sku","Structure · Wireframe FICHE SKU (café seul) ★ NOUVEAU","Même template que la fiche pack, instance « café » : H1 [nom du café], profil aromatique + intensité (sans origines ni torréfaction), offres adaptées (achat unique par défaut, abonnement badgé « recommandé » car réassort naturel, lot ×N [à définir]), bloc « Le café en détail » remplaçant « contenu du pack », cross-sell autres cafés + pack découverte. 1 template, 6 fiches (5 SKU + pack).",["#f4f4f1","#e3e3de","#e8a33d","#e05a45"],"","encours"],
-["wf-hotel","Structure · Wireframe LANDING HÔTEL v2 ★ MAJ 03/12","Refonte pour trafic campagnes e-mail / avant-call : une page, un objectif, 3 niveaux d’engagement (kit échantillons → devis → appel 15 min avec widget agenda). Header minimal (logo + devis, retour boutique viré), hero avec variantes H1 par ?segment=, barre de preuves 4 cases [placeholders], bénéfices par profil (direction/achats/RSE), étapes test→devis→réassort, SIMULATEUR de budget (chambres × occupation × capsules) qui pré-remplit le devis, bloc logistique achats, bloc PPWR prudent [juriste], 2 formulaires (devis 6 champs + kit allégé) avec RGPD et champs UTM cachés, écran de remerciement avec next step, FAQ 7 Q rédigées, sticky kit sur mobile, récap À fournir/À valider.",["#f4f4f1","#e3e3de","#e8a33d","#e05a45"],"","arevoir"],
-["landing-hotel-a-dossier","Landing Hôtels A · « Le Dossier » ★ NOUVEAU","Proposition A (2/12) — argumentaire à gauche, formulaire STICKY à droite qui suit le scroll : l'hôtelier lit le dossier, le chiffrage reste sous la main. Contenu 100 % script v9.3, mécanique DUR : bloc « Urgent — déjà en vigueur » (13 → 27 critères, 12 obligatoires) + bloc « Dur à entendre » (vos actions écologiques vidées de leur sens, checklist ✓/✗, 500 ans vs 12 semaines) + gain « On a fait économiser ≈ 2 900 €/an » (0,37 → 0,329 €) + preuve sociale (88 hôtels, 8 logos, avis) + objections du script (« Trop cher », « Greenwashing », « Mes clients s'en fichent ») traitées en cartes. DA Ocean Rouge (crème × corail, Baloo 2 × Nunito, Fraunces italique).",["#faf8f4","#e5604a","#1a1a1a","#5ecca5"],"","arevoir"],
-["landing-hotel-b-simulateur","Landing Hôtels B · « Le Simulateur » ★ NOUVEAU","Proposition B (2/12) — hero sombre + SIMULATEUR interactif : l'hôtelier règle chambres × capsules/jour et voit ses économies annuelles et les capsules alu évitées (base cas réel −0,041 €/capsule, à chiffrer en visio). Puis bande rouge urgence « 13 → 27 », comparatif barres 12 semaines vs 500 ans, preuve sociale (88 hôtels, logos, avis), formulaire « Qu'est-ce que ça représente pour votre hôtel ? » + microcopie « Mardi ou jeudi ? ». Le prospect joue avec SES chiffres avant même le RDV.",["#1a1a1a","#e5604a","#faf8f4","#5ecca5"],"","arevoir"],
-["landing-hotel-c-match","Landing Hôtels C · « Le Match » ★ NOUVEAU","Proposition C (2/12) — comparatif verdict façon « nous vs eux » : tableau Alu vs Cafegraal sur 5 critères hôteliers (après usage, équipes, classement, prix constaté 0,37 € vs 0,329 €, image au réveil du client), verdict 5 – 0 + CTA. Puis carte urgence bordure corail (13 → 27, 12 obligatoires), bloc économies « On a fait économiser ≈ 2 900 €/an », 88 hôtels + logos + avis, section action sombre avec formulaire. La plus frontale : le verdict est rendu avant même le formulaire.",["#faf8f4","#e5604a","#1b1916","#fbe7e0"],"","arevoir"],
-["17-ocean-rouge","Refonte accueil · « Ocean Rouge »","La voie N°1 de la planche DA appliquée à la refonte de l'accueil, sur la structure que votre associé avait aimée (WTR) : crème éditoriale #FAF8F4, rouge corail signature #E5604A (boutons, mots-clés, wordmark), menthe réservé au bloc de preuve compostable (12 sem / 500 ans / 0 alu + badges), Fraunces italique corail en accent. Hero split texte/photo, nav avec CTA « Pack découverte », gamme 5 cafés, bannière hôtellerie « Vos étoiles aussi. », témoignage, avis, FAQ, lettre sur voile corail, footer charbon × wordmark corail. Baloo 2 × Nunito × Space Mono.",["#e5604a","#faf8f4","#5ecca5","#1b1916"],"","arevoir"],
-["da-propositions","Planche · Propositions DA","3 directions artistiques pour la landing ET le site (base commune : Baloo 2 × Nunito, rondes mais mesurées) — N°1 « Ocean Rouge » : rouge corail signature sur crème éditoriale (le plus différenciant) ; N°2 « Menthe » : menthe compostable × charbon premium (le plus rassurant) ; N°3 « Blocks » : esprit Poppi assagi, un bloc = une couleur, crème + filets noirs (le plus fantaisiste). Chaque voie est montrée sur le vrai contenu de la landing hôtels (hero + bloc 13 → 27).",["#e5604a","#5ecca5","#f8ebda","#141313"],"","arevoir"],
-["landing-hotel","Page · Landing Hôtels — AIDA ★","v6 — le pitch en 6 écrans, 100 % script v9.3 : une idée par écran, texte minimal. Hero « Vos étoiles aussi. » + form 4 champs (« Mardi ou jeudi ? ») → 13 → 27 critères DD (réforme 2022, 12 obligatoires) → compost 12 sem vs 500 ans → « des économies à la clé » (0,37 → 0,329 € = 2 900 €) + 8 logos → 88 hôtels + map monde → « Pas ici. » anti-greenwashing (OK Compost HOME / TÜV / EN 13432) → action « Qu'est-ce que ça pourrait représenter pour votre hôtel ? ». Espresso × crème, ondulations, serif Fraunces.",["#161210","#ff5c1c","#f0b429","#f6f1e5"],"","arevoir"],
-// ——— RETENU : direction noire (réf. Nespresso + logo) × typos rondes ———
-["14b-noir-orange","14b · « Noir Orange » — MUD\\WTR × typos rondes ★","Structure MUD\\WTR (noir, tickers mono, cartes bordées) réécrite avec Fredoka + Quicksand : le sérieux du noir, l'accent orange flashy, la rondeur des typos.",["#0d0c0a","#ff5c1c","#f0b429","#f4efe6"],"https://mudwtr.com","arevoir"],
-["14c-noir-lime","14c · « Noir Lime » — MUD\\WTR × typos rondes","Même structure que 14b, accent lime (clin d'œil direct à MUD\\WTR, lecture « compost »). Mêmes typos rondes.",["#0d0c0a","#d7fd35","#f0b429","#f4efe6"],"https://mudwtr.com","arevoir"],
-["14-mudwtr","14 · MUD\\WTR (original)","Conversion pure sur noir : tickers mono, serif + lime, produits bordés, témoignages, FAQ, wordmark.",["#111111","#d7fd35","#efefe9","#1b1b1b"],"https://mudwtr.com","arevoir"],
-["09-typology","9 · Typology","Minimalisme éditorial : hero centré, index produits numéroté, splits noir/blanc. La rigueur des tableaux/certifs reste une greffe possible.",["#ffffff","#f4f4f2","#141414","#d4d4d4"],"https://typology.com","arevoir"],
-["05-blueland","5 · Blueland","v2 haute fidélité : palette exacte, structure section par section — catégories, stats, best-sellers, citation, avis, certifications.",["#ffffff","#0b1057","#133cd1","#a0ddff","#e71a4e"],"https://blueland.com","arevoir"],
-["05b-blueland-cafe","5b · Blueland — variante « Café »","Même structure, palette propre Cafegraal : brun café, terracotta, crème, miel, vert annonce.",["#faf3ec","#332015","#c75b39","#f0b429","#2e7d52"],"https://blueland.com","arevoir"],
-["05c-blueland-foret","5c · Blueland — variante « Forêt »","Même structure, palette propre Cafegraal : vert forêt, orange vif, crème verte, jaune.",["#f2f7f0","#14261e","#1d6b4f","#e8641a","#ffd23e"],"https://blueland.com","arevoir"],
-["05d-blueland-sauge","5d · « Poudré sauge » — recette Grind transposée","Pastel sauge dominant + navy ardoise + accent unique orange brûlé : la recette Grind (poudré/sombre/vif) sans le rose.",["#eef0e2","#1f2a44","#d95d39","#f0b429","#cfe3b8"],"https://grind.co.uk","arevoir"],
-["05e-fusion","5e · « Fusion » — sauge/navy + orange flashy","Base sobre sauge + navy ardoise, accent orange flashy saturé (bandeau, boutons, badges). Typos Fredoka (titres) + Quicksand (textes).",["#eef0e2","#1f2a44","#ff5c1c","#ffd23e","#cfe3b8"],"https://blueland.com","arevoir"],
-["05f-retournee","5f · « Retournée » — Blueland en mode audacieux","Mêmes sections, retournées : marquee défilant, hero décalé photo en arche + stickers, cartes à ombre dure, bande navy inclinée, wordmark géant.",["#eef0e2","#1f2a44","#ff5c1c","#ffd23e","#cfe3b8"],"https://blueland.com","arevoir"],
-["05g-blocs","5g · « Blocs » — Blueland en mode éditorial","Hero = grand bloc orange + carte photo inclinée + mot géant en filigrane, catégories photo pleine hauteur, stats sur navy, rail horizontal, wordmark plein.",["#ff5c1c","#16203a","#eef0e2","#ffd23e","#cfe3b8"],"https://blueland.com","arevoir"],
-["00-typos","Outil · Comparatif typos rondes","Nunito Sans / Quicksand / Baloo 2 / Varela Round — même texte, même palette, seule la typo change. Page de travail typo.",["#faf3ec","#332015","#c75b39","#f0b429"],"","arevoir"],
-// ——— À DISCUTER : pistes qui ont suscité de l'intérêt ———
-["04-omsom","4 · Omsom","Maximaliste : starburst jaune, marquee noir, cartes bordées, chiffres sur fond noir.",["#f7f3da","#fd5225","#aceb9f","#f0c3f4","#ffe94a"],"https://omsom.com","arevoir"],
-["15-poppi","15 · Poppi","Maximalisme pop : titre géant tricolore, cartes saveurs pleines couleurs, tableau « nous vs eux », wordmark.",["#fdf3e3","#e8385d","#8ce03a","#8b3ddf","#ff8b2d"],"https://drinkpoppi.com","arevoir"],
-["16-grind","16 · Grind","Rose poudré + serif : hero promo, barre de preuves, rail produits, bannière abonnement sombre, « nos capsules vs les leurs », quiz, avis sombres, FAQ.",["#f5dadb","#e8d4d8","#2d2926","#2b3641","#d7fd35","#8c174b"],"https://grind.co.uk","arevoir"],
-// ——— ÉCARTÉS ———
-["01-fishwife","1 · Fishwife","Hero photo + carte crème, collections défilantes, icônes illustrées, tableau comparatif, bande verte.",["#fffcf3","#fdcd62","#3ba76b","#c7e0c3","#010101"],"https://eatfishwife.com","arevoir"],
-["02-graza","2 · Graza","Hero photo plein cadre, section lime « pack », manifeste, wordmark géant, marquees.",["#f6e6d9","#3c422e","#d1e030","#9eef80","#fff4ec"],"https://graza.co","arevoir"],
-["03-ghia","3 · Ghia","Grille produits avec badges, feature bleue, pile de parfums colorés, blobs coffrets, footer géant.",["#fef6ee","#651c32","#ef6079","#f0e87b","#3b6fd4"],"https://drinkghia.com","arevoir"],
-["06-whogivesacrap","6 · Who Gives A Crap","Hero bleu coupé en biais, mosaïque photos, abonnement + « fighter », blob impact.",["#0f47ff","#f5f0e0","#7ddb52","#3fae5a","#ffffff"],"https://whogivesacrap.org","arevoir"],
-["07-tonys","7 · Tony's Chocolonely","Capitales géantes rouges, tuiles produits colorées, bande mission, actualités, footer rouge.",["#f1f1ec","#eb0000","#ffed00","#006be1","#000000"],"https://tonyschocolonely.com","arevoir"],
-["08-onyx","8 · Onyx Coffee Lab","Hero bordeaux + script, duos de cartes photos, arches, footer noir avec wordmark géant.",["#fbfaf3","#000000","#dbd5ca","#4a1520","#eee9df"],"https://onyxcoffeelab.com","arevoir"],
-["10-belleville","10 · Belleville Brûlerie","Hero rouge split, étapes à icônes, top 3 produits, presse, actus photo, footer navy.",["#e63946","#1f2a44","#fafafa","#141414","#ffffff"],"https://cafesbelleville.com","arevoir"],
-["11-cometeer","11 · Cometeer","Café en capsule : hero + Oswald, 4 arguments photo, fiche pack abonnement/unique, FAQ sombre, étapes, logos.",["#f3f5e8","#2c2b2b","#f5d577","#574cd5"],"https://cometeer.com","arevoir"],
-["12-bruvi","12 · Bruvi","Tech éco : hero split bleu, vagues navy, « 4 raisons » à icônes, photo plein cadre, gamme sur crème.",["#004e7c","#edf8f8","#fff7e1","#f58a6c","#ffffff"],"https://bruvi.com","arevoir"],
-["13-chamberlain","13 · Chamberlain Coffee","Lifestyle DTC : hero photo, best-sellers avec panier, catégories rondes, abonnements, avis UGC, fondateur.",["#e3ecf1","#13294b","#215732","#ffffff","#e8a020"],"https://chamberlaincoffee.com","arevoir"],
-];
-const GROUPS = [
-  ["encours","EN COURS","p-oui","Le travail actif : la BASE RETENUE = la structure façon Boku — v13 REFONTE (brief du 04/12 + correctifs Claude, travail actif) + v9/v10/v11 (variantes couleurs de référence) + les wireframes de structure conservés : FICHE PRODUIT template V3 et FICHE SKU. C'est ici que se joue le choix final.","section-retenu"],
-  ["arevoir","À REVOIR","p-non","Tout le reste : anciennes directions, pistes écartées et modules en réserve, conservés pour mémoire et comparaison.","section-ecarte"],
-];
-const KEY='cg-votes';
-let votes=JSON.parse(localStorage.getItem(KEY)||'{}');
-const VOTE_LABEL={oui:'Retenu',peut:'À discuter',non:'Écarté'};
-function save(){localStorage.setItem(KEY,JSON.stringify(votes));render();}
-function counts(){const c={oui:0,peut:0,non:0,vide:0};cards.forEach(x=>{const v=votes[x[0]];v?c[v]++:c.vide++});return c;}
-function cardHTML(c){
-  const v=votes[c[0]]||'';
-  return `<div class="card ${v?'v-'+v:''}">
-    <a class="thumb" href="maquettes/${c[0]}.html" target="_blank"><span>${c[0].split('-')[0]}</span><span class="verdict">${v?VOTE_LABEL[v]:''}</span></a>
-    <div class="meta"><h2>${c[1]}</h2><p>${c[2]}</p>
-    <div class="chips">${c[3].map(x=>`<i style="background:${x}"></i>`).join("")}</div>
-    <div class="links"><a class="mk" href="maquettes/${c[0]}.html" target="_blank">Voir la copie →</a>${c[4] ? `<a class="src" href="${c[4]}" target="_blank">Voir l'original ↗</a>` : ''}</div>
-    <div class="vote">
-      <button class="${v==='oui'?'on-oui':''}" onclick="vote('${c[0]}','oui')">👍 Retenir</button>
-      <button class="${v==='peut'?'on-peut':''}" onclick="vote('${c[0]}','peut')">🤔 À discuter</button>
-      <button class="${v==='non'?'on-non':''}" onclick="vote('${c[0]}','non')">👎 Écarter</button>
-    </div></div>
-  </div>`;
-}
-function render(){
-  document.getElementById('groups').innerHTML = GROUPS.map(g=>{
-    const list = cards.filter(c=>c[5]===g[0]);
-    return `<section class="${g[4]}">
-      <div class="cathead"><h2>${g[1]}</h2><span class="pill ${g[2]}">${list.length} maquette${list.length>1?'s':''}</span></div>
-      <p class="catdesc">${g[3]}</p>
-      <div class="grid">${list.map(cardHTML).join("")}</div>
-    </section>`;
-  }).join("");
-  const c=counts();
-  document.getElementById('c-oui').textContent=c.oui;
-  document.getElementById('c-peut').textContent=c.peut;
-  document.getElementById('c-non').textContent=c.non;
-  document.getElementById('c-vide').textContent=c.vide;
-}
-function vote(id,v){votes[id] = votes[id]===v ? undefined : v; save();}
-render();
-</script>
+</section>
+
+<section>
+<h2>Abonnement et panier</h2>
+<p class="sub">Composition de l'abonnement (10 tubes minimum, −5 %) et panier de démonstration avec barre de livraison offerte.</p>
+<div class="pages">
+  <a class="pg" href="maquettes/abonnement.html" target="_blank"><b>Abonnement</b><span>Composez votre abonnement</span><span class="go">Ouvrir →</span></a>
+  <a class="pg" href="maquettes/panier.html" target="_blank"><b>Panier</b><span>Barre 3 états, suggestions</span><span class="go">Ouvrir →</span></a>
+</div>
+</section>
+
+<section>
+<h2>Pages utiles</h2>
+<p class="sub">Textes validés, reliées depuis le footer et les fiches.</p>
+<div class="pages">
+  <a class="pg" href="maquettes/faq.html" target="_blank"><b>FAQ</b><span>Toutes les questions</span><span class="go">Ouvrir →</span></a>
+  <a class="pg" href="maquettes/livraison-et-retours.html" target="_blank"><b>Livraison et retours</b><span>Frais, délais, rétractation</span><span class="go">Ouvrir →</span></a>
+</div>
+</section>
+
+<details class="arch">
+<summary>Archives — anciennes directions artistiques (conservées pour mémoire)</summary>
+<p>Anciennes pistes d'accueil et wireframes de travail. Aucune n'est maintenue : la référence est la version figée ci-dessus.</p>
+<ul>
+<li><a href="maquettes/da-home-13.html" target="_blank">DA v13 — base Boku, correctifs Claude</a></li>
+<li><a href="maquettes/da-home-12.html" target="_blank">DA v12 — refonte home B2C (04/12)</a></li>
+<li><a href="maquettes/da-home-11.html" target="_blank">DA v11 — Saturé Braise</a></li>
+<li><a href="maquettes/da-home-10.html" target="_blank">DA v10 — Saturé Encre &amp; Ciel</a></li>
+<li><a href="maquettes/da-home-09.html" target="_blank">DA v9 — Saturé, façon Boku</a></li>
+<li><a href="maquettes/da-home-08.html" target="_blank">DA v8 — Beurre Sauge</a></li>
+<li><a href="maquettes/da-home-07.html" target="_blank">DA v7 — Ardoise &amp; Sable</a></li>
+<li><a href="maquettes/da-home-06.html" target="_blank">DA v6 — Terracotta doux</a></li>
+<li><a href="maquettes/da-home-05.html" target="_blank">DA v5 — Sauge &amp; Ocre</a></li>
+<li><a href="maquettes/da-home-04.html" target="_blank">DA v4 — Vert forêt</a></li>
+<li><a href="maquettes/da-home-03.html" target="_blank">DA v3 — Menthe Citron</a></li>
+<li><a href="maquettes/da-home-02.html" target="_blank">DA v2 — Pop Solaire</a></li>
+<li><a href="maquettes/da-home-01.html" target="_blank">DA v1.1 — Noir Crème Corail</a></li>
+<li><a href="maquettes/wf-home.html" target="_blank">Wireframe home v2</a></li>
+<li><a href="maquettes/wf-produit.html" target="_blank">Wireframe fiche produit v3</a></li>
+<li><a href="maquettes/wf-produit-sku.html" target="_blank">Wireframe fiche SKU</a></li>
+<li><a href="maquettes/wf-hotel.html" target="_blank">Wireframe landing hôtel v2</a></li>
+<li><a href="maquettes/landing-hotel.html" target="_blank">Landing hôtels AIDA</a></li>
+<li><a href="maquettes/landing-hotel-a-dossier.html" target="_blank">Landing hôtels A — Le Dossier</a></li>
+<li><a href="maquettes/landing-hotel-b-simulateur.html" target="_blank">Landing hôtels B — Le Simulateur</a></li>
+<li><a href="maquettes/landing-hotel-c-match.html" target="_blank">Landing hôtels C — Le Match</a></li>
+<li><a href="maquettes/da-propositions.html" target="_blank">Planche — Propositions DA</a></li>
+<li><a href="maquettes/17-ocean-rouge.html" target="_blank">17 — Ocean Rouge</a></li>
+<li><a href="maquettes/16-grind.html" target="_blank">16 — Grind</a></li>
+<li><a href="maquettes/15-poppi.html" target="_blank">15 — Poppi</a></li>
+<li><a href="maquettes/14-mudwtr.html" target="_blank">14 — MUD\WTR</a></li>
+<li><a href="maquettes/14b-noir-orange.html" target="_blank">14b — Noir Orange</a></li>
+<li><a href="maquettes/14c-noir-lime.html" target="_blank">14c — Noir Lime</a></li>
+<li><a href="maquettes/13-chamberlain.html" target="_blank">13 — Chamberlain Coffee</a></li>
+<li><a href="maquettes/12-bruvi.html" target="_blank">12 — Bruvi</a></li>
+<li><a href="maquettes/11-cometeer.html" target="_blank">11 — Cometeer</a></li>
+<li><a href="maquettes/10-belleville.html" target="_blank">10 — Belleville Brûlerie</a></li>
+<li><a href="maquettes/09-typology.html" target="_blank">9 — Typology</a></li>
+<li><a href="maquettes/08-onyx.html" target="_blank">8 — Onyx Coffee Lab</a></li>
+<li><a href="maquettes/07-tonys.html" target="_blank">7 — Tony's Chocolonely</a></li>
+<li><a href="maquettes/06-whogivesacrap.html" target="_blank">6 — Who Gives A Crap</a></li>
+<li><a href="maquettes/05-blueland.html" target="_blank">5 — Blueland</a></li>
+<li><a href="maquettes/05b-blueland-cafe.html" target="_blank">5b — Blueland Café</a></li>
+<li><a href="maquettes/05c-blueland-foret.html" target="_blank">5c — Blueland Forêt</a></li>
+<li><a href="maquettes/05d-blueland-sauge.html" target="_blank">5d — Poudré sauge</a></li>
+<li><a href="maquettes/05e-fusion.html" target="_blank">5e — Fusion</a></li>
+<li><a href="maquettes/05f-retournee.html" target="_blank">5f — Retournée</a></li>
+<li><a href="maquettes/05g-blocs.html" target="_blank">5g — Blocs</a></li>
+<li><a href="maquettes/04-omsom.html" target="_blank">4 — Omsom</a></li>
+<li><a href="maquettes/03-ghia.html" target="_blank">3 — Ghia</a></li>
+<li><a href="maquettes/02-graza.html" target="_blank">2 — Graza</a></li>
+<li><a href="maquettes/01-fishwife.html" target="_blank">1 — Fishwife</a></li>
+<li><a href="maquettes/00-typos.html" target="_blank">Outil — Comparatif typos rondes</a></li>
+</ul>
+</details>
+
+<footer>Galerie de travail Cafegraal — les pages s'ouvrent dans un nouvel onglet. Les anciens votes de galerie (navigateur) ne sont plus utilisés : la décision est prise, la home est figée.</footer>
+</div>
 </body></html>
