@@ -166,32 +166,52 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .avis h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
 .avis .kick{text-align:center;color:var(--vert)}
 /* QUESTIONS RAPIDES */
-.qr{background:var(--creme)}
-.qr .kick{color:var(--vert)}
-.qr h2{font-size:clamp(26px,3.6vw,40px)}
+.qr{background:var(--blanc)}
+.qr .kick{color:var(--vert);text-align:center}
+.qr h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
 .qrtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
-.qtile{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px}
-.qtile b{font-size:16px;color:var(--ink)}
-.qtile p{font-size:15px;color:var(--mut);margin-top:6px}
-.qr .more{margin-top:20px}
-.qr .mc{font-size:15px;color:var(--mut);display:inline-block;margin-top:10px}
-/* POUR ALLER AVEC */
-.pouraller{background:var(--creme);padding-top:0}
-.pouraller h2{font-size:clamp(22px,3vw,30px);color:var(--vert)}
-.pouraller .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.tile{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px}
-.tile:hover{box-shadow:0 8px 24px rgba(15,23,56,.14)}
-.tile .tp{background:var(--creme);border:2px dashed var(--line);border-radius:14px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:8px}
-.tile b{font-size:17px}
-.tile span{font-size:15px;color:var(--mut)}
-.tile .lnk{font-size:14px}
-/* AUTRES CAFÉS */
-.plus{background:var(--sable)}
-.plus h2{font-size:clamp(24px,3vw,32px);color:var(--vert)}
-/* STICKY BAR MOBILE */
-.stickybuy{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--creme);border-top:1.5px solid var(--line);padding:10px 16px;align-items:center;gap:12px}
-.stickybuy .sb-p{font-weight:800;font-size:17px;color:var(--ink);white-space:nowrap}
-.stickybuy .addbtn{flex:1}
+.qtile{background:var(--creme);border-radius:16px;padding:22px 20px}
+.qtile b{display:block;font-size:16px;margin-bottom:8px;color:var(--vert)}
+.qtile p{font-size:15px;color:var(--mut);margin:0}
+.qr .more{text-align:center;margin-top:26px;font-size:15px}
+.qr .more .lnk{margin-bottom:8px;display:inline-block}
+.qr .more .mc{font-size:15px;color:var(--mut)}
+/* GOÛTEZ-LES TOUS / POUR ALLER AVEC */
+.plus{background:var(--blanc)}
+.plus h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--vert);margin-bottom:24px}
+.plus .prods{grid-template-columns:repeat(5,1fr)}
+.pouraller{background:var(--creme)}
+.pouraller h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--vert);margin-bottom:24px}
+.pouraller .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 12px rgba(15,23,56,.08);text-decoration:none;color:inherit}
+.tile .tp{width:120px;height:120px;background:var(--creme);border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mut);text-align:center;padding:8px}
+.tile b{display:block;font-size:20px}
+.tile span{font-size:16px;color:var(--mut)}
+.tile .lnk{margin-top:auto}
+/* NEWSLETTER + FOOTER (identiques accueil) */
+.nws{background:var(--jaune);color:var(--vert);padding:64px 20px}
+.nws .in{max-width:760px;margin:0 auto;text-align:center}
+.nws h2{font-size:clamp(24px,3.2vw,36px);margin-bottom:10px}
+.nws .sub{font-size:16px;font-weight:500;margin-bottom:24px}
+.nws form{display:flex;gap:10px;max-width:520px;margin:0 auto}
+.nws input{flex:1;background:#fff;border:2px solid var(--vert);border-radius:12px;padding:12px 16px;color:var(--ink);font-family:inherit;font-size:15px;min-height:48px;min-width:0}
+.nws button{border:none;background:var(--vert);color:#fff;font-weight:800;font-size:14px;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.nws .petit{margin-top:14px;font-size:14px;font-weight:500;color:rgba(30,42,94,.8)}
+footer{background:var(--vert3);color:#9aa3c7;padding:72px 20px 48px}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:0 auto;font-size:14px}
+.fcols .flogo{font-weight:900;font-size:24px;color:var(--creme)}
+.fcols .flogo i{color:var(--lime);font-style:normal}
+.fcol summary{cursor:default;list-style:none;color:var(--creme);font-weight:700;font-size:15px;margin-bottom:12px;padding:0;display:flex;justify-content:space-between;align-items:center}
+.fcol summary::-webkit-details-marker{display:none}
+.fc-b span{display:block;margin-bottom:6px;cursor:pointer;line-height:1.5}
+.payt{max-width:1120px;margin:40px auto 10px;font-size:14px;font-weight:700;color:#9aa3c7;text-transform:uppercase;letter-spacing:.1em}
+.pay{max-width:1120px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pay svg{height:24px;width:auto;display:block}
+.legal{max-width:1120px;margin:26px auto 0;padding-top:18px;font-size:14px;line-height:1.7}
+/* BARRE D'ACHAT COLLANTE MOBILE */
+.stickybuy{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 16px;align-items:center;gap:12px;box-shadow:0 -6px 20px rgba(15,23,56,.12)}
+.stickybuy .sb-p{font-weight:900;font-size:18px;color:var(--vert);flex:none}
+.stickybuy .addbtn{margin:0;font-size:15px;padding:12px 16px}
 @media(max-width:900px){.stickybuy{display:flex}}
 /* PANIER / MINI-PANIER */
 .cgbar-msg{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
