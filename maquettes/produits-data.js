@@ -2,9 +2,17 @@
    Chaque champ porte exactement le nom du futur champ Shopify :
    titre, prix, photos, description, custom.intensite, custom.macaron,
    custom.phrase_accroche, custom.notes_degustation, custom.composition,
-   custom.nombre_capsules, custom.produits_du_pack, custom.certificat.
+   custom.format, custom.nombre_capsules, custom.produits_du_pack,
+   custom.certificat.
    type_fiche : pack | cafe | accessoire.
-   Si un champ est vide, l'élément correspondant disparaît de la fiche. */
+   Si un champ est vide, l'élément correspondant disparaît de la fiche.
+   LIMITES DE LONGUEUR (le gabarit est vérifié à ces bornes) :
+   custom.phrase_accroche 60 caractères, custom.notes_degustation 80,
+   description 220, custom.composition et custom.format quelques mots
+   (custom.format : ristretto, espresso ou lungo).
+   Mode test des longueurs : ajouter ?test=longueur à l'adresse d'une
+   fiche remplit temporairement ces champs avec des textes "TEST" à la
+   longueur maximale. Jamais actif par défaut, invisible sur le site. */
 /* MODE APERÇU : true dans la maquette — les sections encore vides (avis,
    logos d'hôtels, notre histoire) s'affichent avec un contenu provisoire
    clairement pointillé. false : ces sections sont masquées.
@@ -25,6 +33,7 @@ const PRODUITS = {
       phrase_accroche: "5 cafés à goûter, pour trouver celui que vous ne quitterez plus.",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: 50,
       produits_du_pack: ["louxor", "roma", "amazone", "pompei", "atlantide"],
       certificat: ""
@@ -43,6 +52,7 @@ const PRODUITS = {
       phrase_accroche: "Tout en douceur — bio & équitable",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: 10,
       produits_du_pack: [],
       certificat: ""
@@ -61,6 +71,7 @@ const PRODUITS = {
       phrase_accroche: "Corsé, peu amer",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: 10,
       produits_du_pack: [],
       certificat: ""
@@ -79,6 +90,7 @@ const PRODUITS = {
       phrase_accroche: "Lungo, pour les grandes tasses",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: 10,
       produits_du_pack: [],
       certificat: ""
@@ -97,6 +109,7 @@ const PRODUITS = {
       phrase_accroche: "Le plus corsé, façon italienne",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: 10,
       produits_du_pack: [],
       certificat: ""
@@ -115,6 +128,7 @@ const PRODUITS = {
       phrase_accroche: "Décaféiné, pour bien finir la journée",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: 10,
       produits_du_pack: [],
       certificat: ""
@@ -133,6 +147,7 @@ const PRODUITS = {
       phrase_accroche: "",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: null,
       produits_du_pack: [],
       certificat: ""
@@ -151,6 +166,7 @@ const PRODUITS = {
       phrase_accroche: "",
       notes_degustation: "",
       composition: "",
+      format: "",
       nombre_capsules: null,
       produits_du_pack: [],
       certificat: ""

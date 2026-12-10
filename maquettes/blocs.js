@@ -26,13 +26,13 @@ const CG_BLOCS = {
       '</div></section>';
   },
 
-  /* COMMENT ÇA MARCHE — variant "home" (texte de l'accueil, inchangé) / "fiche" (cadres photo 4:3 + rond numéroté) */
+  /* COMMENT ÇA MARCHE — variant "home" / "fiche" (cadres photo 4:3 + rond numéroté) ; textes identiques partout */
   ccm: function (variant) {
     const arrow = '<div class="starrow"><svg width="40" height="20" viewBox="0 0 40 20" fill="none"><path d="M2 10h34M28 3l8 7-8 7" stroke="#1e2a5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
     const steps = [
-      ["1", "Préparez votre café", "Insérez la capsule dans votre machine, comme d'habitude.", "Photo — capsule dans la machine", ""],
-      ["2", "Déjetez la capsule au compost", "Elle part directement dans votre composteur, marc de café inclus.", "Photo — la tasse servie", ""],
-      ["3", "Elle se composte", "La capsule se décompose avec vos déchets organiques, chez vous.", "Photo — la capsule au composteur", '<br><a>Pas de composteur&nbsp;? Pas de panique, on vous explique quoi faire.</a>']
+      ["1", "Insérez-la dans votre machine", "Compatible Nespresso® Original (pas Vertuo).", "Photo — capsule dans la machine", ""],
+      ["2", "Savourez votre café", "Vous le préparez exactement comme d'habitude.", "Photo — la tasse servie", ""],
+      ["3", "Mettez la capsule au composteur", "Certifiée OK Compost HOME : elle se composte dans un composteur de jardin.", "Photo — la capsule au composteur", '<br><a>Pas de composteur&nbsp;? Pas de panique, on vous explique quoi faire.</a>']
     ];
     if (variant === "home") {
       return '<section class="steps"><div class="wrap">\n' +
@@ -40,11 +40,11 @@ const CG_BLOCS = {
         '<h2>Composter une capsule, c\'est simple.</h2>\n' +
         '<p class="sub2">Trois gestes, et votre café termine sa vie dans le bon bac.</p>\n' +
         '<div class="grid">\n' +
-        '<div class="st"><div class="ic">1</div><b>Préparez votre café</b><span>Insérez la capsule dans votre machine, comme d\'habitude.</span></div>\n' +
+        '<div class="st"><div class="ic">1</div><b>' + steps[0][1] + '</b><span>' + steps[0][2] + '</span></div>\n' +
         arrow + '\n' +
-        '<div class="st"><div class="ic">2</div><b>Déjetez la capsule au compost</b><span>Elle part directement dans votre composteur, marc de café inclus.</span></div>\n' +
+        '<div class="st"><div class="ic">2</div><b>' + steps[1][1] + '</b><span>' + steps[1][2] + '</span></div>\n' +
         arrow + '\n' +
-        '<div class="st"><div class="ic">3</div><b>Elle se composte</b><span>La capsule se décompose avec vos déchets organiques, chez vous.</span><br><a>Pas de composteur&nbsp;? Pas de panique, on vous explique quoi faire.</a></div>\n' +
+        '<div class="st"><div class="ic">3</div><b>' + steps[2][1] + '</b><span>' + steps[2][2] + '</span>' + steps[2][4] + '</div>\n' +
         '</div>\n' +
         '<div class="video">Vidéo à venir</div>\n' +
         '</div></section>';
@@ -68,11 +68,11 @@ const CG_BLOCS = {
       '<div class="v2h cg">Compostable<span class="v2sub" tabindex="0">OK Compost HOME · TÜV Austria<span class="v2pop" role="note">Certification de compostabilité à domicile délivrée par TÜV Austria.</span></span></div>\n' +
       '<div class="v2h alu">Capsule aluminium</div>\n' +
       '<div class="v2l">Se composte à la maison</div>\n' +
-      '<div class="v2c cg"><span class="ok">✓</span> Oui, dans votre composteur</div>\n' +
-      '<div class="v2c alu"><span class="ko">✕</span> Jamais</div>\n' +
+      '<div class="v2c cg"><span class="ok">✓</span> Compostable à la maison</div>\n' +
+      '<div class="v2c alu"><span class="ko">✕</span> Non compostable</div>\n' +
       '<div class="v2l">Après la tasse</div>\n' +
-      '<div class="v2c cg"><span class="ok">✓</span> Elle part au compost avec le marc</div>\n' +
-      '<div class="v2c alu">Elle doit être triée et transportée</div>\n' +
+      '<div class="v2c cg"><span class="ok">✓</span> Au composteur, comme les épluchures</div>\n' +
+      '<div class="v2c alu">Au bac jaune. Recyclée seulement si bien triée et captée au centre de tri.</div>\n' +
       '<div class="v2l">Dépend du centre de tri&nbsp;?</div>\n' +
       '<div class="v2c cg last"><span class="ok">✓</span> Non</div>\n' +
       '<div class="v2c alu last"><span class="ko">✕</span> Oui</div>\n' +
@@ -126,9 +126,9 @@ const CG_BLOCS = {
       '<span class="kick">L\'abonnement</span>\n' +
       '<h2>Vos capsules compostables, livrées sans y penser.</h2>\n' +
       '<div class="avt">\n' +
-      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', 'À votre rythme', 'Choisissez la fréquence de vos livraisons.') + '\n' +
-      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', 'Directement chez vous', 'En point relais ou à domicile.') + '\n' +
-      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="8" rx="4"/></svg>', 'En pause quand vous voulez', 'Modifiez ou arrêtez en un clic, sans engagement.') + '\n' +
+      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', 'Vous choisissez', 'Vos cafés préférés, en mélange libre, quand vous voulez.') + '\n' +
+      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', 'Nous livrons', 'À votre rythme, en point relais ou à domicile.') + '\n' +
+      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></svg>', 'Vous gardez la main', 'Modifiez, mettez en pause ou arrêtez à tout moment.') + '\n' +
       '</div>\n' +
       '</div>\n' +
       '<div class="abocard2">\n' +
