@@ -26,7 +26,7 @@ const CG_BLOCS = {
       '</div></section>';
   },
 
-  /* COMMENT ÇA MARCHE — variant "home" / "fiche" (cadres photo 4:3 + rond numéroté) ; textes identiques partout */
+  /* COMMENT ÇA MARCHE — variant "home" (texte de l'accueil, inchangé) / "fiche" (cadres photo 4:3 + rond numéroté) */
   ccm: function (variant) {
     const arrow = '<div class="starrow"><svg width="40" height="20" viewBox="0 0 40 20" fill="none"><path d="M2 10h34M28 3l8 7-8 7" stroke="#1e2a5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
     const steps = [
