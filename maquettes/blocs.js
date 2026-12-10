@@ -8,9 +8,9 @@ const CG_BLOCS = {
   /* ILS NOUS FONT CONFIANCE — variant "home" (5 slots fixes) / "fiche" (bande défilante, 6 slots, aperçu) */
   confiance: function (variant) {
     if (variant === "home") {
-      return '<section class="confiance"><div class="wrap">\n' +
+      return '<section class="confiance" data-apercu><div class="wrap">\n' +
         '<span class="kick">Ils nous font confiance</span>\n' +
-        '<p class="cf-sub">Des milliers de personnes à travers le monde ont déjà goûté nos cafés à l\'hôtel. Pourquoi pas vous&nbsp;?</p>\n' +
+        '<p class="cf-sub">Dans des hôtels en France, en Belgique, à Aruba et à Saint-Barthélemy.</p>\n' +
         '<div class="logos" data-logoslots>\n' +
         '<div class="logoslot"></div><div class="logoslot"></div><div class="logoslot"></div><div class="logoslot"></div><div class="logoslot"></div>\n' +
         '</div>\n' +
@@ -20,7 +20,7 @@ const CG_BLOCS = {
     const slots = '<div class="logoslot"></div>'.repeat(6);
     return '<section class="confiance" data-apercu><div class="wrap">\n' +
       '<span class="kick">Ils nous font confiance</span>\n' +
-      '<p class="cf-sub">Des milliers de personnes à travers le monde ont déjà goûté nos cafés à l\'hôtel. Pourquoi pas vous&nbsp;?</p>\n' +
+      '<p class="cf-sub">Dans des hôtels en France, en Belgique, à Aruba et à Saint-Barthélemy.</p>\n' +
       '<div class="logomarq" aria-hidden="true"><div class="logotrack">' + slots + slots + '</div></div>\n' +
       '<div class="conf-more"><a class="lnk">Découvrir l\'offre Hôtels &amp; pros →</a></div>\n' +
       '</div></section>';
