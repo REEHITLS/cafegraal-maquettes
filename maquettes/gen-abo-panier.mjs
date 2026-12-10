@@ -1,10 +1,13 @@
 import fs from "fs";
 const DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#1e2a5e"/><stop offset="50%" stop-color="#e6dfc8"/></linearGradient></defs></svg>';
 
+const IC_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+const IC_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
 const HEADER = '<div class="promo">Livraison offerte dès <b>39&nbsp;€</b> en point relais · dès <b>45&nbsp;€</b> à domicile · −5&nbsp;% avec l\'abonnement</div>' +
 '<header><div class="logo"><a href="da-home-15.html">Cafegraal<i>.</i></a></div>' +
 '<nav><a href="da-home-15.html">Nos cafés</a><a href="pack-decouverte.html">Pack découverte</a><a href="abonnement.html">Abonnement</a><span>Hôtels &amp; pros</span></nav>' +
-'<div class="hdr-r"><span class="pill">Compte</span><a class="pill solid" href="panier.html" data-cgopen>Panier <span class="cg-cart-count" style="display:none">0</span></a>' +
+'<div class="hdr-r"><span class="hdic" role="button" tabindex="0" aria-label="Mon compte">' + IC_USER + '</span>' +
+'<a class="hdic" href="panier.html" data-cgopen aria-label="Panier">' + IC_BAG + '<span class="cg-cart-count" style="display:none">0</span></a>' +
 '<button class="menubtn" aria-expanded="false" aria-controls="mmenu">MENU</button></div></header>' +
 '<div class="mmenu" id="mmenu"><a href="da-home-15.html">Nos cafés</a><a href="pack-decouverte.html">Pack découverte</a><a href="abonnement.html">Abonnement</a><span>Hôtels &amp; pros</span><span>Compte</span></div>';
 
@@ -152,17 +155,13 @@ window.cgRenderPanier=function(){
   var l=CGCart.lines(),t=CGCart.totals();
   var box=document.getElementById('panlines');
   if(!l.length){box.innerHTML='<p class="empty">Votre panier est vide.</p>';}
-  else{box.innerHTML=l.map(function(x){
-    return '<div class="cgline"><div class="cgline-i">'+x.titre+(x.mode==='abonnement'?' <span class="cgline-abo">Abonnement −5 %</span>':'')+'</div>'+
-    '<div class="cgline-q"><button type="button" onclick="CGCart.setQty('+x.idx+','+(x.qty-1)+')" aria-label="Retirer un">−</button><span>'+x.qty+'</span><button type="button" onclick="CGCart.setQty('+x.idx+','+(x.qty+1)+')" aria-label="Ajouter un">+</button></div>'+
-    '<div class="cgline-t">'+CGCart.fmt(x.total)+'</div></div>';}).join('');}
+  else{box.innerHTML=l.map(function(x){return CGCart.lineHTML(x);}).join('');}
   document.getElementById('pantotal').textContent=CGCart.fmt(t.total);
+  document.getElementById('pancmd').textContent='Commander • '+CGCart.fmt(t.total);
   var barEl=document.getElementById('panbar');
-  barEl.innerHTML='';
   var s=CGCart.shipState(t.total,t.abo);
   barEl.innerHTML='<div class="cgbar-msg">'+s.msg+'</div>'+
-    '<div class="cgbar-track" role="progressbar" aria-valuenow="'+s.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progression vers la livraison offerte"><div class="cgbar-fill" style="width:'+s.pct+'%"></div></div>'+
-    '<div class="cgbar-modes"><span>Point relais : offerte dès 39 €</span><span>Domicile : offerte dès 45 €</span></div>';
+    '<div class="cgbar-track" role="progressbar" aria-valuenow="'+s.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progression vers la livraison offerte"><div class="cgbar-fill" style="width:'+s.pct+'%"></div></div>';
   var sg=CGCart.suggestions(),sb=document.getElementById('pansugg');
   sb.innerHTML=sg.length?'<b>Complétez votre commande</b>'+sg.map(function(k){var p=PRODUITS[k];
     return '<div class="cgsugg-item"><span>'+p.titre+'</span><button type="button" class="cgsugg-add" onclick="CGCart.add(&quot;'+k+'&quot;,1);CGCart.refresh()">Ajouter — '+CGCart.fmt(p.prix)+'</button></div>';}).join(''):'';
@@ -178,7 +177,7 @@ const PAN = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n
 '<div class="lines" id="panlines"></div>' +
 '<div class="tot"><span>Sous-total</span><span id="pantotal">0,00 €</span></div>' +
 '<div class="suggbox" id="pansugg"></div>' +
-'<div class="actions"><a class="btn" href="livraison-et-retours.html">Livraison et retours →</a><a class="lnk" href="da-home-15.html">Continuer mes achats</a></div>' +
+'<div class="actions"><span class="btn" id="pancmd" role="button" tabindex="0">Commander • 0,00 €</span><a class="lnk" href="da-home-15.html">Continuer mes achats</a></div>' +
 '<p class="note">Panier de démonstration : les articles sont conservés dans votre navigateur uniquement. La réduction abonnement (−5 %) est appliquée sur les lignes d\'abonnement.</p>' +
 '</div></section>' +
 FOOTER +
