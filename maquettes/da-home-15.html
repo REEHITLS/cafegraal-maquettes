@@ -29,8 +29,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 nav{display:flex;gap:20px;font-weight:600;font-size:14px;color:var(--mut)}
 nav span{white-space:nowrap;cursor:pointer}
 .hdr-r{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;flex:none}
-.hdr-r .pill{border:1.5px solid var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-.hdr-r .pill.solid{background:var(--ink);color:var(--creme)}
+.hdic{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#1e2a5e;cursor:pointer;text-decoration:none;border-radius:50%;flex:none}
+.hdic:hover{background:rgba(30,42,94,.06)}
+.hdic svg{width:24px;height:24px}
+.cg-cart-count{position:absolute;top:1px;right:-1px;background:#1e2a5e;color:#faf6ec;border-radius:99px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:0 4px}
 .menubtn{display:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;cursor:pointer}
 .mmenu{display:none;background:var(--creme);flex-direction:column;padding:8px 20px 16px;position:sticky;top:72px;z-index:29}
 .mmenu.open{display:flex}
@@ -243,11 +245,47 @@ footer{background:var(--vert3);color:#9aa3c7;padding:72px 20px 48px}
 .prods{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .prod{flex:0 0 calc(33.333% - 14px)}
 }
+/* TIROIR DE PANIER — composant partagé (identique aux fiches) */
+.cgbar-msg{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.cgbar-track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.cgbar-fill{height:100%;background:var(--jaune);border-radius:99px;transition:width .3s ease}
+.cgmini{position:fixed;inset:0;z-index:50;display:none}
+.cgmini.open{display:block}
+.cgmini-bg{position:absolute;inset:0;background:rgba(15,23,56,.45)}
+.cgmini-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--creme);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.cgmini-head{display:flex;justify-content:space-between;align-items:center}
+.cgmini-head b{font-size:20px}
+.cgmini-x{border:none;background:transparent;font-size:26px;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
+.cgline{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.cgline-v{width:56px;height:56px;background:var(--creme);border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:9px;text-align:center;padding:2px}
+.cgline-i{font-weight:700;font-size:15px}
+.cgline-abo{display:inline-block;background:var(--jaune);color:var(--vert);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;text-transform:uppercase}
+.cgline-f{font-size:13px;color:var(--mut);font-weight:600;margin-top:2px}
+.cgline-q{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:8px}
+.cgline-q button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:16px}
+.cgline-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cgline-t{font-weight:800;font-size:15px;white-space:nowrap}
+.cgline-u{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+.cgline-x{border:none;background:transparent;cursor:pointer;color:var(--mut);width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.cgline-x:hover{color:var(--vert);background:var(--creme)}
+.cgline-x svg{width:16px;height:16px}
+.cgmini-empty{color:var(--mut);font-size:15px;text-align:center;margin:18px 0}
+.cgmini-empty-actions{display:flex;flex-direction:column;gap:10px}
+.cgmini-empty-actions .btn{width:100%}
+.cgsugg b{display:block;font-size:15px;margin-bottom:8px}
+.cgsugg-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px;font-weight:600}
+.cgsugg-add{border:1.5px solid var(--vert);background:transparent;color:var(--vert);font-weight:800;font-size:13px;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.cgmini-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.cgmini-foot .btn{width:100%}
+.cgmini-link{display:block;text-align:center;font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.cgm-pay{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:4px}
+.cgm-pay svg{height:18px;width:auto;display:block}
+@media(max-width:480px){.cgmini-panel{width:100%}}
+@media(prefers-reduced-motion:reduce){.cgbar-fill{transition:none}}
 @media(max-width:900px){
 section{padding:64px 16px}
 nav{display:none}
 .menubtn{display:inline-flex}
-.hdr-r .pill:not(.solid){display:none}
 .hero .in{grid-template-columns:1fr;padding:52px 20px 60px}
 .hero .packshot{max-width:320px;margin:0 auto;width:100%}
 .packhero{grid-template-columns:1fr;margin-bottom:32px}
@@ -297,8 +335,8 @@ nav{display:none}
 <div class="logo">Cafegraal<i>.</i></div>
 <nav><span>Nos cafés</span><span>Pack découverte</span><span>Abonnement</span><span>Hôtels &amp; pros</span></nav>
 <div class="hdr-r">
-<span class="pill">Compte</span>
-<span class="pill solid">Panier</span>
+<span class="hdic" role="button" tabindex="0" aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+<a class="hdic" href="panier.html" data-cgopen aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cg-cart-count" style="display:none">0</span></a>
 <button class="menubtn" aria-expanded="false" aria-controls="mmenu">MENU</button>
 </div>
 </header>
@@ -555,6 +593,8 @@ nav{display:none}
 </details>
 </div>
 
+<script src="produits-data.js"></script>
+<script src="panier.js"></script>
 <script src="blocs.js"></script>
 <script>
 var mb=document.querySelector('.menubtn'),mm=document.getElementById('mmenu');
