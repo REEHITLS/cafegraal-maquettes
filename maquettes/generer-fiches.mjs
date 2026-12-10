@@ -12,17 +12,9 @@ const CG_BLOCS = require("./blocs.js");
 const fmt = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 const prixCapsule = (p) => fmt(Math.round((p.prix / p.custom.nombre_capsules) * 100) / 100);
 
-/* 7 grains SVG 16 px : plein marine / vide beige / demi pour les impairs */
+/* 7 grains SVG 16 px, dessinés au chargement par le script inline (data-v = intensité sur 14) */
 function beans(v) {
-  const full = Math.floor(v / 2), half = v % 2 === 1;
-  let s = '<span class="beans" aria-label="Intensité ' + v + ' sur 14">';
-  for (let i = 0; i < 7; i++) {
-    let fill = "#e6dfc8", stroke = "#c9c0a5";
-    if (i < full) { fill = "#1e2a5e"; stroke = "#faf6ec"; }
-    if (i === full && half) { fill = "url(#bgf)"; stroke = "#c9c0a5"; }
-    s += '<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="' + fill + '"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="' + stroke + '" stroke-width="1" fill="none"/></svg>';
-  }
-  return s + "</span>";
+  return '<span class="beans" data-v="' + v + '" aria-label="Intensité ' + v + ' sur 14"></span>';
 }
 const DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#1e2a5e"/><stop offset="50%" stop-color="#e6dfc8"/></linearGradient></defs></svg>';
 
@@ -150,12 +142,30 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .proda:hover .disc{background:var(--jaune);color:var(--ink);border-color:var(--jaune)}
 .contenu .tubes{text-align:center;margin-top:22px;font-weight:700;font-size:16px;color:var(--vert)}
 /* EN BREF */
-.enbref{background:var(--blanc);text-align:center}
+.enbref{background:var(--blanc)}
+.enbref .ebgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 .enbref .kick{color:var(--mut)}
-.enbref h2{font-size:clamp(24px,3vw,32px);color:var(--vert)}
-.enbref .bigbeans{margin-top:20px;display:flex;justify-content:center;align-items:center;gap:10px}
-.enbref .bigbeans .beans svg{width:24px;height:24px}
-.enbref .bigbeans b{font-size:20px;color:var(--vert)}
+.enbref h2{font-size:clamp(24px,3vw,32px);color:var(--vert);margin-bottom:18px}
+.eb-row{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;text-align:left}
+.eb-row b{color:var(--vert);font-weight:800}
+.eb-row span{color:var(--ink)}
+.eb-dot{display:block;min-height:1.3em;border-bottom:2px dotted #c9c0a5}
+.enbref .eb-row:last-child span:not(.eb-dot){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eb-photo{aspect-ratio:4/5;background:var(--creme);border:2px dashed #c9c0a5;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px;font-weight:600;padding:16px}
+@media(max-width:900px){.enbref .ebgrid{grid-template-columns:1fr;gap:26px}.eb-photo{max-width:340px}}
+/* FAQ À ONGLETS — fiches et page FAQ */
+.faq{background:var(--blanc)}
+.faq .kick{color:var(--vert);text-align:center}
+.faq h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
+.faq-tabs{display:flex;gap:8px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.faq-tab{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:10px 20px;min-height:44px;font-family:inherit;font-size:15px;font-weight:800;color:var(--vert);cursor:pointer}
+.faq-tab[aria-selected="true"]{background:var(--vert);color:#fff;border-color:var(--vert)}
+.faq-panel{max-width:820px;margin:22px auto 0}
+.faq-panel[hidden]{display:none}
+.faq .more{text-align:center;margin-top:26px;font-size:15px}
+.faq .more .lnk{margin-bottom:8px;display:inline-block}
+.faq .more .mc{font-size:15px;color:var(--mut)}
+@media(max-width:900px){.faq-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.faq-tab{flex:none}}
 /* BLOCS PARTAGÉS — COMMENT ÇA MARCHE (identique accueil + cadres photo sur fiches) */
 .steps{background:var(--blanc)}
 .steps h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
@@ -234,7 +244,7 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .histoire .txt h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:16px}
 .histoire .nums{display:flex;gap:30px;margin:22px 0}
 .histoire .numslot{width:96px;height:64px;border:2px dashed rgba(255,248,236,.45);border-radius:12px}
-.histoire .ph{background:var(--vert2);display:flex;align-items:center;justify-content:center;color:rgba(255,248,236,.7);font-size:14px;text-align:center;padding:24px;font-weight:600}
+.histoire .ph{background:var(--creme);display:flex;align-items:center;justify-content:center;color:var(--vert);border:2px dashed #c9c0a5;font-size:14px;text-align:center;padding:24px;font-weight:600}
 /* DÉTAILS */
 .details{background:var(--creme)}
 .details .wrap{max-width:820px}
@@ -356,6 +366,7 @@ nav{display:none}
 `;
 
 const JS = `
+document.querySelectorAll('.beans[data-v]').forEach(function(el){var v=+el.getAttribute('data-v'),full=Math.floor(v/2),half=v%2===1,s='';for(var i=0;i<7;i++){var f='#e6dfc8',st='#c9c0a5';if(i<full){f='#1e2a5e';st='#faf6ec';}if(i===full&&half){f='url(#bgf)';}s+='<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="'+f+'"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="'+st+'" stroke-width="1" fill="none"/></svg>';}el.innerHTML=s;});
 if(typeof MODE_APERCU!=="undefined"&&!MODE_APERCU){document.querySelectorAll('[data-apercu]').forEach(function(e){e.remove();});}
 var mb=document.querySelector('.menubtn'),mm=document.getElementById('mmenu');
 if(mb){mb.addEventListener('click',function(){var o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});}
@@ -377,6 +388,34 @@ if(sb){
     sb.style.display=(show&&window.innerWidth<=900)?'flex':'none';
   }
   window.addEventListener('scroll',vis,{passive:true});window.addEventListener('resize',vis);vis();
+}
+/* FAQ À ONGLETS — clics et clavier (flèches, Début, Fin) */
+document.querySelectorAll('.faq').forEach(function(f){
+  var tabs=Array.prototype.slice.call(f.querySelectorAll('.faq-tab'));
+  function act(i){tabs.forEach(function(t,j){var on=(i===j);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;var p=document.getElementById(t.getAttribute('aria-controls'));if(p){p.hidden=!on;}});}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){act(i);});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight'){n=(i+1)%tabs.length;}
+      if(e.key==='ArrowLeft'){n=(i-1+tabs.length)%tabs.length;}
+      if(e.key==='Home'){n=0;}
+      if(e.key==='End'){n=tabs.length-1;}
+      if(n!==null){e.preventDefault();act(n);tabs[n].focus();}
+    });
+  });
+});
+/* Mode test des longueurs : uniquement via ?test=longueur, jamais actif par défaut. */
+if(/[?&]test=longueur/.test(location.search)){
+  var T=function(n){var s='TEST';while(s.length<n){s+=' xxxxx';}return s.slice(0,n);};
+  document.querySelectorAll('.accroche').forEach(function(e){e.textContent=T(60);});
+  var eb=document.querySelector('.enbref');
+  if(eb){
+    eb.removeAttribute('data-apercu');
+    var tv=[T(80),'TEST composition','TEST lungo',T(220)];
+    var vals=eb.querySelectorAll('.eb-row span');
+    vals.forEach(function(v,i){v.textContent=tv[i]||T(80);v.classList.remove('eb-dot');});
+  }
 }
 `;
 
@@ -442,13 +481,61 @@ function detailsAccordions(p, fond) {
   return '<section class="details"' + (fond ? ' style="background:var(--' + fond + ')"' : "") + '><div class="wrap">' + out + "</div></section>";
 }
 
-const QR = '<section class="qr"><div class="wrap"><span class="kick">FAQ</span><h2>Les questions qu\'on nous pose.</h2>' +
-  '<div class="qrtiles">' +
-  '<div class="qtile"><b>Compatible avec ma machine ?</b><p>Oui, avec toutes les machines Nespresso® Original (hors Vertuo).</p></div>' +
-  '<div class="qtile"><b>Comment la composter ?</b><p>Au composteur de jardin, marc compris. Rien à séparer.</p></div>' +
-  '<div class="qtile"><b>Pas de composteur ?</b><p>Composteur partagé, ou ordures ménagères. Jamais dans la nature.</p></div>' +
-  '<div class="qtile"><b>Et la livraison ?</b><p>Offerte dès 39 € en point relais, dès 45 € à domicile.</p></div>' +
-  '</div><div class="more"><a class="lnk" href="faq.html">Toutes les questions →</a><br><span class="mc">Une question ? <a class="lnk" href="mailto:contact@cafegraal.fr">contact@cafegraal.fr</a></span></div></div></section>';
+/* EN BREF — fiches café : deux colonnes (lignes libellé/valeur + photo 4:5).
+   Champs : Notes (custom.notes_degustation), Composition (custom.composition),
+   Format (custom.format), Description (description). Moins de deux champs
+   renseignés : bande masquée (mode aperçu : affichée avec lignes pointillées). */
+function enbref(p) {
+  const champs = [
+    ["Notes", p.custom.notes_degustation],
+    ["Composition", p.custom.composition],
+    ["Format", p.custom.format],
+    ["Description", p.description]
+  ];
+  const remplis = champs.filter((c) => c[1]).length;
+  const rows = champs.map((c) =>
+    '<div class="eb-row"><b>' + c[0] + '</b>' + (c[1] ? "<span>" + c[1] + "</span>" : '<span class="eb-dot"></span>') + "</div>"
+  ).join("");
+  return '<section class="enbref"' + (remplis < 2 ? " data-apercu" : "") + '><div class="wrap"><div class="ebgrid">' +
+    '<div><span class="kick">En bref</span><h2>' + p.titre + ', en quelques mots.</h2>' + rows + '</div>' +
+    '<div class="eb-photo">Photo — la tasse de ' + p.titre + '</div>' +
+    '</div></div></section>';
+}
+
+/* FAQ À ONGLETS — réponses reprises mot pour mot de faq.html */
+const FAQ_FICHE = [
+  ["Produit", [
+    ["Mes capsules sont-elles compatibles avec ma machine&nbsp;?", "Oui, avec toutes les machines Nespresso® Original (hors Vertuo). Nos capsules s'insèrent et s'éjectent sans blocage."],
+    ["De quoi sont faites vos capsules&nbsp;?", "Nos capsules sont fabriquées à partir d'un PHA (polyhydroxyalcanoate), un matériau produit à partir d'huile végétale. Elles ne contiennent pas d'aluminium."],
+    ["Vos capsules sont-elles compostables&nbsp;?", "Oui, à la maison. Elles sont certifiées OK Compost HOME par TÜV Austria&nbsp;: elles se composent dans un composteur de jardin, sans installation industrielle."],
+    ["Combien de temps met une capsule à se composter&nbsp;?", "Environ 24 à 26 semaines dans un composteur de jardin, à température ambiante. La durée varie selon votre composteur (température, humidité, entretien)."],
+    ["Comment composter ma capsule&nbsp;?", "Après votre café, mettez la capsule, marc compris, dans votre composteur de jardin. Il n'y a rien à séparer."],
+    ["Et si je n'ai pas de composteur&nbsp;?", "Pas de panique. Vous pouvez la confier à un composteur partagé (voisin, jardin partagé, point de compostage de quartier) si son gestionnaire l'accepte. À défaut, elle va avec vos ordures ménagères. Dans tous les cas, ne la jetez jamais dans la nature."]
+  ]],
+  ["Livraison", [
+    ["Quels sont les frais de livraison&nbsp;?", "En point relais&nbsp;: 2&nbsp;€ sous 39&nbsp;€ d'achat, offerte dès 39&nbsp;€. À domicile&nbsp;: 4&nbsp;€ sous 45&nbsp;€ d'achat, offerte dès 45&nbsp;€."],
+    ["Quand vais-je recevoir ma commande&nbsp;?", "Votre commande est expédiée sous 48&nbsp;h ouvrées. Livraison en point relais avec Chronopost Shop2Shop en 2 à 4 jours, à domicile avec Colis Privé en 2 à 3 jours ouvrés après l'expédition. Ces délais sont indicatifs."],
+    ["Comment suivre mon colis&nbsp;?", "Un lien de suivi vous est envoyé par e-mail dès l'expédition."],
+    ["Mon colis est en retard, abîmé ou perdu. Que faire&nbsp;?", "Écrivez-nous à <a href=\"mailto:contact@cafegraal.fr\">contact@cafegraal.fr</a>, 7 jours sur 7. Nous nous occupons du reste."]
+  ]],
+  ["Abonnement", [
+    ["Comment fonctionne l'abonnement&nbsp;?", "L'abonnement démarre à 10 tubes (100 capsules) par livraison, soit 39,90&nbsp;€. Vous choisissez vos cafés, en mélange libre, et votre rythme. Vous bénéficiez de 5&nbsp;% de remise et de la livraison offerte, en point relais comme à domicile."],
+    ["Puis-je modifier, mettre en pause ou arrêter mon abonnement&nbsp;?", "Oui, à tout moment, sans engagement."]
+  ]]
+];
+function faqTabs(fond) {
+  let tabs = "", panels = "";
+  FAQ_FICHE.forEach((rub, i) => {
+    const id = "faqt" + i;
+    tabs += '<button type="button" class="faq-tab" role="tab" id="' + id + '-t" aria-controls="' + id + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? "0" : "-1") + '">' + rub[0] + "</button>";
+    panels += '<div class="faq-panel" role="tabpanel" id="' + id + '" aria-labelledby="' + id + '-t"' + (i === 0 ? "" : " hidden") + ">" +
+      rub[1].map((qa, j) => '<details class="acc"' + (j === 0 ? " open" : "") + "><summary>" + qa[0] + '</summary><div class="ans"><p>' + qa[1] + "</p></div></details>").join("") +
+      "</div>";
+  });
+  return '<section class="faq"' + (fond ? ' style="background:var(--' + fond + ')"' : "") + '><div class="wrap"><span class="kick">FAQ</span><h2>Les questions qu\'on nous pose.</h2>' +
+    '<div class="faq-tabs" role="tablist" aria-label="Rubriques de la FAQ">' + tabs + "</div>" + panels +
+    '<div class="more"><a class="lnk" href="faq.html">Toutes les questions →</a><br><span class="mc">Une question ? <a class="lnk" href="mailto:contact@cafegraal.fr">contact@cafegraal.fr</a></span></div></div></section>';
+}
 
 /* POUR ALLER AVEC — deux cartes blanches, cadre photo 4:3, nom, lien ; aucun texte de description tant que le champ est vide */
 function pourAller(tiles, fond) {
@@ -465,7 +552,7 @@ function page(p) {
   if (p.type_fiche === "accessoire") {
     body += detailsAccordions(p, "blanc");
     body += CG_BLOCS.avisApercu();
-    body += QR.replace('<section class="qr">', '<section class="qr" style="background:var(--creme)">');
+    body += faqTabs("creme");
     body += pourAller([
       { href: "da-home-15.html", vis: "Visuel cafés — à venir", nom: "Nos cafés" },
       { href: "pack-decouverte.html", vis: "Visuel pack — à venir", nom: "Le pack découverte" }], "blanc");
@@ -475,12 +562,8 @@ function page(p) {
         '<div class="prods">' + p.custom.produits_du_pack.map((s) => cafeCard(s, true)).join("") + "</div>" +
         '<p class="tubes">5 tubes · 50 capsules</p></div></section>';
     }
-    if (p.type_fiche === "cafe" && (p.custom.intensite || p.custom.notes_degustation || p.custom.composition)) {
-      body += '<section class="enbref"><div class="wrap"><span class="kick">En bref</span><h2>' + p.titre + ', en quelques mots.</h2>' +
-        (p.custom.intensite ? '<div class="bigbeans">' + beans(p.custom.intensite) + "<b>" + p.custom.intensite + "/14</b></div>" : "") +
-        (p.custom.notes_degustation ? "<p>" + p.custom.notes_degustation + "</p>" : "") +
-        (p.custom.composition ? "<p>" + p.custom.composition + "</p>" : "") +
-        "</div></section>";
+    if (p.type_fiche === "cafe") {
+      body += enbref(p);
     }
     body += CG_BLOCS.ccm("fiche");
     body += CG_BLOCS.fin("fiche");
@@ -494,7 +577,7 @@ function page(p) {
     body += CG_BLOCS.aboCompact();
     body += detailsAccordions(p);
     body += CG_BLOCS.histoire();
-    body += QR;
+    body += faqTabs();
     body += pourAller([
       { href: "tasse.html", vis: "Visuel tasse — à venir", nom: PRODUITS["tasse"].titre },
       { href: "machine-essenza-mini.html", vis: "Visuel machine — à venir", nom: PRODUITS["machine-essenza-mini"].titre }]);
