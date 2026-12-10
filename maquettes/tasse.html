@@ -20,6 +20,7 @@
 <script src="produits-data.js"></script>
 <script src="panier.js"></script>
 <script>
+document.querySelectorAll('.beans[data-v]').forEach(function(el){var v=+el.getAttribute('data-v'),full=Math.floor(v/2),half=v%2===1,s='';for(var i=0;i<7;i++){var f='#e6dfc8',st='#c9c0a5';if(i<full){f='#1e2a5e';st='#faf6ec';}if(i===full&&half){f='url(#bgf)';}s+='<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="'+f+'"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="'+st+'" stroke-width="1" fill="none"/></svg>';}el.innerHTML=s;});
 if(typeof MODE_APERCU!=="undefined"&&!MODE_APERCU){document.querySelectorAll('[data-apercu]').forEach(function(e){e.remove();});}
 var mb=document.querySelector('.menubtn'),mm=document.getElementById('mmenu');
 if(mb){mb.addEventListener('click',function(){var o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});}
