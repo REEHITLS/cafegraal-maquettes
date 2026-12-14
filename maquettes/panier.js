@@ -84,10 +84,10 @@
       '<button type="button" class="cgline-x" onclick="CGCart.setQty(' + l.idx + ',0)" aria-label="Retirer ' + l.titre + ' du panier">' + IC_TRASH + "</button></div></div>";
   }
   var PAY_SVGS = '<!-- Pictogrammes de paiement simplifiés et provisoires : à remplacer par les pictogrammes officiels de Shopify à l\'intégration -->' +
-    '<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#9aa3c7">CB</text></svg>' +
-    '<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#9aa3c7">VISA</text></svg>' +
-    '<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/></svg>' +
-    '<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#9aa3c7">PayPal</text></svg>';
+    '<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#ddbdc8">CB</text></svg>' +
+    '<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#ddbdc8">VISA</text></svg>' +
+    '<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/></svg>' +
+    '<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#ddbdc8">PayPal</text></svg>';
   /* TIROIR DE PANIER (s'ouvre à droite à chaque ajout et au clic sur l'icône Panier) */
   function injectDrawer() {
     if (document.getElementById("cgmini")) return;

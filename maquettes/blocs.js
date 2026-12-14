@@ -28,7 +28,7 @@ const CG_BLOCS = {
 
   /* COMMENT ÇA MARCHE — variant "home" (texte de l'accueil, inchangé) / "fiche" (cadres photo 4:3 + rond numéroté) */
   ccm: function (variant) {
-    const arrow = '<div class="starrow"><svg width="40" height="20" viewBox="0 0 40 20" fill="none"><path d="M2 10h34M28 3l8 7-8 7" stroke="#1e2a5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+    const arrow = '<div class="starrow"><svg width="40" height="20" viewBox="0 0 40 20" fill="none"><path d="M2 10h34M28 3l8 7-8 7" stroke="#33222a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
     const steps = [
       ["1", "Insérez-la dans votre machine", "Compatible Nespresso® Original (pas Vertuo).", "Photo — capsule dans la machine", ""],
       ["2", "Savourez votre café", "Vous le préparez exactement comme d'habitude.", "Photo — la tasse servie", ""],
@@ -126,9 +126,9 @@ const CG_BLOCS = {
       '<span class="kick">L\'abonnement</span>\n' +
       '<h2>Vos capsules compostables, livrées sans y penser.</h2>\n' +
       '<div class="avt">\n' +
-      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', 'Vous choisissez', 'Vos cafés préférés, en mélange libre, quand vous voulez.') + '\n' +
-      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', 'Nous livrons', 'À votre rythme, en point relais ou à domicile.') + '\n' +
-      av('<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></svg>', 'Vous gardez la main', 'Modifiez, mettez en pause ou arrêtez à tout moment.') + '\n' +
+      av('<svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', 'Vous choisissez', 'Vos cafés préférés, en mélange libre, quand vous voulez.') + '\n' +
+      av('<svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', 'Nous livrons', 'À votre rythme, en point relais ou à domicile.') + '\n' +
+      av('<svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></svg>', 'Vous gardez la main', 'Modifiez, mettez en pause ou arrêtez à tout moment.') + '\n' +
       '</div>\n' +
       '</div>\n' +
       '<div class="abocard2">\n' +

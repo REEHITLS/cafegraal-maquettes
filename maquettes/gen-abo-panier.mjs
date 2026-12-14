@@ -1,5 +1,5 @@
 import fs from "fs";
-const DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#1e2a5e"/><stop offset="50%" stop-color="#e6dfc8"/></linearGradient></defs></svg>';
+const DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#33222a"/><stop offset="50%" stop-color="#ecdfd6"/></linearGradient></defs></svg>';
 
 const IC_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
 const IC_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
@@ -22,10 +22,10 @@ const FOOTER = '<div class="nws"><div class="in"><h2>−10&nbsp;% sur votre prem
 '<details class="fcol" open><summary>Informations</summary><div class="fc-b"><span>CGV</span><span>Mentions légales</span><span>Politique de confidentialité</span></div></details>' +
 '</div><div class="payt">Paiement sécurisé</div><div class="pay" aria-label="Moyens de paiement acceptés">' +
 '<!-- Pictogrammes de paiement simplifiés et provisoires : à remplacer par les pictogrammes officiels de Shopify à l\'intégration -->' +
-'<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#9aa3c7">CB</text></svg>' +
-'<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#9aa3c7">VISA</text></svg>' +
-'<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/></svg>' +
-'<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#9aa3c7">PayPal</text></svg>' +
+'<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#ddbdc8">CB</text></svg>' +
+'<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#ddbdc8">VISA</text></svg>' +
+'<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/></svg>' +
+'<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#ddbdc8">PayPal</text></svg>' +
 '</div><div class="legal">© Cafegraal — Tous droits réservés</div></div></footer>';
 
 const MENUJS = `var mb=document.querySelector('.menubtn'),mm=document.getElementById('mmenu');
@@ -38,10 +38,10 @@ const ABO_CSS = `
 .abo-hero p{font-size:18px;color:var(--mut);margin-top:10px}
 .abo-main{background:var(--creme);padding:0 20px 80px}
 .abo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;max-width:1120px;margin:0 auto;align-items:start}
-.aboline{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,23,56,.06);margin-bottom:12px}
+.aboline{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(26,17,22,.06);margin-bottom:12px}
 .aboline .av{width:76px;height:76px;background:var(--creme);border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px;text-align:center;padding:4px}
 .aboline .nm b{display:block;font-size:17px;color:var(--ink)}
-.aboline .nm .bdg{display:inline-block;background:var(--jaune);color:var(--ink);font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+.aboline .nm .bdg{display:inline-block;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle}
 .aboline .intens{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:var(--mut);font-weight:600}
 .aboline .intens svg{width:14px;height:14px}
 .abosel{display:flex;align-items:center;gap:8px}
@@ -50,10 +50,10 @@ const ABO_CSS = `
 .counter{display:flex;align-items:center;gap:14px;margin:22px 0}
 .counter b{font-size:18px;color:var(--vert);white-space:nowrap}
 .counter .track{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.counter .fill{height:100%;width:0;background:var(--jaune);border-radius:99px;transition:width .25s ease}
+.counter .fill{height:100%;width:0;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);border-radius:99px;transition:width .25s ease}
 .counter-msg{font-size:15px;color:var(--mut);font-weight:600;margin-bottom:16px}
-.abocard{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 30px rgba(15,23,56,.12);position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
-.abocard .pill5{align-self:flex-start;background:var(--jaune);color:var(--vert);font-weight:900;font-size:clamp(30px,4vw,40px);border-radius:14px;padding:6px 18px;line-height:1}
+.abocard{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 30px rgba(26,17,22,.12);position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
+.abocard .pill5{align-self:flex-start;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--vert);font-weight:900;font-size:clamp(30px,4vw,40px);border-radius:14px;padding:6px 18px;line-height:1}
 .abocard b{font-size:18px}
 .abocard .sub{font-size:15px;color:var(--mut);font-weight:600}
 .abocard select{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px;min-height:48px;background:#fff;color:var(--ink)}
@@ -62,9 +62,9 @@ const ABO_CSS = `
 .abo-avt{background:var(--blanc)}
 .abo-avt .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
 .abo-avt h2{font-size:clamp(24px,3vw,32px);color:var(--vert);text-align:center}
-.abo-av{background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 2px 10px rgba(15,23,56,.06);font-size:16px}
+.abo-av{background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 2px 10px rgba(26,17,22,.06);font-size:16px}
 .abo-av b{display:block;font-size:17px;color:var(--vert);margin:12px 0 6px}
-.abo-av .ic{width:44px;height:44px;border-radius:50%;background:var(--jaune);display:flex;align-items:center;justify-content:center}
+.abo-av .ic{width:44px;height:44px;border-radius:50%;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);display:flex;align-items:center;justify-content:center}
 .abo-av .ic svg{width:22px;height:22px}
 .abo-faq{background:var(--creme)}
 .abo-faq .wrap{max-width:820px}
@@ -75,7 +75,7 @@ const ABO_CSS = `
 const cafelist = ["louxor", "roma", "amazone", "pompei", "atlantide"];
 const ABO_JS = MENUJS + `
 var Q={louxor:0,roma:0,amazone:0,pompei:0,atlantide:0};
-function bns(v){var f=Math.floor(v/2),h=v%2===1,s='';for(var i=0;i<7;i++){var fl='#e6dfc8',st='#c9c0a5';if(i<f){fl='#1e2a5e';st='#faf6ec';}if(i===f&&h){fl='url(#bgf)';}s+='<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="'+fl+'"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="'+st+'" stroke-width="1" fill="none"/></svg>';}return s;}
+function bns(v){var f=Math.floor(v/2),h=v%2===1,s='';for(var i=0;i<7;i++){var fl='#ecdfd6',st='#cbb3a6';if(i<f){fl='#33222a';st='#fbf4f1';}if(i===f&&h){fl='url(#bgf)';}s+='<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="'+fl+'"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="'+st+'" stroke-width="1" fill="none"/></svg>';}return s;}
 function tubes(){return Object.keys(Q).reduce(function(a,k){return a+Q[k];},0);}
 function upd(){
   var t=tubes(),btn=document.getElementById('abobtn'),msg=document.getElementById('abomsg');
@@ -121,9 +121,9 @@ const ABO = '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n
 '<button type="button" class="btn" id="abobtn" disabled>Lancer mon abonnement</button></div>' +
 '</div></section>' +
 '<section class="abo-avt"><div class="wrap"><h2>Pourquoi s\'abonner ?</h2><div class="grid">' +
-'<div class="abo-av"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/></svg></span><b>Vous choisissez</b>Vos cafés préférés, en mélange libre, quand vous voulez.</div>' +
-'<div class="abo-av"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><b>Nous livrons</b>À votre rythme, en point relais ou à domicile.</div>' +
-'<div class="abo-av"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="8" rx="4"/></svg></span><b>Vous gardez la main</b>Modifiez, mettez en pause ou arrêtez à tout moment.</div>' +
+'<div class="abo-av"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2"/></svg></span><b>Vous choisissez</b>Vos cafés préférés, en mélange libre, quand vous voulez.</div>' +
+'<div class="abo-av"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><b>Nous livrons</b>À votre rythme, en point relais ou à domicile.</div>' +
+'<div class="abo-av"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="8" rx="4"/></svg></span><b>Vous gardez la main</b>Modifiez, mettez en pause ou arrêtez à tout moment.</div>' +
 '</div></div></section>' +
 '<section class="abo-faq"><div class="wrap"><h2>Les questions de l\'abonnement.</h2>' +
 '<details class="acc"><summary>Comment fonctionne l\'abonnement ?</summary><div class="ans"><p>L\'abonnement démarre à 10 tubes (100 capsules) par livraison. Vous choisissez vos cafés, en mélange libre, et votre rythme. Vous bénéficiez de 5 % de remise et de la livraison offerte, en point relais comme à domicile.</p></div></details>' +
@@ -140,8 +140,8 @@ const PAN_CSS = `
 .panier{background:var(--creme);padding:64px 20px 80px}
 .panier .wrap{max-width:820px;margin:0 auto}
 .panier h1{font-size:clamp(30px,4vw,44px);color:var(--vert);margin-bottom:24px}
-.panier .barbox{background:#fff;border-radius:18px;padding:22px;box-shadow:0 2px 10px rgba(15,23,56,.06);margin-bottom:22px}
-.panier .lines{background:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 2px 10px rgba(15,23,56,.06)}
+.panier .barbox{background:#fff;border-radius:18px;padding:22px;box-shadow:0 2px 10px rgba(26,17,22,.06);margin-bottom:22px}
+.panier .lines{background:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 2px 10px rgba(26,17,22,.06)}
 .panier .empty{color:var(--mut);font-size:16px;padding:14px 0}
 .panier .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;color:var(--vert);padding:16px 4px 0}
 .panier .suggbox{margin-top:22px}

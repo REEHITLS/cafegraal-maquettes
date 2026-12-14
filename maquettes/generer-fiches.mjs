@@ -16,7 +16,7 @@ const prixCapsule = (p) => fmt(Math.round((p.prix / p.custom.nombre_capsules) * 
 function beans(v) {
   return '<span class="beans" data-v="' + v + '" aria-label="Intensité ' + v + ' sur 14"></span>';
 }
-const DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#1e2a5e"/><stop offset="50%" stop-color="#e6dfc8"/></linearGradient></defs></svg>';
+const DEFS = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#33222a"/><stop offset="50%" stop-color="#ecdfd6"/></linearGradient></defs></svg>';
 
 /* Carte café style accueil (utilisée dans le pack et « Goûtez-les tous ») */
 function cafeCard(slug, link) {
@@ -57,21 +57,21 @@ function footer() {
   '<details class="fcol" open><summary>Informations</summary><div class="fc-b"><span>CGV</span><span>Mentions légales</span><span>Politique de confidentialité</span></div></details>' +
   '</div><div class="payt">Paiement sécurisé</div><div class="pay" aria-label="Moyens de paiement acceptés">' +
   '<!-- Pictogrammes de paiement simplifiés et provisoires : à remplacer par les pictogrammes officiels de Shopify à l\'intégration -->' +
-  '<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#9aa3c7">CB</text></svg>' +
-  '<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#9aa3c7">VISA</text></svg>' +
-  '<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/></svg>' +
-  '<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#9aa3c7">PayPal</text></svg>' +
+  '<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#ddbdc8">CB</text></svg>' +
+  '<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#ddbdc8">VISA</text></svg>' +
+  '<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/></svg>' +
+  '<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#ddbdc8">PayPal</text></svg>' +
   '</div><div class="legal">© Cafegraal — Tous droits réservés</div></div></footer>';
 }
 
 const CSS = `
-:root{--vert:#1e2a5e;--vert2:#16204a;--vert3:#0f1738;--lime:#e4c878;--jaune:#ffd23f;--creme:#faf6ec;--sable:#f2e9d2;--blanc:#ffffff;--ink:#101a3f;--mut:#5d6280;--line:#e6dfc8}
+:root{--vert:#33222a;--vert2:#22161c;--vert3:#1a1116;--lime:#f2b8c6;--jaune:#f2b8c6;--creme:#fbf4f1;--sable:#f3e3dc;--blanc:#ffffff;--ink:#33222a;--mut:#6b675f;--line:#ecdfd6}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--creme);color:var(--ink);font-family:'Outfit',sans-serif;font-size:18px;line-height:1.55}
 h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.01em}
 section{padding:96px 20px}
 .wrap{max-width:1120px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:17px;padding:14px 32px;border-radius:99px;border:none;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:17px;padding:14px 32px;border-radius:99px;border:none;cursor:pointer;text-decoration:none;font-family:inherit}
 .lnk{color:var(--vert);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kick{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;display:block}
 .promo{background:var(--ink);color:var(--lime);text-align:center;padding:12px 16px;font-size:14px;font-weight:600;letter-spacing:.03em;line-height:1.5}
@@ -84,7 +84,7 @@ nav{display:flex;gap:20px;font-weight:600;font-size:14px;color:var(--mut)}
 nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:none}
 .hdr-r{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;flex:none}
 .hdic{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--vert);cursor:pointer;text-decoration:none;border-radius:50%;flex:none}
-.hdic:hover{background:rgba(30,42,94,.06)}
+.hdic:hover{background:rgba(51,34,42,.06)}
 .hdic svg{width:24px;height:24px}
 .cg-cart-count{position:absolute;top:1px;right:-1px;background:var(--vert);color:var(--creme);border-radius:99px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:0 4px}
 .menubtn{display:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;cursor:pointer}
@@ -103,11 +103,11 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .gal-thumbs .th{border:2px dashed var(--line);border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px;text-align:center;padding:4px;background:#fff;position:relative}
 .th .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .th .play svg{width:26px;height:26px}
-.buy .bdg{display:inline-block;background:var(--jaune);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:6px 14px;margin-bottom:12px}
+.buy .bdg{display:inline-block;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:6px 14px;margin-bottom:12px}
 .buy h1{font-size:clamp(30px,4vw,44px);color:var(--vert)}
 .buy .accroche{font-size:18px;color:var(--mut);margin-top:8px}
 .buy .avisline{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;font-weight:600;color:var(--ink)}
-.buy .avisline .st{color:#f5a623;letter-spacing:2px}
+.buy .avisline .st{color:#f2b8c6;letter-spacing:2px}
 .buy .avisline a{color:var(--vert)}
 .buy .prix{font-size:clamp(30px,3.6vw,40px);font-weight:900;color:var(--ink);margin-top:18px}
 .buy .capsline{font-size:16px;color:var(--mut);font-weight:600;margin-top:2px}
@@ -121,7 +121,7 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
 .qty button{width:40px;min-height:44px;border:none;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
 .qty span{min-width:28px;text-align:center;font-weight:700;font-size:16px}
-.addbtn{flex:1;min-height:48px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:17px;border:none;border-radius:99px;cursor:pointer;font-family:inherit;padding:14px 20px}
+.addbtn{flex:1;min-height:48px;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:17px;border:none;border-radius:99px;cursor:pointer;font-family:inherit;padding:14px 20px}
 .addbtn:hover{filter:brightness(.96)}
 .buy .compat-note{font-size:14px;color:var(--mut);margin-top:14px;line-height:1.5}
 .buy .compat-note a{color:var(--vert);font-weight:700}
@@ -136,16 +136,16 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .contenu h2{font-size:clamp(24px,3vw,32px);color:var(--vert);text-align:center}
 .contenu .kick{text-align:center;color:var(--mut)}
 .prods{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
-.prod{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 2px 10px rgba(15,23,56,.06);text-decoration:none;color:inherit}
-.proda:hover{box-shadow:0 8px 24px rgba(15,23,56,.14)}
+.prod{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 2px 10px rgba(26,17,22,.06);text-decoration:none;color:inherit}
+.proda:hover{box-shadow:0 8px 24px rgba(26,17,22,.14)}
 .prod .pv{position:relative;background:var(--creme);border-radius:16px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:12px}
-.prod .bdg{position:absolute;top:10px;left:10px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
+.prod .bdg{position:absolute;top:10px;left:10px;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
 .prod h3{font-size:20px}
 .prod .desc{font-size:16px;color:var(--mut);font-weight:500;margin:0}
 .prod .caps{font-size:14px;color:var(--mut);font-weight:600;margin:0}
 .prod .intens{font-size:14px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:8px}
 .disc{margin-top:auto;border:1.5px solid var(--vert);color:var(--vert);background:transparent;text-align:center;font-weight:800;font-size:14px;border-radius:12px;padding:12px;min-height:44px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
-.proda:hover .disc{background:var(--jaune);color:var(--ink);border-color:var(--jaune)}
+.proda:hover .disc{background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);border-color:var(--jaune)}
 .contenu .tubes{text-align:center;margin-top:22px;font-weight:700;font-size:16px;color:var(--vert)}
 /* BANDEAU D'ARGUMENTS — même composant visuel que la bande de l'accueil */
 .argband{background:var(--creme);padding:26px 20px 34px}
@@ -162,9 +162,9 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .eb-row{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;text-align:left}
 .eb-row b{color:var(--vert);font-weight:800}
 .eb-row span{color:var(--ink)}
-.eb-dot{display:block;min-height:1.3em;border-bottom:2px dotted #c9c0a5}
+.eb-dot{display:block;min-height:1.3em;border-bottom:2px dotted #cbb3a6}
 .enbref .eb-row:last-child span:not(.eb-dot){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.eb-photo{aspect-ratio:4/5;background:var(--creme);border:2px dashed #c9c0a5;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px;font-weight:600;padding:16px}
+.eb-photo{aspect-ratio:4/5;background:var(--creme);border:2px dashed #cbb3a6;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px;font-weight:600;padding:16px}
 @media(max-width:900px){.enbref .ebgrid{grid-template-columns:1fr;gap:26px}.eb-photo{max-width:340px}}
 /* FAQ À ONGLETS — fiches et page FAQ */
 .faq{background:var(--blanc)}
@@ -188,10 +188,10 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .steps .st{background:var(--creme);border-radius:18px;padding:22px 20px;text-align:center}
 .steps .ic{width:52px;height:52px;border-radius:50%;background:var(--vert);color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .steps .st b{display:block;font-size:16px;margin-bottom:6px}
-.steps .st span{font-size:16px;color:#16204a}
+.steps .st span{font-size:16px;color:#22161c}
 .steps .st a{display:inline-block;font-size:14px;font-weight:700;color:var(--vert);margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .steps-fiche{background:var(--creme)}
-.steps-fiche .st{background:#fff;box-shadow:0 2px 10px rgba(15,23,56,.06)}
+.steps-fiche .st{background:#fff;box-shadow:0 2px 10px rgba(26,17,22,.06)}
 .steps-fiche .stph{position:relative;aspect-ratio:4/3;background:var(--creme);border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:10px;margin:0 0 34px}
 .steps-fiche .stph .ic{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0}
 /* BLOCS PARTAGÉS — ET LA CAPSULE, ELLE FINIT OÙ ? (identique accueil, sans bouton sur fiches) */
@@ -201,14 +201,14 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .compvis{margin:26px auto 0;width:min(420px,100%);height:160px;border:2px dashed rgba(255,255,255,.4);border-radius:18px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:14px;font-weight:600}
 .vs2{display:grid;grid-template-columns:.85fr 1.2fr .95fr;gap:4px;margin-top:34px;text-align:left;max-width:960px;margin-left:auto;margin-right:auto}
 .v2h{font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:16px 18px;font-size:15px;border-radius:14px 14px 0 0}
-.v2h.cg{background:var(--jaune);color:var(--ink);font-size:19px;position:relative}
+.v2h.cg{background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-size:19px;position:relative}
 .v2h.alu{background:rgba(255,255,255,.14);color:rgba(255,255,255,.65);font-size:14px}
 .v2sub{display:block;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:none;margin-top:4px;cursor:help;position:relative}
 .v2pop{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:5;width:250px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;line-height:1.45;border-radius:12px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.3);text-align:left}
 .v2sub:hover .v2pop,.v2sub:focus .v2pop{display:block}
 .v2l{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.75);display:flex;align-items:center;padding:14px 6px 14px 0}
 .v2c{padding:16px 18px;font-size:15px;line-height:1.45}
-.v2c.cg{background:rgba(255,210,63,.14);color:#fff;font-weight:700}
+.v2c.cg{background:rgba(242,184,198,.14);color:#fff;font-weight:700}
 .v2c.alu{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);font-weight:500}
 .v2c .ok{color:var(--jaune);font-weight:900;margin-right:6px}
 .v2c .ko{color:#ff9d8a;font-weight:900;margin-right:6px}
@@ -221,7 +221,7 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .confiance{background:var(--blanc);text-align:center}
 .confiance .kick{color:var(--mut);margin-bottom:10px}
 .confiance .cf-sub{font-size:24px;font-weight:600;color:var(--ink);max-width:46ch;margin:0 auto 34px}
-.logoslot{background:#f4f2ea;border-radius:12px;width:150px;height:40px;flex:none}
+.logoslot{background:#f5efec;border-radius:12px;width:150px;height:40px;flex:none}
 .logomarq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .logotrack{display:flex;gap:72px;width:max-content;animation:cglogo 32s linear infinite}
 @keyframes cglogo{to{transform:translateX(calc(-50% - 36px))}}
@@ -231,9 +231,9 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .avis h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
 .avis .kick{text-align:center;color:var(--vert)}
 .avis .notebig{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:14px;font-weight:700;font-size:16px;color:var(--vert)}
-.avis .notebig .st{color:#f5a623;letter-spacing:2px}
+.avis .notebig .st{color:#f2b8c6;letter-spacing:2px}
 .avisgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.avislot{background:#fff;border:2px dashed var(--line);border-radius:16px;min-height:150px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;box-shadow:0 2px 10px rgba(15,23,56,.05)}
+.avislot{background:#fff;border:2px dashed var(--line);border-radius:16px;min-height:150px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;box-shadow:0 2px 10px rgba(26,17,22,.05)}
 /* BLOCS PARTAGÉS — ABONNEMENT VERSION COMPACTE (fiches) */
 .aboc{background:var(--vert3);color:var(--creme)}
 .aboc .kick{color:var(--jaune)}
@@ -242,10 +242,10 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .aboc .avt{display:flex;flex-direction:column;gap:24px;margin-top:30px}
 .aboc .av{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:#fff;font-weight:400}
 .aboc .av b{color:var(--jaune);font-size:18px;font-weight:800}
-.aboc .avic{width:40px;height:40px;flex:none;border-radius:50%;background:var(--jaune);display:flex;align-items:center;justify-content:center}
+.aboc .avic{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);display:flex;align-items:center;justify-content:center}
 .aboc .avic svg{width:20px;height:20px}
-.abocard2{background:#fff;color:var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px rgba(15,23,56,.3)}
-.abocard2 .pill5{align-self:flex-start;background:var(--jaune);color:var(--vert);font-weight:900;font-size:clamp(30px,4vw,40px);border-radius:14px;padding:6px 18px;line-height:1}
+.abocard2{background:#fff;color:var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px rgba(26,17,22,.3)}
+.abocard2 .pill5{align-self:flex-start;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--vert);font-weight:900;font-size:clamp(30px,4vw,40px);border-radius:14px;padding:6px 18px;line-height:1}
 .abocard2 b{font-size:18px;font-weight:800}
 .abocard2 .ab-line{font-size:14px;color:var(--mut);font-weight:600}
 .abocard2 .btn{width:100%;margin-top:6px}
@@ -256,8 +256,8 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .histoire .txt .kick{color:var(--jaune)}
 .histoire .txt h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:16px}
 .histoire .nums{display:flex;gap:30px;margin:22px 0}
-.histoire .numslot{width:96px;height:64px;border:2px dashed rgba(255,248,236,.45);border-radius:12px}
-.histoire .ph{background:var(--creme);display:flex;align-items:center;justify-content:center;color:var(--vert);border:2px dashed #c9c0a5;font-size:14px;text-align:center;padding:24px;font-weight:600}
+.histoire .numslot{width:96px;height:64px;border:2px dashed rgba(251,244,241,.45);border-radius:12px}
+.histoire .ph{background:var(--creme);display:flex;align-items:center;justify-content:center;color:var(--vert);border:2px dashed #cbb3a6;font-size:14px;text-align:center;padding:24px;font-weight:600}
 /* DÉTAILS */
 .details{background:var(--creme)}
 .details .wrap{max-width:820px}
@@ -286,41 +286,41 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .pouraller{background:var(--creme)}
 .pouraller h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--vert);margin-bottom:24px}
 .pouraller .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.tile{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 12px rgba(15,23,56,.08);text-decoration:none;color:inherit}
+.tile{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 12px rgba(26,17,22,.08);text-decoration:none;color:inherit}
 .tile .tp{width:100%;aspect-ratio:4/3;background:var(--creme);border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mut);text-align:center;padding:8px}
 .tile b{display:block;font-size:20px}
 .tile .lnk{margin-top:auto}
 /* NEWSLETTER + FOOTER */
-.nws{background:var(--jaune);color:var(--vert);padding:64px 20px}
+.nws{background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--vert);padding:64px 20px}
 .nws .in{max-width:760px;margin:0 auto;text-align:center}
 .nws h2{font-size:clamp(24px,3.2vw,36px);margin-bottom:10px}
 .nws .sub{font-size:16px;font-weight:500;margin-bottom:24px}
 .nws form{display:flex;gap:10px;max-width:520px;margin:0 auto}
 .nws input{flex:1;background:#fff;border:2px solid var(--vert);border-radius:12px;padding:12px 16px;color:var(--ink);font-family:inherit;font-size:15px;min-height:48px;min-width:0}
 .nws button{border:none;background:var(--vert);color:#fff;font-weight:800;font-size:14px;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.nws .petit{margin-top:14px;font-size:14px;font-weight:500;color:rgba(30,42,94,.8)}
-footer{background:var(--vert3);color:#9aa3c7;padding:72px 20px 48px}
+.nws .petit{margin-top:14px;font-size:14px;font-weight:500;color:rgba(51,34,42,.8)}
+footer{background:var(--vert3);color:#ddbdc8;padding:72px 20px 48px}
 .fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:0 auto;font-size:14px}
 .fcol summary{cursor:default;list-style:none;color:var(--creme);font-weight:700;font-size:15px;margin-bottom:12px;padding:0;display:flex;justify-content:space-between;align-items:center}
 .fcol summary::-webkit-details-marker{display:none}
 .fc-b span{display:block;margin-bottom:6px;cursor:pointer;line-height:1.5}
-.payt{max-width:1120px;margin:40px auto 10px;font-size:14px;font-weight:700;color:#9aa3c7;text-transform:uppercase;letter-spacing:.1em}
+.payt{max-width:1120px;margin:40px auto 10px;font-size:14px;font-weight:700;color:#ddbdc8;text-transform:uppercase;letter-spacing:.1em}
 .pay{max-width:1120px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .pay svg{height:24px;width:auto;display:block}
 .legal{max-width:1120px;margin:26px auto 0;padding-top:18px;font-size:14px;line-height:1.7}
 /* BARRE D'ACHAT COLLANTE MOBILE */
-.stickybuy{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 16px;align-items:center;gap:12px;box-shadow:0 -6px 20px rgba(15,23,56,.12)}
+.stickybuy{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 16px;align-items:center;gap:12px;box-shadow:0 -6px 20px rgba(26,17,22,.12)}
 .stickybuy .sb-p{font-weight:900;font-size:18px;color:var(--vert);flex:none}
 .stickybuy .addbtn{margin:0;font-size:15px;padding:12px 16px}
 @media(max-width:900px){.stickybuy{display:flex}}
 /* PANIER / MINI-PANIER */
 .cgbar-msg{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
 .cgbar-track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.cgbar-fill{height:100%;background:var(--jaune);border-radius:99px;transition:width .3s ease}
+.cgbar-fill{height:100%;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);border-radius:99px;transition:width .3s ease}
 .cgbar-modes{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--mut);flex-wrap:wrap}
 .cgmini{position:fixed;inset:0;z-index:50;display:none}
 .cgmini.open{display:block}
-.cgmini-bg{position:absolute;inset:0;background:rgba(15,23,56,.45)}
+.cgmini-bg{position:absolute;inset:0;background:rgba(26,17,22,.45)}
 .cgmini-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--creme);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
 .cgmini-head{display:flex;justify-content:space-between;align-items:center}
 .cgmini-head b{font-size:20px}
@@ -328,7 +328,7 @@ footer{background:var(--vert3);color:#9aa3c7;padding:72px 20px 48px}
 .cgline{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .cgline-v{width:56px;height:56px;background:var(--creme);border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:9px;text-align:center;padding:2px}
 .cgline-i{font-weight:700;font-size:15px}
-.cgline-abo{display:inline-block;background:var(--jaune);color:var(--vert);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;text-transform:uppercase}
+.cgline-abo{display:inline-block;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--vert);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;text-transform:uppercase}
 .cgline-f{font-size:13px;color:var(--mut);font-weight:600;margin-top:2px}
 .cgline-q{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:8px}
 .cgline-q button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:16px}
@@ -377,7 +377,7 @@ nav{display:none}
 .qrtiles{grid-template-columns:1fr 1fr}
 .pouraller .grid{grid-template-columns:1fr}
 .fcols{grid-template-columns:1fr}
-.fcol{border-bottom:1px solid rgba(255,248,236,.15)}
+.fcol{border-bottom:1px solid rgba(251,244,241,.15)}
 .fcol summary{cursor:pointer;margin-bottom:0;padding:14px 0;min-height:44px}
 .fcol summary::after{content:'+';font-size:20px;font-weight:400;color:var(--jaune)}
 .fcol[open] summary::after{content:'–'}
@@ -391,7 +391,7 @@ nav{display:none}
 `;
 
 const JS = `
-document.querySelectorAll('.beans[data-v]').forEach(function(el){var v=+el.getAttribute('data-v'),full=Math.floor(v/2),half=v%2===1,s='';for(var i=0;i<7;i++){var f='#e6dfc8',st='#c9c0a5';if(i<full){f='#1e2a5e';st='#faf6ec';}if(i===full&&half){f='url(#bgf)';}s+='<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="'+f+'"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="'+st+'" stroke-width="1" fill="none"/></svg>';}el.innerHTML=s;});
+document.querySelectorAll('.beans[data-v]').forEach(function(el){var v=+el.getAttribute('data-v'),full=Math.floor(v/2),half=v%2===1,s='';for(var i=0;i<7;i++){var f='#ecdfd6',st='#cbb3a6';if(i<full){f='#33222a';st='#fbf4f1';}if(i===full&&half){f='url(#bgf)';}s+='<svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="'+f+'"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="'+st+'" stroke-width="1" fill="none"/></svg>';}el.innerHTML=s;});
 if(typeof MODE_APERCU!=="undefined"&&!MODE_APERCU){document.querySelectorAll('[data-apercu]').forEach(function(e){e.remove();});}
 var mb=document.querySelector('.menubtn'),mm=document.getElementById('mmenu');
 if(mb){mb.addEventListener('click',function(){var o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});}
@@ -458,7 +458,7 @@ function gallery(p) {
     labels = ["Visuel détail — à venir", "Visuel en situation — à venir"];
   }
   const video = p.type_fiche !== "accessoire"
-    ? '<div class="th th-video" aria-label="Vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke="#5d6280" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="#5d6280" stroke="none"/></svg></span></div>'
+    ? '<div class="th th-video" aria-label="Vidéo"><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke="#6b675f" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="#6b675f" stroke="none"/></svg></span></div>'
     : "";
   let thumbs = (video ? [video] : []).concat(labels.map((l) => '<div class="th">' + l + "</div>"));
   if (p.custom.certificat) thumbs.push('<div class="th">Certificat</div>');
@@ -481,7 +481,7 @@ function buyZone(p) {
   const puces = p.type_fiche === "accessoire"
     ? ["Compatible capsules Nespresso® Original"]
     : ["Compatible Nespresso® Original (pas Vertuo)", "Certifié OK Compost HOME (TÜV Austria), compostable à la maison", "Sans aluminium"];
-  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
   s += '<ul class="puces">' + puces.map((x) => "<li>" + check + "<span>" + x + "</span></li>").join("") + "</ul>";
   const unit = p.prix != null ? ' data-unit="' + p.prix + '"' : "";
   const btnLabel = p.prix != null ? "Ajouter au panier — " + fmt(p.prix) : "Ajouter au panier";
@@ -491,8 +491,8 @@ function buyZone(p) {
     s += '<p class="compat-note">Pour machines Nespresso® Original. Incompatible avec Vertuo. Un doute ? <a href="faq.html">Guide de compatibilité →</a></p>';
   if (p.type_fiche === "pack" || p.type_fiche === "cafe")
     s += '<div class="abo-note"><a href="abonnement.html">Composez votre abonnement</a>&nbsp;: −5&nbsp;%, livraison offerte dès 10&nbsp;tubes.</div>';
-  s += '<div class="ship2"><div><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="1.75" stroke-linecap="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Expédié sous 48 h ouvrées</div>' +
-       (p.type_fiche === "accessoire" ? '<div><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Livraison offerte dès 39 € en point relais, dès 45 € à domicile</div>' : "") + '</div>';
+  s += '<div class="ship2"><div><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="1.75" stroke-linecap="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Expédié sous 48 h ouvrées</div>' +
+       (p.type_fiche === "accessoire" ? '<div><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Livraison offerte dès 39 € en point relais, dès 45 € à domicile</div>' : "") + '</div>';
   return s;
 }
 
@@ -502,10 +502,10 @@ function argband() {
     return '<div class="ab"><span class="abic">' + svg + '</span><span>' + txt + '</span></div>';
   };
   return '<section class="argband"><div class="wrap"><div class="abgrid">' +
-    it('<svg viewBox="0 0 24 24" fill="none" stroke="#faf6ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="10" rx="3"/><path d="M9 7V5h6v2M9 12h6"/></svg>', 'Compatible Nespresso® Original') +
-    it('<svg viewBox="0 0 24 24" fill="none" stroke="#faf6ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-2-6-6-10z"/><path d="M12 13v6"/></svg>', 'Compostable à la maison, certifié OK Compost HOME') +
-    it('<svg viewBox="0 0 24 24" fill="none" stroke="#faf6ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>', 'Sans aluminium') +
-    it('<svg viewBox="0 0 24 24" fill="none" stroke="#faf6ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', 'Livraison offerte dès 39 €') +
+    it('<svg viewBox="0 0 24 24" fill="none" stroke="#fbf4f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="10" rx="3"/><path d="M9 7V5h6v2M9 12h6"/></svg>', 'Compatible Nespresso® Original') +
+    it('<svg viewBox="0 0 24 24" fill="none" stroke="#fbf4f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-2-6-6-10z"/><path d="M12 13v6"/></svg>', 'Compostable à la maison, certifié OK Compost HOME') +
+    it('<svg viewBox="0 0 24 24" fill="none" stroke="#fbf4f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>', 'Sans aluminium') +
+    it('<svg viewBox="0 0 24 24" fill="none" stroke="#fbf4f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', 'Livraison offerte dès 39 €') +
     '</div></div></section>';
 }
 
