@@ -14,7 +14,7 @@ const CG_BLOCS = {
         '<div class="logos" data-logoslots>\n' +
         '<div class="logoslot"></div><div class="logoslot"></div><div class="logoslot"></div><div class="logoslot"></div><div class="logoslot"></div>\n' +
         '</div>\n' +
-        '<div class="conf-more"><a class="lnk">Découvrir l\'offre Hôtels &amp; pros →</a></div>\n' +
+        '<div class="conf-more"><a class="lnk" href="hotels-et-pros.html">Découvrir l\'offre Hôtels &amp; pros →</a></div>\n' +
         '</div></section>';
     }
     const slots = '<div class="logoslot"></div>'.repeat(6);
@@ -22,7 +22,7 @@ const CG_BLOCS = {
       '<span class="kick">Ils nous font confiance</span>\n' +
       '<p class="cf-sub">Dans des hôtels en France, en Belgique, à Aruba et à Saint-Barthélemy.</p>\n' +
       '<div class="logomarq" aria-hidden="true"><div class="logotrack">' + slots + slots + '</div></div>\n' +
-      '<div class="conf-more"><a class="lnk">Découvrir l\'offre Hôtels &amp; pros →</a></div>\n' +
+      '<div class="conf-more"><a class="lnk" href="hotels-et-pros.html">Découvrir l\'offre Hôtels &amp; pros →</a></div>\n' +
       '</div></section>';
   },
 

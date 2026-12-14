@@ -5,11 +5,11 @@ const IC_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const IC_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
 const HEADER = '<div class="promo">Livraison offerte dès <b>39&nbsp;€</b> en point relais · dès <b>45&nbsp;€</b> à domicile · −5&nbsp;% avec l\'abonnement</div>' +
 '<header><div class="logo"><a href="da-home-15.html">Cafegraal<i>.</i></a></div>' +
-'<nav><a href="da-home-15.html">Nos cafés</a><a href="pack-decouverte.html">Pack découverte</a><a href="abonnement.html">Abonnement</a><span>Hôtels &amp; pros</span></nav>' +
+'<nav><a href="da-home-15.html">Nos cafés</a><a href="pack-decouverte.html">Pack découverte</a><a href="abonnement.html">Abonnement</a><a href="hotels-et-pros.html">Hôtels &amp; pros</a></nav>' +
 '<div class="hdr-r"><span class="hdic" role="button" tabindex="0" aria-label="Mon compte">' + IC_USER + '</span>' +
 '<a class="hdic" href="panier.html" data-cgopen aria-label="Panier">' + IC_BAG + '<span class="cg-cart-count" style="display:none">0</span></a>' +
 '<button class="menubtn" aria-expanded="false" aria-controls="mmenu">MENU</button></div></header>' +
-'<div class="mmenu" id="mmenu"><a href="da-home-15.html">Nos cafés</a><a href="pack-decouverte.html">Pack découverte</a><a href="abonnement.html">Abonnement</a><span>Hôtels &amp; pros</span><span>Compte</span></div>';
+'<div class="mmenu" id="mmenu"><a href="da-home-15.html">Nos cafés</a><a href="pack-decouverte.html">Pack découverte</a><a href="abonnement.html">Abonnement</a><a href="hotels-et-pros.html">Hôtels &amp; pros</a><span>Compte</span></div>';
 
 const FOOTER = '<div class="nws"><div class="in"><h2>−10&nbsp;% sur votre première commande.</h2>' +
 '<p class="sub">Inscrivez-vous à nos e-mails : nouveautés, offres et conseils.</p>' +
@@ -18,7 +18,7 @@ const FOOTER = '<div class="nws"><div class="in"><h2>−10&nbsp;% sur votre prem
 '<footer><div class="wrap" style="padding:0"><div class="fcols">' +
 '<details class="fcol" open><summary>Boutique</summary><div class="fc-b">' +
 '<span>Tous les cafés</span><span><a style="color:inherit;text-decoration:none" href="pack-decouverte.html">Pack découverte</a></span><span><a style="color:inherit;text-decoration:none" href="abonnement.html">Abonnement</a></span><span>Tasses &amp; accessoires</span><span>Machines</span></div></details>' +
-'<details class="fcol" open><summary>Aide</summary><div class="fc-b"><span><a style="color:inherit;text-decoration:none" href="faq.html">FAQ</a></span><span><a style="color:inherit;text-decoration:none" href="livraison-et-retours.html">Livraison et retours</a></span><span>Suivi de commande</span><span>contact@cafegraal.fr</span><span>Hôtels &amp; pros</span></div></details>' +
+'<details class="fcol" open><summary>Aide</summary><div class="fc-b"><span><a style="color:inherit;text-decoration:none" href="faq.html">FAQ</a></span><span><a style="color:inherit;text-decoration:none" href="livraison-et-retours.html">Livraison et retours</a></span><span>Suivi de commande</span><span>contact@cafegraal.fr</span><span><a style="color:inherit;text-decoration:none" href="hotels-et-pros.html">Hôtels &amp; pros</a></span></div></details>' +
 '<details class="fcol" open><summary>Informations</summary><div class="fc-b"><span>CGV</span><span>Mentions légales</span><span>Politique de confidentialité</span></div></details>' +
 '</div><div class="payt">Paiement sécurisé</div><div class="pay" aria-label="Moyens de paiement acceptés">' +
 '<!-- Pictogrammes de paiement simplifiés et provisoires : à remplacer par les pictogrammes officiels de Shopify à l\'intégration -->' +
