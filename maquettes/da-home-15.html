@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
---vert:#1e2a5e;--vert2:#16204a;--vert3:#0f1738;--lime:#e4c878;--jaune:#ffd23f;
---creme:#faf6ec;--sable:#f2e9d2;--blanc:#ffffff;--ink:#101a3f;--mut:#5d6280;--line:#e6dfc8}
+--vert:#33222a;--vert2:#22161c;--vert3:#1a1116;--lime:#f2b8c6;--jaune:#f2b8c6;
+--creme:#fbf4f1;--sable:#f3e3dc;--blanc:#ffffff;--ink:#33222a;--mut:#6b675f;--line:#ecdfd6}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--creme);color:var(--ink);font-family:'Outfit',sans-serif;font-size:18px;line-height:1.55}
 h1,h2,h3{font-family:'Outfit',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em}
 section{padding:96px 20px}
 .wrap{max-width:1120px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:17px;padding:14px 32px;border-radius:99px;border:none;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:17px;padding:14px 32px;border-radius:99px;border:none;cursor:pointer;text-decoration:none}
 .btn.vert{background:var(--vert);color:#fff}
 .lnk{color:var(--vert);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kick{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;display:block}
@@ -29,10 +29,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 nav{display:flex;gap:20px;font-weight:600;font-size:14px;color:var(--mut)}
 nav span{white-space:nowrap;cursor:pointer}
 .hdr-r{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;flex:none}
-.hdic{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#1e2a5e;cursor:pointer;text-decoration:none;border-radius:50%;flex:none}
-.hdic:hover{background:rgba(30,42,94,.06)}
+.hdic{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#33222a;cursor:pointer;text-decoration:none;border-radius:50%;flex:none}
+.hdic:hover{background:rgba(51,34,42,.06)}
 .hdic svg{width:24px;height:24px}
-.cg-cart-count{position:absolute;top:1px;right:-1px;background:#1e2a5e;color:#faf6ec;border-radius:99px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:0 4px}
+.cg-cart-count{position:absolute;top:1px;right:-1px;background:#33222a;color:#fbf4f1;border-radius:99px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:0 4px}
 .menubtn{display:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;cursor:pointer}
 .mmenu{display:none;background:var(--creme);flex-direction:column;padding:8px 20px 16px;position:sticky;top:72px;z-index:29}
 .mmenu.open{display:flex}
@@ -41,14 +41,14 @@ nav span{white-space:nowrap;cursor:pointer}
 .hero{background:var(--vert);padding:0;position:relative;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;max-width:1120px;margin:0 auto;padding:72px 28px 80px}
 .hero h1{color:#fff;font-size:clamp(36px,5.4vw,60px);font-weight:900;max-width:15ch;margin-top:16px}
-.hero h1 em{font-style:normal;color:var(--jaune)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{color:rgba(255,255,255,.9);margin:20px 0 28px;font-size:18px;max-width:46ch;font-weight:400}
 .hero .cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .hero .cta-row .lnk{color:#fff}
 .hero .proof{display:flex;gap:8px;align-items:center;margin-top:16px;color:rgba(255,255,255,.9);font-size:14px;font-weight:600}
 .hero .proof .st{color:var(--jaune);letter-spacing:2px}
 .hero .viscol{display:flex;flex-direction:column;gap:12px;align-items:stretch}
-.hero .badge-g{align-self:flex-start;position:relative;background:var(--jaune);color:var(--ink);font-weight:800;font-size:14px;border-radius:99px;padding:8px 18px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;cursor:pointer}
+.hero .badge-g{align-self:flex-start;position:relative;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:14px;border-radius:99px;padding:8px 18px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;cursor:pointer}
 .badge-pop{display:none;position:absolute;top:calc(100% + 10px);left:0;z-index:5;width:280px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;line-height:1.45;border-radius:14px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.28);text-align:left}
 .badge-pop a{color:var(--vert);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .badge-g:hover .badge-pop,.badge-g:focus .badge-pop,.badge-g.open .badge-pop{display:block}
@@ -70,36 +70,36 @@ nav span{white-space:nowrap;cursor:pointer}
 .packhero{display:grid;grid-template-columns:1fr 1.1fr;background:var(--vert3);color:var(--creme);border-radius:24px;overflow:hidden;margin-bottom:40px}
 .packhero .pv{background:var(--vert2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:14px;text-align:center;padding:28px;border-right:2px dashed rgba(255,255,255,.4);min-height:280px;font-weight:600;line-height:1.5}
 .packhero .tx{padding:34px;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start}
-.packhero .bdg{display:inline-block;background:var(--jaune);color:var(--ink);font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:6px 14px}
+.packhero .bdg{display:inline-block;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:6px 14px}
 .packhero h3{font-size:clamp(22px,2.8vw,30px)}
-.packhero .ph{font-size:16px;color:rgba(255,248,236,.85)}
+.packhero .ph{font-size:16px;color:rgba(251,244,241,.85)}
 .packhero .pr{font-weight:900;font-size:28px}
 .prods{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.prod{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 2px 10px rgba(15,23,56,.06)}
+.prod{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 2px 10px rgba(26,17,22,.06)}
 .prod .pv{position:relative;background:var(--creme);border-radius:16px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:12px}
-.prod .bdg{position:absolute;top:10px;left:10px;background:var(--jaune);color:var(--ink);font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
+.prod .bdg{position:absolute;top:10px;left:10px;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
 .prod h3{font-size:20px}
 .prod .desc{font-size:16px;color:var(--mut);font-weight:500}
 .prod .intens{font-size:14px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:8px}
 .beans{display:inline-flex;gap:3px}
 .beans svg{width:16px;height:16px}
 .disc{margin-top:auto;border:1.5px solid var(--vert);color:var(--vert);background:transparent;text-align:center;font-weight:800;font-size:14px;border-radius:12px;padding:12px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
-.disc:hover{background:var(--jaune);color:var(--ink);border-color:var(--jaune)}
+.disc:hover{background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);border-color:var(--jaune)}
 /* 6. ILS NOUS FONT CONFIANCE — blanc ; bande de logos (emplacements vides tant que rien n'est fourni) */
 .confiance{background:var(--blanc);text-align:center}
 .confiance .kick{color:var(--mut);margin-bottom:10px}
 .confiance .cf-sub{font-size:24px;font-weight:600;color:var(--ink);max-width:46ch;margin:0 auto 34px}
 .logos{display:flex;justify-content:center;gap:72px;flex-wrap:wrap}
-.logoslot{background:#f4f2ea;border-radius:12px;width:150px;height:40px}
+.logoslot{background:#f5efec;border-radius:12px;width:150px;height:40px}
 .conf-more{margin-top:26px;font-size:14.5px}
 /* 7. AVIS — sable, cartes blanches */
 .avis{background:var(--sable)}
 .avis h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
 .avis .kick{text-align:center;color:var(--vert)}
 .avis .notebig{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:14px;font-weight:700;font-size:16px;color:var(--vert)}
-.avis .notebig .st{color:#f5a623;letter-spacing:2px}
+.avis .notebig .st{color:#f2b8c6;letter-spacing:2px}
 .avisgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.avislot{background:#fff;border:2px dashed var(--line);border-radius:16px;min-height:150px;box-shadow:0 2px 10px rgba(15,23,56,.05)}
+.avislot{background:#fff;border:2px dashed var(--line);border-radius:16px;min-height:150px;box-shadow:0 2px 10px rgba(26,17,22,.05)}
 .wdg{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:44px 24px;text-align:center;color:var(--mut);font-size:14px;margin-top:26px}
 /* 8. COMMENT ÇA MARCHE — blanc */
 .steps{background:var(--blanc)}
@@ -111,7 +111,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .steps .st{background:var(--creme);border-radius:18px;padding:22px 20px;text-align:center}
 .steps .ic{width:52px;height:52px;border-radius:50%;background:var(--vert);color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .steps .st b{display:block;font-size:16px;margin-bottom:6px}
-.steps .st span{font-size:16px;color:#16204a}
+.steps .st span{font-size:16px;color:#22161c}
 .steps .st a{display:inline-block;font-size:14px;font-weight:700;color:var(--vert);margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .video{margin-top:30px;background:var(--ink);border:2px dashed rgba(255,255,255,.4);border-radius:20px;aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:14px;text-align:center;padding:20px;font-weight:600}
 /* 9. APRÈS LA TASSE — marine */
@@ -121,14 +121,14 @@ nav span{white-space:nowrap;cursor:pointer}
 .compvis{margin:26px auto 0;width:min(420px,100%);height:160px;border:2px dashed rgba(255,255,255,.4);border-radius:18px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:14px;font-weight:600}
 .vs2{display:grid;grid-template-columns:.85fr 1.2fr .95fr;gap:4px;margin-top:34px;text-align:left;max-width:960px;margin-left:auto;margin-right:auto}
 .v2h{font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:16px 18px;font-size:15px;border-radius:14px 14px 0 0}
-.v2h.cg{background:var(--jaune);color:var(--ink);font-size:19px;position:relative}
+.v2h.cg{background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--ink);font-size:19px;position:relative}
 .v2h.alu{background:rgba(255,255,255,.14);color:rgba(255,255,255,.65);font-size:14px}
 .v2sub{display:block;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:none;margin-top:4px;cursor:help;position:relative}
 .v2pop{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:5;width:250px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;line-height:1.45;border-radius:12px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.3);text-align:left}
 .v2sub:hover .v2pop,.v2sub:focus .v2pop{display:block}
 .v2l{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.75);display:flex;align-items:center;padding:14px 6px 14px 0;white-space:nowrap}
 .v2c{padding:16px 18px;font-size:15px;line-height:1.45}
-.v2c.cg{background:rgba(255,210,63,.14);color:#fff;font-weight:700}
+.v2c.cg{background:rgba(242,184,198,.14);color:#fff;font-weight:700}
 .v2c.alu{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);font-weight:500}
 .v2c .ok{color:var(--jaune);font-weight:900;margin-right:6px}
 .v2c .ko{color:#ff9d8a;font-weight:900;margin-right:6px}
@@ -142,7 +142,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .calc .box{max-width:720px;margin:0 auto;text-align:center}
 .calc .kick{color:var(--vert)}
 .calc h2{font-size:clamp(28px,3.6vw,40px);color:var(--vert)}
-.calc .panel{background:#fff;border-radius:26px;padding:36px;box-shadow:0 18px 40px rgba(15,23,56,.12);margin-top:26px}
+.calc .panel{background:#fff;border-radius:26px;padding:36px;box-shadow:0 18px 40px rgba(26,17,22,.12);margin-top:26px}
 .calc label{font-weight:800;font-size:18px;display:block;margin-bottom:12px}
 .calc input[type=range]{width:100%;accent-color:var(--vert);height:34px;margin-top:14px}
 .calc .capsj{font-weight:700;font-size:18px;color:var(--vert3);margin:2px 0 2px}
@@ -156,7 +156,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .case.la .cl-l{color:#6f6f66}
 .case.la .num{color:#3a3a3a}
 .case.la .cl-s{color:#6f6f66}
-.case.lc{background:#fdf3d0}
+.case.lc{background:#fbe7e0}
 .case.lc .cl-l{color:var(--vert)}
 .case.lc .num{color:var(--vert)}
 .case.lc .cl-s{color:var(--vert3)}
@@ -169,12 +169,12 @@ nav span{white-space:nowrap;cursor:pointer}
 .abo .avt{display:flex;flex-direction:column;gap:24px;margin-top:30px}
 .abo .av{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:#fff;font-weight:400}
 .abo .av b{color:var(--jaune);font-size:18px;font-weight:800}
-.abo .avic{width:40px;height:40px;flex:none;border-radius:50%;background:var(--jaune);display:flex;align-items:center;justify-content:center}
+.abo .avic{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);display:flex;align-items:center;justify-content:center}
 .abo .avic svg{width:20px;height:20px}
 .abo .abocol{position:relative}
-.abo .abovis{background:var(--vert2);border:2px dashed rgba(255,248,236,.4);border-radius:24px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:rgba(255,248,236,.7);font-size:14px;text-align:center;padding:20px;font-weight:600}
-.abo .abocard{background:#fff;color:var(--ink);border-radius:20px;padding:24px;margin:-72px 18px 0;position:relative;box-shadow:0 18px 40px rgba(15,23,56,.3);display:flex;flex-direction:column;gap:10px}
-.abo .abocard .pill5{align-self:flex-start;background:var(--jaune);color:var(--vert);font-weight:900;font-size:clamp(30px,4vw,40px);border-radius:14px;padding:6px 18px;line-height:1}
+.abo .abovis{background:var(--vert2);border:2px dashed rgba(251,244,241,.4);border-radius:24px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:rgba(251,244,241,.7);font-size:14px;text-align:center;padding:20px;font-weight:600}
+.abo .abocard{background:#fff;color:var(--ink);border-radius:20px;padding:24px;margin:-72px 18px 0;position:relative;box-shadow:0 18px 40px rgba(26,17,22,.3);display:flex;flex-direction:column;gap:10px}
+.abo .abocard .pill5{align-self:flex-start;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--vert);font-weight:900;font-size:clamp(30px,4vw,40px);border-radius:14px;padding:6px 18px;line-height:1}
 .abo .abocard b{font-size:18px;font-weight:800}
 .abo .abocard .ab-sub{font-size:15px;color:var(--mut);font-weight:600}
 .abo .abocard .ab-line{font-size:14px;color:var(--mut);font-weight:600}
@@ -183,7 +183,7 @@ nav span{white-space:nowrap;cursor:pointer}
 .pouraller-sec{background:var(--blanc)}
 .pouraller-sec h2.pa-h{font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--vert);margin-bottom:24px}
 .pouraller .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.tile{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 12px rgba(15,23,56,.08)}
+.tile{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 12px rgba(26,17,22,.08)}
 .tile .tp{width:120px;height:120px;background:var(--creme);border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mut);text-align:center;padding:8px}
 .tile b{display:block;font-size:20px}
 .tile span{font-size:16px;color:var(--mut)}
@@ -197,13 +197,13 @@ nav span{white-space:nowrap;cursor:pointer}
 .histoire .nums{display:flex;gap:30px;margin:22px 0}
 .histoire .nums b{display:block;font-size:48px;font-weight:900;color:var(--jaune);line-height:1}
 .histoire .nums span{font-size:14px;color:#fff}
-.histoire .ph{background:var(--vert2);display:flex;align-items:center;justify-content:center;color:rgba(255,248,236,.7);font-size:14px;text-align:center;padding:24px;border-radius:0 26px 26px 0;font-weight:600}
+.histoire .ph{background:var(--vert2);display:flex;align-items:center;justify-content:center;color:rgba(251,244,241,.7);font-size:14px;text-align:center;padding:24px;border-radius:0 26px 26px 0;font-weight:600}
 /* 14. QUESTIONS RAPIDES — crème */
 .qr{background:var(--creme)}
 .qr .kick{color:var(--vert);text-align:center}
 .qr h2{font-size:clamp(26px,3.6vw,40px);text-align:center}
 .qrtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
-.qtile{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 2px 10px rgba(15,23,56,.06)}
+.qtile{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 2px 10px rgba(26,17,22,.06)}
 .qtile b{display:block;font-size:16px;margin-bottom:8px;color:var(--vert)}
 .qtile p{font-size:15px;color:var(--mut);margin:0}
 .qr .more{text-align:center;margin-top:26px;font-size:15px}
@@ -213,29 +213,29 @@ nav span{white-space:nowrap;cursor:pointer}
 .endcta{background:var(--vert);color:#fff;text-align:center}
 .endcta h2{font-size:clamp(26px,3.6vw,44px);margin-bottom:26px}
 /* 16. BANDEAU NEWSLETTER — jaune */
-.nws{background:var(--jaune);color:var(--vert);padding:64px 20px}
+.nws{background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--vert);padding:64px 20px}
 .nws .in{max-width:760px;margin:0 auto;text-align:center}
 .nws h2{font-size:clamp(24px,3.2vw,36px);margin-bottom:10px}
 .nws .sub{font-size:16px;font-weight:500;margin-bottom:24px}
 .nws form{display:flex;gap:10px;max-width:520px;margin:0 auto}
 .nws input{flex:1;background:#fff;border:2px solid var(--vert);border-radius:12px;padding:12px 16px;color:var(--ink);font-family:inherit;font-size:15px;min-height:48px;min-width:0}
 .nws button{border:none;background:var(--vert);color:#fff;font-weight:800;font-size:14px;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.nws .petit{margin-top:14px;font-size:14px;font-weight:500;color:rgba(30,42,94,.8)}
+.nws .petit{margin-top:14px;font-size:14px;font-weight:500;color:rgba(51,34,42,.8)}
 /* 17. PIED DE PAGE — marine profond */
-footer{background:var(--vert3);color:#9aa3c7;padding:72px 20px 48px}
+footer{background:var(--vert3);color:#ddbdc8;padding:72px 20px 48px}
 .fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1120px;margin:0 auto;font-size:14px}
 .fcols .flogo{font-weight:900;font-size:24px;color:var(--creme)}
 .fcols .flogo i{color:var(--lime);font-style:normal}
 .fcol summary{cursor:default;list-style:none;color:var(--creme);font-weight:700;font-size:15px;margin-bottom:12px;padding:0;display:flex;justify-content:space-between;align-items:center}
 .fcol summary::-webkit-details-marker{display:none}
 .fc-b span{display:block;margin-bottom:6px;cursor:pointer;line-height:1.5}
-.payt{max-width:1120px;margin:40px auto 10px;font-size:14px;font-weight:700;color:#9aa3c7;text-transform:uppercase;letter-spacing:.1em}
+.payt{max-width:1120px;margin:40px auto 10px;font-size:14px;font-weight:700;color:#ddbdc8;text-transform:uppercase;letter-spacing:.1em}
 .pay{max-width:1120px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .pay svg{height:24px;width:auto;display:block}
 .legal{max-width:1120px;margin:26px auto 0;padding-top:18px;font-size:14px;line-height:1.7}
 /* NOTES DE MAQUETTE — panneau repliable fermé (équipe uniquement) */
 .notesmaq{max-width:1120px;margin:0 auto;padding:0 20px 60px}
-.notesmaq details{background:#fdf6e3;border:1px dashed var(--line);border-radius:14px}
+.notesmaq details{background:#fdefea;border:1px dashed var(--line);border-radius:14px}
 .notesmaq summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:14px;color:var(--mut);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .notesmaq summary::after{content:'+';color:var(--vert);font-size:20px}
 .notesmaq details[open] summary::after{content:'–'}
@@ -248,10 +248,10 @@ footer{background:var(--vert3);color:#9aa3c7;padding:72px 20px 48px}
 /* TIROIR DE PANIER — composant partagé (identique aux fiches) */
 .cgbar-msg{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
 .cgbar-track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.cgbar-fill{height:100%;background:var(--jaune);border-radius:99px;transition:width .3s ease}
+.cgbar-fill{height:100%;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);border-radius:99px;transition:width .3s ease}
 .cgmini{position:fixed;inset:0;z-index:50;display:none}
 .cgmini.open{display:block}
-.cgmini-bg{position:absolute;inset:0;background:rgba(15,23,56,.45)}
+.cgmini-bg{position:absolute;inset:0;background:rgba(26,17,22,.45)}
 .cgmini-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--creme);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
 .cgmini-head{display:flex;justify-content:space-between;align-items:center}
 .cgmini-head b{font-size:20px}
@@ -259,7 +259,7 @@ footer{background:var(--vert3);color:#9aa3c7;padding:72px 20px 48px}
 .cgline{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .cgline-v{width:56px;height:56px;background:var(--creme);border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:9px;text-align:center;padding:2px}
 .cgline-i{font-weight:700;font-size:15px}
-.cgline-abo{display:inline-block;background:var(--jaune);color:var(--vert);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;text-transform:uppercase}
+.cgline-abo{display:inline-block;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);color:var(--vert);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px;text-transform:uppercase}
 .cgline-f{font-size:13px;color:var(--mut);font-weight:600;margin-top:2px}
 .cgline-q{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:8px}
 .cgline-q button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:16px}
@@ -313,7 +313,7 @@ nav{display:none}
 .histoire .card{grid-template-columns:1fr}
 .histoire .ph{border-radius:26px 26px 0 0;min-height:220px}
 .fcols{grid-template-columns:1fr}
-.fcol{border-bottom:1px solid rgba(255,248,236,.15)}
+.fcol{border-bottom:1px solid rgba(251,244,241,.15)}
 .fcol summary{cursor:pointer;margin-bottom:0;padding:14px 0;min-height:44px}
 .fcol summary::after{content:'+';font-size:20px;font-weight:400;color:var(--jaune)}
 .fcol[open] summary::after{content:'–'}
@@ -363,18 +363,18 @@ nav{display:none}
 
 <!-- 4. BANDE D'ARGUMENTS — défilement continu -->
 <div class="marq2" aria-label="Nos engagements"><div class="track">
-<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.2-7-5.6-7-10a7 7 0 0 1 14 0c0 4.4-2.5 7.8-7 10z"/><path d="M12 3v18M5 11h14"/></svg>Certifié compostable à domicile (OK Compost HOME)</div>
-<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M7 17v3h10v-3"/></svg>Compatible Nespresso® Original</div>
-<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Abonnement sans engagement</div>
-<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2M7 4c0 1 1 1 1 2M11 4c0 1 1 1 1 2"/></svg>5 cafés à découvrir</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.2-7-5.6-7-10a7 7 0 0 1 14 0c0 4.4-2.5 7.8-7 10z"/><path d="M12 3v18M5 11h14"/></svg>Certifié compostable à domicile (OK Compost HOME)</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M7 17v3h10v-3"/></svg>Compatible Nespresso® Original</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Abonnement sans engagement</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2M7 4c0 1 1 1 1 2M11 4c0 1 1 1 1 2"/></svg>5 cafés à découvrir</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.2-7-5.6-7-10a7 7 0 0 1 14 0c0 4.4-2.5 7.8-7 10z"/><path d="M12 3v18M5 11h14"/></svg>Certifié compostable à domicile (OK Compost HOME)</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M7 17v3h10v-3"/></svg>Compatible Nespresso® Original</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Abonnement sans engagement</div>
-<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2M7 4c0 1 1 1 1 2M11 4c0 1 1 1 1 2"/></svg>5 cafés à découvrir</div>
+<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.2-7-5.6-7-10a7 7 0 0 1 14 0c0 4.4-2.5 7.8-7 10z"/><path d="M12 3v18M5 11h14"/></svg>Certifié compostable à domicile (OK Compost HOME)</div>
+<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M7 17v3h10v-3"/></svg>Compatible Nespresso® Original</div>
+<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Abonnement sans engagement</div>
+<div class="it2"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2M7 4c0 1 1 1 1 2M11 4c0 1 1 1 1 2"/></svg>5 cafés à découvrir</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.2-7-5.6-7-10a7 7 0 0 1 14 0c0 4.4-2.5 7.8-7 10z"/><path d="M12 3v18M5 11h14"/></svg>Certifié compostable à domicile (OK Compost HOME)</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M7 17v3h10v-3"/></svg>Compatible Nespresso® Original</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Abonnement sans engagement</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2M7 4c0 1 1 1 1 2M11 4c0 1 1 1 1 2"/></svg>5 cafés à découvrir</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.2-7-5.6-7-10a7 7 0 0 1 14 0c0 4.4-2.5 7.8-7 10z"/><path d="M12 3v18M5 11h14"/></svg>Certifié compostable à domicile (OK Compost HOME)</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4h10v3M7 17v3h10v-3"/></svg>Compatible Nespresso® Original</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Abonnement sans engagement</div>
+<div class="it2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2b8c6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 9h2a3 3 0 0 1 0 6h-2M7 4c0 1 1 1 1 2M11 4c0 1 1 1 1 2"/></svg>5 cafés à découvrir</div>
 </div></div>
 
 <!-- 5. NOS CAFÉS -->
@@ -393,19 +393,19 @@ nav{display:none}
 </div>
 <div class="prods">
 <div class="prod"><div class="pv"><span class="bdg">Best-seller</span>Visuel Louxor — à venir</div><h3>Louxor</h3><p class="desc">Notre best-seller. Rond, gourmand, le préféré des hôtels.</p>
-<div class="intens"><span class="beans" aria-label="Intensité 6 sur 14"><svg viewBox="0 0 16 16"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#1e2a5e"/><stop offset="50%" stop-color="#e6dfc8"/></linearGradient></defs><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg></span><span>6/14</span></div>
+<div class="intens"><span class="beans" aria-label="Intensité 6 sur 14"><svg viewBox="0 0 16 16"><defs><linearGradient id="bgf"><stop offset="50%" stop-color="#33222a"/><stop offset="50%" stop-color="#ecdfd6"/></linearGradient></defs><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg></span><span>6/14</span></div>
 <span class="disc">Découvrir →</span></div>
 <div class="prod"><div class="pv"><span class="bdg">Puissant</span>Visuel Roma — à venir</div><h3>Roma</h3><p class="desc">Puissant et corsé, pour les amateurs de caractère.</p>
-<div class="intens"><span class="beans" aria-label="Intensité 10 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg></span><span>10/14</span></div>
+<div class="intens"><span class="beans" aria-label="Intensité 10 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg></span><span>10/14</span></div>
 <span class="disc">Découvrir →</span></div>
 <div class="prod"><div class="pv"><span class="bdg">Lungo</span>Visuel Amazone — à venir</div><h3>Amazone</h3><p class="desc">Lungo doux et fruité, tout en longueur.</p>
-<div class="intens"><span class="beans" aria-label="Intensité 7 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="url(#bgf)"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg></span><span>7/14</span></div>
+<div class="intens"><span class="beans" aria-label="Intensité 7 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="url(#bgf)"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg></span><span>7/14</span></div>
 <span class="disc">Découvrir →</span></div>
 <div class="prod"><div class="pv"><span class="bdg">Ristretto</span>Visuel Pompei — à venir</div><h3>Pompei</h3><p class="desc">Ristretto intense, notre capsule la plus corsée.</p>
-<div class="intens"><span class="beans" aria-label="Intensité 14 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg></span><span>14/14</span></div>
+<div class="intens"><span class="beans" aria-label="Intensité 14 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg></span><span>14/14</span></div>
 <span class="disc">Découvrir →</span></div>
 <div class="prod"><div class="pv"><span class="bdg">Décaféiné</span>Visuel Atlantide — à venir</div><h3>Atlantide</h3><p class="desc">Décaféiné doux, tout le goût sans la caféine.</p>
-<div class="intens"><span class="beans" aria-label="Intensité 5 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#1e2a5e"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#faf6ec" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="url(#bgf)"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#e6dfc8"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#c9c0a5" stroke-width="1" fill="none"/></svg></span><span>5/14</span></div>
+<div class="intens"><span class="beans" aria-label="Intensité 5 sur 14"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#33222a"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#fbf4f1" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="url(#bgf)"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="#ecdfd6"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="#cbb3a6" stroke-width="1" fill="none"/></svg></span><span>5/14</span></div>
 <span class="disc">Découvrir →</span></div>
 </div>
 </div></section>
@@ -452,9 +452,9 @@ nav{display:none}
 <span class="kick">L'abonnement</span>
 <h2>Votre café arrive tout seul.</h2>
 <div class="avt">
-<div class="av"><span class="avic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>À votre rythme</b><br>Choisissez la fréquence de vos livraisons.</div></div>
-<div class="av"><span class="avic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><b>Directement chez vous</b><br>En point relais ou à domicile.</div></div>
-<div class="av"><span class="avic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e2a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h6v6h-6z" transform="rotate(0 12 12)"/><rect x="6" y="10" width="12" height="8" rx="4"/></svg></span><div><b>En pause quand vous voulez</b><br>Modifiez ou arrêtez en un clic, sans engagement.</div></div>
+<div class="av"><span class="avic"><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>À votre rythme</b><br>Choisissez la fréquence de vos livraisons.</div></div>
+<div class="av"><span class="avic"><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><b>Directement chez vous</b><br>En point relais ou à domicile.</div></div>
+<div class="av"><span class="avic"><svg viewBox="0 0 24 24" fill="none" stroke="#33222a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h6v6h-6z" transform="rotate(0 12 12)"/><rect x="6" y="10" width="12" height="8" rx="4"/></svg></span><div><b>En pause quand vous voulez</b><br>Modifiez ou arrêtez en un clic, sans engagement.</div></div>
 </div>
 </div>
 <div class="abocol">
@@ -570,10 +570,10 @@ nav{display:none}
 <div class="payt">Paiement sécurisé</div>
 <div class="pay" aria-label="Moyens de paiement acceptés">
 <!-- Pictogrammes de paiement simplifiés et provisoires : à remplacer par les pictogrammes officiels de Shopify à l'intégration -->
-<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#9aa3c7">CB</text></svg>
-<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#9aa3c7">VISA</text></svg>
-<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#9aa3c7" stroke-width="1.5"/></svg>
-<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#9aa3c7">PayPal</text></svg>
+<svg viewBox="0 0 38 24" role="img" aria-label="CB"><rect x="1" y="1" width="36" height="22" rx="3" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><text x="19" y="16.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#ddbdc8">CB</text></svg>
+<svg viewBox="0 0 44 24" role="img" aria-label="Visa"><text x="22" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" font-style="italic" fill="#ddbdc8">VISA</text></svg>
+<svg viewBox="0 0 40 24" role="img" aria-label="Mastercard"><circle cx="16" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/><circle cx="24" cy="12" r="8" fill="none" stroke="#ddbdc8" stroke-width="1.5"/></svg>
+<svg viewBox="0 0 56 24" role="img" aria-label="PayPal"><text x="28" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" font-style="italic" fill="#ddbdc8">PayPal</text></svg>
 </div>
 <div class="legal">© Cafegraal — Tous droits réservés</div>
 </div></footer>
