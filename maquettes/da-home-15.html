@@ -161,6 +161,22 @@ nav a,nav span{white-space:nowrap;cursor:pointer;color:inherit;text-decoration:n
 .case.lc .num{color:var(--vert)}
 .case.lc .cl-s{color:var(--vert3)}
 .calc .cta2{display:flex;justify-content:center;margin-top:26px}
+.capsgrid{position:relative;margin-top:26px;padding:14px 8px}
+.capsline{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.cap{width:16px;height:25px;flex:none}
+.cap svg{display:block;width:100%;height:100%}
+.capbody{fill:#cbb3a6;transition:fill .25s ease}
+.capstripe{stroke:rgba(255,255,255,.45);stroke-width:1.5;fill:none;transition:stroke .25s ease}
+.cap.cg .capbody{fill:#33222a}
+.cap.cg .capstripe{stroke:#f2b8c6}
+.capshandle{position:absolute;top:2px;bottom:2px;left:0;width:3px;margin-left:-1.5px;background:var(--vert);border-radius:99px;pointer-events:none}
+.capshandle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:linear-gradient(90deg,#f2b8c6,#f5d9c9);border:2px solid var(--vert)}
+.capsgrid:focus-within .capshandle::after{outline:2px solid var(--vert);outline-offset:2px}
+.capslider{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:auto;min-height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:transparent}
+.capslider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:44px;height:44px}
+.capslider::-moz-range-thumb{width:44px;height:44px;border:none;background:transparent}
+@media(max-width:900px){.cap{width:14px;height:22px}.capsline{gap:4px}}
+@media(prefers-reduced-motion:reduce){.capbody,.capstripe{transition:none}}
 /* 11. ABONNEMENT — marine profond */
 .abo{background:var(--vert3);color:var(--creme)}
 .abo .abogrid{display:grid;grid-template-columns:55fr 45fr;gap:44px;align-items:start}
@@ -436,12 +452,13 @@ nav{display:none}
 <div class="panel">
 <label for="cps">Combien de cafés buvez-vous par jour&nbsp;?</label>
 <div class="capsj"><b id="capsj">2</b> par jour</div>
-<input type="range" id="cps" min="1" max="8" step="1" value="2" aria-describedby="capsj">
+<input type="range" id="cps" min="1" max="6" step="1" value="2" aria-describedby="capsj">
+<div class="capsgrid" id="capsgrid"><div class="capsline" id="capsline"></div><div class="capshandle" id="capshandle" aria-hidden="true"></div><input type="range" class="capslider" id="capslider" min="0" max="100" step="1" value="0" aria-label="Changer de capsule" aria-valuetext="0 %"></div>
 <div class="cases">
 <div class="case la"><div class="cl-l">Aluminium</div><span class="num" id="na">730</span><div class="cl-s">capsules par an à trier</div></div>
-<div class="case lc"><div class="cl-l">Cafegraal</div><span class="num" id="nc">730</span><div class="cl-s">capsules par an à composter</div></div>
+<div class="case lc"><div class="cl-l">Cafegraal</div><span class="num" id="nc">0</span><div class="cl-s">capsules par an à composter</div></div>
 </div>
-<div class="cta2"><span class="btn">Changer de capsule</span></div>
+<div class="cta2"><span class="btn" id="changerbtn" role="button" tabindex="0">Changer de capsule</span></div>
 </div>
 </div></div></section>
 
@@ -602,11 +619,28 @@ if(mb){mb.addEventListener('click',function(){var o=mm.classList.toggle('open');
 var bg=document.querySelector('.badge-g');
 if(bg){bg.addEventListener('click',function(e){if(e.target.tagName!=='A'){bg.classList.toggle('open');}});}
 var cps=document.getElementById('cps'),cj=document.getElementById('capsj'),na=document.getElementById('na'),nc=document.getElementById('nc');
+var capsline=document.getElementById('capsline'),capshandle=document.getElementById('capshandle'),capslider=document.getElementById('capslider'),changerbtn=document.getElementById('changerbtn');
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fmt(n){return n.toLocaleString('fr-FR');}
-function upd(){var v=parseInt(cps.value,10),y=v*365;cj.textContent=v;
-na.style.opacity=0;nc.style.opacity=0;
-setTimeout(function(){na.textContent=fmt(y);nc.textContent=fmt(y);na.style.opacity=1;nc.style.opacity=1;},150);}
-if(cps){cps.addEventListener('input',upd);upd();}
+function capTotal(){return parseInt(cps.value,10)*365;}
+function buildCaps(){var n=Math.ceil(capTotal()/20),st='';for(var i=0;i<n;i++){st+='<span class="cap"><svg viewBox="0 0 18 28" aria-hidden="true"><rect class="capbody" x="1.5" y="1.5" width="15" height="25" rx="7.5" style="transition-delay:'+(RM?0:i*5)+'ms"/><path class="capstripe" d="M9 6v16"/></svg></span>';}capsline.innerHTML=st;}
+function renderCaps(){var t=capTotal(),p=parseInt(capslider.value,10)/100,cgNum=Math.round(t*p);
+na.textContent=fmt(t-cgNum);nc.textContent=fmt(cgNum);
+capshandle.style.left=(p*100)+'%';
+capslider.setAttribute('aria-valuetext',Math.round(p*100)+' %');
+var n=capsline.children.length,k=Math.round(p*n);
+for(var i=0;i<n;i++){capsline.children[i].classList.toggle('cg',i<k);}}
+function upd(){cj.textContent=cps.value;buildCaps();renderCaps();}
+if(cps){cps.addEventListener('input',upd);}
+if(capslider){capslider.addEventListener('input',renderCaps);}
+if(changerbtn){function goCap(){
+  if(RM){capslider.value=100;renderCaps();return;}
+  var start=parseInt(capslider.value,10),t0=null;
+  function step(ts){if(t0===null){t0=ts;}var f=Math.min(1,(ts-t0)/600);capslider.value=Math.round(start+(100-start)*f);renderCaps();if(f<1){requestAnimationFrame(step);}}
+  requestAnimationFrame(step);}
+changerbtn.addEventListener('click',goCap);
+changerbtn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();goCap();}});}
+if(cps&&capslider){upd();}
 </script>
 </body>
 </html>
