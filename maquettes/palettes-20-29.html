@@ -1,1 +1,700 @@
-PLACEHOLDER_WILL_BE_REPLACED
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafegraal — Palettes 20 à 29 : dix propositions plus claires (comparaison)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#faf7f2;color:#3a3128;font-family:'Outfit',sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.pagehead{padding:56px 0 24px}
+.pagehead h1{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-.01em}
+.pagehead .lede{max-width:70ch;color:#6b6156;margin-top:12px}
+.pagehead .note{margin-top:14px;background:#fff;border:1px dashed #d8c9b8;border-radius:12px;padding:12px 16px;font-size:14px;color:#6b6156;max-width:76ch}
+code{background:rgba(0,0,0,.06);border-radius:6px;padding:1px 6px;font-size:.85em}
+h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:12px;background:#3a3128;color:#faf7f2;font-size:20px;margin-right:10px;vertical-align:middle}
+.pal{background:#fff;border:1px solid #e7ddd0;border-radius:22px;padding:28px;margin:26px 0;box-shadow:0 8px 24px rgba(58,49,40,.06)}
+.palhead h2{font-size:26px;display:flex;align-items:center}
+.palhead .choix{color:#6b6156;font-size:14.5px;margin:8px 0 4px;max-width:90ch}
+.verdict{display:inline-block;margin-top:8px;font-weight:800;font-size:13px;border-radius:99px;padding:6px 14px}
+.verdict.pass,td.pass,.pass{color:#2c5f2c}
+.verdict.pass{background:#e4f2e4}
+tr.fail td{color:#8a2b2b}
+.swrow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.sw{display:flex;flex-direction:column;gap:4px;min-width:110px}
+.swc{width:100%;height:44px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.swr{font-size:12px;font-weight:700;color:#3a3128}
+.sw code{align-self:flex-start}
+.gradline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700;margin:6px 0 14px}
+.gradbar{display:inline-block;width:220px;height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
+.gradbar.mini{width:120px;height:18px}
+.ctable summary{cursor:pointer;font-weight:800;font-size:15px;min-height:44px;display:flex;align-items:center}
+.ctable table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.ctable th{text-align:left;padding:8px;border-bottom:2px solid #e7ddd0}
+.ctable td{padding:7px 8px;border-bottom:1px solid #efe7dc}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.15);vertical-align:-2px;margin-right:6px}
+.chip.big{width:26px;height:26px;border-radius:7px;margin:0}
+table.ov{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(58,49,40,.06)}
+table.ov th{text-align:left;padding:10px 12px;border-bottom:2px solid #e7ddd0}
+table.ov td{padding:8px 12px;border-bottom:1px solid #efe7dc}
+.apvwrap{display:grid;grid-template-columns:1fr auto;gap:22px;margin-top:18px;align-items:start}
+.apvcol h4{font-size:14px;color:#6b6156;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+.fr390{width:390px;max-width:100%;border:1px solid #e7ddd0;border-radius:18px;overflow:hidden}
+/* ---------- APERÇU ---------- */
+.apv{position:relative;background:var(--fond);color:var(--encre);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14px}
+.apv .pv-promo{background:var(--zone);color:var(--zonet);text-align:center;padding:8px 12px;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.apv .pv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--fond)}
+.apv .pv-logo{font-weight:900;font-size:17px;color:var(--encre)}
+.apv .pv-logo i,.apv .pv-flogo i{color:var(--acc1);font-style:normal}
+.apv .pv-nav{font-size:10.5px;font-weight:600;color:var(--mut)}
+.apv .pv-icons{color:var(--encre);font-size:12px;letter-spacing:4px}
+.apv .pv-hero{background:var(--zone);padding:26px 18px}
+.apv .pv-hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:center;max-width:880px;margin:0 auto}
+.apv .pv-badge{display:inline-block;background:linear-gradient(90deg,var(--g0),var(--g2));color:var(--btnt);font-weight:800;font-size:10px;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
+.apv .pv-htx h3{color:var(--zonet);font-size:clamp(19px,2.6vw,30px);font-weight:900;line-height:1.12;margin:10px 0 0}
+.apv .pv-htx h3 em{font-style:normal;background:linear-gradient(90deg,var(--g0),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.apv .pv-sub{color:var(--zonem);margin:10px 0 14px;font-size:13px}
+.apv .pv-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.apv .pv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:linear-gradient(90deg,var(--g0),var(--g1),var(--g2));color:var(--btnt);font-weight:800;font-size:13px;padding:10px 22px;border-radius:99px}
+.apv .pv-lnk{color:var(--zonet);font-weight:700;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.apv .pv-compat{margin-top:8px;color:var(--zonem);font-size:11px;font-weight:500}
+.apv .pv-proof{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--zonet);font-size:11px;font-weight:600}
+.apv .pv-proof .pv-st{color:var(--g0);letter-spacing:2px}
+.apv .pv-pack{background:color-mix(in srgb,var(--zonet) 10%,transparent);border:2px dashed color-mix(in srgb,var(--zonet) 45%,transparent);border-radius:18px;aspect-ratio:4/3.2;display:flex;align-items:center;justify-content:center;color:var(--zonem);font-size:11px;text-align:center;padding:12px;font-weight:600}
+.apv .pv-zone2{position:relative;background:var(--fond);padding:22px 18px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.apv .pv-prod{background:var(--carte);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:7px;max-width:250px;box-shadow:0 2px 10px color-mix(in srgb,var(--encre) 8%,transparent)}
+.apv .pv-pvimg{position:relative;background:var(--fond);border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:10.5px;text-align:center;padding:10px}
+.apv .pv-mac{position:absolute;top:8px;left:8px;background:var(--acc1);color:var(--encre);font-weight:800;font-size:9px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 10px}
+.apv .pv-prod h4{font-size:16px;font-weight:800;color:var(--encre)}
+.apv .pv-desc{font-size:11.5px;color:var(--mut);font-weight:500}
+.apv .pv-int{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--mut);font-weight:600}
+.apv .pv-beans{display:inline-flex;gap:2px}
+.apv .pv-disc{margin-top:auto;border:1.5px solid var(--g0);color:var(--g0);text-align:center;font-weight:800;font-size:11px;border-radius:10px;padding:9px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.apv .pv-drawer{background:var(--fond);border:1px solid var(--line);border-radius:14px;box-shadow:-6px 0 22px color-mix(in srgb,var(--encre) 12%,transparent);display:flex;flex-direction:column;overflow:hidden}
+.apv .pv-dhead{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--encre)}
+.apv .pv-dx{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:var(--encre);font-size:12px}
+.apv .pv-dship{padding:9px 14px;border-bottom:1px solid var(--line);font-size:10px;color:var(--encre)}
+.apv .pv-dbar{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.apv .pv-dbar span{display:block;height:100%;width:12%;background:var(--encre);border-radius:3px}
+.apv .pv-ditem{display:flex;gap:9px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:flex-start}
+.apv .pv-dimg{width:38px;height:38px;border-radius:8px;background:var(--fond2);flex:none}
+.apv .pv-dinfo{flex:1;min-width:0}
+.apv .pv-dinfo b{display:block;font-size:10px;color:var(--encre)}
+.apv .pv-dinfo i{display:block;font-style:normal;font-size:9.5px;color:var(--mut);margin:2px 0 5px}
+.apv .pv-dqty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.apv .pv-dqty span{min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--encre)}
+.apv .pv-dtot{font-size:10.5px;color:var(--encre);white-space:nowrap}
+.apv .pv-dfoot{padding:10px 14px 12px}
+.apv .pv-dsub{display:flex;justify-content:space-between;font-size:11px;color:var(--encre);margin-bottom:2px}
+.apv .pv-dsub b{font-size:12.5px}
+.apv .pv-dfoot p{font-size:9px;color:var(--mut);margin:0 0 8px}
+.apv .pv-dcheckout{width:100%;font-size:12px;margin-bottom:6px}
+.apv .pv-dcart{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:10.5px;color:var(--encre);text-decoration:underline}
+.apv .pv-marq{background:var(--zone);color:var(--zonet);padding:12px 16px;font-weight:600;font-size:11px;text-align:center;white-space:nowrap;overflow:hidden}
+.apv .pv-foot{background:var(--zone);color:var(--zonem);padding:22px 18px 16px}
+.apv .pv-fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:10.5px}
+.apv .pv-fcols b{display:block;color:var(--zonet);font-weight:700;font-size:11.5px;margin-bottom:6px}
+.apv .pv-fcols .pv-flogo{font-size:16px;font-weight:900}
+.apv .pv-fcols span{display:block;margin-bottom:4px}
+.apv .pv-payt{margin-top:14px;font-size:9.5px;font-weight:700;color:var(--zonet);text-transform:uppercase;letter-spacing:.1em}
+.apv .pv-legal{margin-top:6px;font-size:9.5px;color:var(--zonem)}
+/* version mobile 390 */
+.apv.m390{font-size:13px}
+.apv.m390 .pv-nav{display:none}
+.apv.m390 .pv-hgrid{grid-template-columns:1fr}
+.apv.m390 .pv-pack{max-width:230px}
+.apv.m390 .pv-zone2{grid-template-columns:1fr}
+.apv.m390 .pv-drawer{max-width:320px}
+.apv.m390 .pv-prod{max-width:230px}
+.apv.m390 .pv-fcols{grid-template-columns:1fr;gap:10px}
+.apv.m390 .pv-marq{white-space:normal}
+@media(max-width:900px){.apvwrap{grid-template-columns:1fr}}
+/* essai en situation */
+.essai{background:#fff;border:1px solid #e7ddd0;border-radius:22px;padding:28px;margin:26px 0}
+.essai select{font-family:inherit;font-size:15px;padding:10px 14px;border-radius:10px;border:1.5px solid #d8c9b8;min-height:44px}
+.essai .frames{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.essai iframe{width:100%;height:640px;border:1px solid #e7ddd0;border-radius:14px;background:#fff}
+.essai .limite{font-size:13px;color:#6b6156;margin-top:10px;max-width:80ch}
+@media(max-width:1100px){.essai .frames{grid-template-columns:1fr}}
+.pagefoot{padding:30px 0 60px;color:#6b6156;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="pagehead">
+<h1>Palettes 20 à 29 — dix propositions plus claires</h1>
+<p class="lede">Dix nouvelles palettes pastel, une par famille, pour remplacer la piste 19 (rose poudré) jugée trop sombre. Aucune couleur des pistes 1 à 19 n'est reprise. Chaque palette est vérifiée aux contrastes WCAG : 4,5:1 pour le texte courant, 3:1 pour le grand texte et le ressort du bouton principal. Aucun texte clair sur fond pastel. Textes des aperçus : textes validés de la maquette, sans ajout.</p>
+<p class="note">Méthode : les couleurs de la maquette sont des variables CSS. Chaque aperçu applique les rôles de la palette (fonds, textes, accents, dégradé, zones ex-sombres) sur la même mise en page que l'accueil. Le bouton principal devient un dégradé de tons mi-foncés à texte clair : c'est la seule façon de le faire ressortir à 3:1 sur des zones claires ou moyennes tout en gardant un texte lisible à 4,5:1.</p>
+</header>
+
+<table class="ov">
+<thead><tr><th>N°</th><th>Famille</th><th>Dégradé</th><th>Fond</th><th>Alt.</th><th>Texte</th><th>Accent 1</th><th>Accent 2</th><th>Zone ex-sombre</th><th>Traitement zone</th><th>Contraste</th></tr></thead>
+<tbody></tbody>
+</table>
+
+<div id="sections"></div>
+
+<section class="essai" id="essai">
+<h2><span class="num" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:12px;background:#3a3128;color:#faf7f2;font-size:20px;margin-right:10px;vertical-align:middle">±</span>Essai en situation</h2>
+<p class="lede" style="max-width:80ch;color:#6b6156;margin:8px 0 14px">Les couleurs de la maquette sont des variables : l'essai injecte la palette choisie dans les pages <code>da-home-15.html</code> (accueil) et <code>louxor.html</code> (fiche) ci-dessous, <b>sans modifier les fichiers par défaut</b>. Le paramètre <code>?palette=20</code> à <code>?palette=29</code> de cette page présélectionne la palette injectée.</p>
+<label for="palsel" style="font-weight:800;font-size:14px;display:block;margin-bottom:8px">Palette à essayer</label>
+<select id="palsel"><option value="20">20 — Sauge et crème</option><option value="21">21 — Abricot et lait</option><option value="22">22 — Bleu brume et sable</option><option value="23">23 — Lilas doux et crème</option><option value="24">24 — Terre cuite pastel et crème</option><option value="25">25 — Pêche et miel</option><option value="26">26 — Menthe douce et blanc cassé</option><option value="27">27 — Caramel clair et lait</option><option value="28">28 — Vieux rose et beige</option><option value="29">29 — Gris-bleu chaud et ivoire</option></select>
+<div class="frames">
+<div><h4 style="font-size:13px;color:#6b6156;margin-bottom:6px">Accueil (da-home-15.html)</h4><iframe id="fr-home" src="da-home-15.html" title="Accueil avec palette injectée"></iframe></div>
+<div><h4 style="font-size:13px;color:#6b6156;margin-bottom:6px">Fiche Louxor (louxor.html)</h4><iframe id="fr-fiche" src="louxor.html" title="Fiche Louxor avec palette injectée"></iframe></div>
+</div>
+<p class="limite">Limite : l'injection exige que la page soit servie en http(s) (GitHub Pages ou petit serveur local, par exemple <code>python3 -m http.server</code> dans le dossier maquettes) ; en ouverture directe du fichier (file://), le navigateur bloque l'accès aux cadres et l'essai reste inactif — les aperçus par palette ci-dessus restent eux toujours fonctionnels. Les dégradés du bouton sont injectés par surcharge des règles concernées ; le rendu est une approximation fidèle des rôles, pas une retouche des fichiers.</p>
+</section>
+
+<p class="pagefoot">Cafegraal — propositions 20 à 29 du 15/12/2026. Vérification WCAG 2.1 (luminance relative) sur chaque paire texte/fond utilisée.</p>
+</div>
+<script>const DATA = {
+ "20": {
+  "nom": "Sauge et crème",
+  "choix": "moyenne",
+  "fond": "#f4f6ef",
+  "fond2": "#e8eddf",
+  "carte": "#fcfdf9",
+  "encre": "#333a2b",
+  "mut": "#5c6353",
+  "acc1": "#c9d8b4",
+  "acc2": "#e6d9bd",
+  "line": "#d8dfca",
+  "grad": [
+   "#525f49",
+   "#465439",
+   "#39462a"
+  ],
+  "zone": "#a5b299",
+  "zone_t": "#333a2b",
+  "zone_m": "#384223",
+  "btnt": "#f7f9f0",
+  "rows": [
+   ["Texte / fond principal", "#333a2b", "#f4f6ef", 10.82, 4.5],
+   ["Texte / fond alternatif", "#333a2b", "#e8eddf", 9.89, 4.5],
+   ["Texte / fond de carte", "#333a2b", "#fcfdf9", 11.54, 4.5],
+   ["Texte atténué / fond principal", "#5c6353", "#f4f6ef", 5.73, 4.5],
+   ["Texte atténué / fond de carte", "#5c6353", "#fcfdf9", 6.11, 4.5],
+   ["Zone ex-sombre : texte courant", "#333a2b", "#a5b299", 5.29, 4.5],
+   ["Zone ex-sombre : texte atténué", "#384223", "#a5b299", 4.78, 4.5],
+   ["Bouton : texte / dégradé début", "#f7f9f0", "#525f49", 6.39, 4.5],
+   ["Bouton : texte / dégradé milieu", "#f7f9f0", "#465439", 7.64, 4.5],
+   ["Bouton : texte / dégradé fin", "#f7f9f0", "#39462a", 9.49, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#525f49", "#a5b299", 3.05, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#39462a", "#a5b299", 4.53, 3.0],
+   ["Macaron : texte / accent 1", "#333a2b", "#c9d8b4", 7.84, 4.5],
+   ["Étoiles (dégradé début) / zone", "#525f49", "#a5b299", 3.05, 3.0]
+  ]
+ },
+ "21": {
+  "nom": "Abricot et lait",
+  "choix": "claire",
+  "fond": "#fdf5ec",
+  "fond2": "#f9e9d8",
+  "carte": "#fffdf9",
+  "encre": "#4a3421",
+  "mut": "#7a6248",
+  "acc1": "#f6cf9f",
+  "acc2": "#f2b8a0",
+  "line": "#eeddc6",
+  "grad": [
+   "#a46020",
+   "#965a19",
+   "#88520f"
+  ],
+  "zone": "#f3e3cf",
+  "zone_t": "#4a3421",
+  "zone_m": "#6f5a41",
+  "btnt": "#fdf9f2",
+  "rows": [
+   ["Texte / fond principal", "#4a3421", "#fdf5ec", 10.78, 4.5],
+   ["Texte / fond alternatif", "#4a3421", "#f9e9d8", 9.8, 4.5],
+   ["Texte / fond de carte", "#4a3421", "#fffdf9", 11.46, 4.5],
+   ["Texte atténué / fond principal", "#7a6248", "#fdf5ec", 5.3, 4.5],
+   ["Texte atténué / fond de carte", "#7a6248", "#fffdf9", 5.63, 4.5],
+   ["Zone ex-sombre : texte courant", "#4a3421", "#f3e3cf", 9.26, 4.5],
+   ["Zone ex-sombre : texte atténué", "#6f5a41", "#f3e3cf", 5.19, 4.5],
+   ["Bouton : texte / dégradé début", "#fdf9f2", "#a46020", 4.68, 4.5],
+   ["Bouton : texte / dégradé milieu", "#fdf9f2", "#965a19", 5.3, 4.5],
+   ["Bouton : texte / dégradé fin", "#fdf9f2", "#88520f", 6.14, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#a46020", "#f3e3cf", 3.91, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#88520f", "#f3e3cf", 5.12, 3.0],
+   ["Macaron : texte / accent 1", "#4a3421", "#f6cf9f", 7.95, 4.5],
+   ["Étoiles (dégradé début) / zone", "#a46020", "#f3e3cf", 3.91, 3.0]
+  ]
+ },
+ "22": {
+  "nom": "Bleu brume et sable",
+  "choix": "moyenne",
+  "fond": "#f1f4f6",
+  "fond2": "#e6ddcf",
+  "carte": "#fbfcfd",
+  "encre": "#2e3743",
+  "mut": "#57626e",
+  "acc1": "#b9cadb",
+  "acc2": "#e3d5b8",
+  "line": "#d5dde4",
+  "grad": [
+   "#475c72",
+   "#3c5068",
+   "#314256"
+  ],
+  "zone": "#9dafc3",
+  "zone_t": "#2e3743",
+  "zone_m": "#2b4052",
+  "btnt": "#f6f8fa",
+  "rows": [
+   ["Texte / fond principal", "#2e3743", "#f1f4f6", 10.9, 4.5],
+   ["Texte / fond alternatif", "#2e3743", "#e6ddcf", 8.95, 4.5],
+   ["Texte / fond de carte", "#2e3743", "#fbfcfd", 11.72, 4.5],
+   ["Texte atténué / fond principal", "#57626e", "#f1f4f6", 5.63, 4.5],
+   ["Texte atténué / fond de carte", "#57626e", "#fbfcfd", 6.05, 4.5],
+   ["Zone ex-sombre : texte courant", "#2e3743", "#9dafc3", 5.36, 4.5],
+   ["Zone ex-sombre : texte atténué", "#2b4052", "#9dafc3", 4.78, 4.5],
+   ["Bouton : texte / dégradé début", "#f6f8fa", "#475c72", 6.49, 4.5],
+   ["Bouton : texte / dégradé milieu", "#f6f8fa", "#3c5068", 7.77, 4.5],
+   ["Bouton : texte / dégradé fin", "#f6f8fa", "#314256", 9.65, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#475c72", "#9dafc3", 3.08, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#314256", "#9dafc3", 4.58, 3.0],
+   ["Macaron : texte / accent 1", "#2e3743", "#b9cadb", 7.19, 4.5],
+   ["Étoiles (dégradé début) / zone", "#475c72", "#9dafc3", 3.08, 3.0]
+  ]
+ },
+ "23": {
+  "nom": "Lilas doux et crème",
+  "choix": "claire",
+  "fond": "#f8f4fa",
+  "fond2": "#f0e7f3",
+  "carte": "#fdfbfe",
+  "encre": "#453049",
+  "mut": "#6f5a74",
+  "acc1": "#dcc7e4",
+  "acc2": "#f0d9c8",
+  "line": "#e2d5e7",
+  "grad": [
+   "#8e5da3",
+   "#87539e",
+   "#804896"
+  ],
+  "zone": "#efe4f2",
+  "zone_t": "#453049",
+  "zone_m": "#66506c",
+  "btnt": "#fdf9f2",
+  "rows": [
+   ["Texte / fond principal", "#453049", "#f8f4fa", 10.9, 4.5],
+   ["Texte / fond alternatif", "#453049", "#f0e7f3", 9.84, 4.5],
+   ["Texte / fond de carte", "#453049", "#fdfbfe", 11.52, 4.5],
+   ["Texte atténué / fond principal", "#6f5a74", "#f8f4fa", 5.7, 4.5],
+   ["Texte atténué / fond de carte", "#6f5a74", "#fdfbfe", 6.02, 4.5],
+   ["Zone ex-sombre : texte courant", "#453049", "#efe4f2", 9.62, 4.5],
+   ["Zone ex-sombre : texte atténué", "#66506c", "#efe4f2", 5.82, 4.5],
+   ["Bouton : texte / dégradé début", "#fdf9f2", "#8e5da3", 4.71, 4.5],
+   ["Bouton : texte / dégradé milieu", "#fdf9f2", "#87539e", 5.32, 4.5],
+   ["Bouton : texte / dégradé fin", "#fdf9f2", "#804896", 6.09, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#8e5da3", "#efe4f2", 4.02, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#804896", "#efe4f2", 5.19, 3.0],
+   ["Macaron : texte / accent 1", "#453049", "#dcc7e4", 7.52, 4.5],
+   ["Étoiles (dégradé début) / zone", "#8e5da3", "#efe4f2", 4.02, 3.0]
+  ]
+ },
+ "24": {
+  "nom": "Terre cuite pastel et crème",
+  "choix": "moyenne",
+  "fond": "#faf3ec",
+  "fond2": "#f4e5d8",
+  "carte": "#fffaf5",
+  "encre": "#4a2e22",
+  "mut": "#7b5c4b",
+  "acc1": "#eec3ab",
+  "acc2": "#f3ddc4",
+  "line": "#e8d3c2",
+  "grad": [
+   "#804e37",
+   "#6f4429",
+   "#5e371b"
+  ],
+  "zone": "#d0a48e",
+  "zone_t": "#4a2e22",
+  "zone_m": "#5e3316",
+  "btnt": "#fdf5ee",
+  "rows": [
+   ["Texte / fond principal", "#4a2e22", "#faf3ec", 11.2, 4.5],
+   ["Texte / fond alternatif", "#4a2e22", "#f4e5d8", 10.0, 4.5],
+   ["Texte / fond de carte", "#4a2e22", "#fffaf5", 11.87, 4.5],
+   ["Texte atténué / fond principal", "#7b5c4b", "#faf3ec", 5.5, 4.5],
+   ["Texte atténué / fond de carte", "#7b5c4b", "#fffaf5", 5.83, 4.5],
+   ["Zone ex-sombre : texte courant", "#4a2e22", "#d0a48e", 5.5, 4.5],
+   ["Zone ex-sombre : texte atténué", "#5e3316", "#d0a48e", 4.78, 4.5],
+   ["Bouton : texte / dégradé début", "#fdf5ee", "#804e37", 6.36, 4.5],
+   ["Bouton : texte / dégradé milieu", "#fdf5ee", "#6f4429", 7.68, 4.5],
+   ["Bouton : texte / dégradé fin", "#fdf5ee", "#5e371b", 9.55, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#804e37", "#d0a48e", 3.06, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#5e371b", "#d0a48e", 4.6, 3.0],
+   ["Macaron : texte / accent 1", "#4a2e22", "#eec3ab", 7.64, 4.5],
+   ["Étoiles (dégradé début) / zone", "#804e37", "#d0a48e", 3.06, 3.0]
+  ]
+ },
+ "25": {
+  "nom": "Pêche et miel",
+  "choix": "claire",
+  "fond": "#fef6ef",
+  "fond2": "#fcebd9",
+  "carte": "#fffcf8",
+  "encre": "#4e3524",
+  "mut": "#7d6349",
+  "acc1": "#f8cfae",
+  "acc2": "#f2dfae",
+  "line": "#f0dcc2",
+  "grad": [
+   "#a55f22",
+   "#925c14",
+   "#84540b"
+  ],
+  "zone": "#f9e8d2",
+  "zone_t": "#4e3524",
+  "zone_m": "#74604a",
+  "btnt": "#fdf9f2",
+  "rows": [
+   ["Texte / fond principal", "#4e3524", "#fef6ef", 10.57, 4.5],
+   ["Texte / fond alternatif", "#4e3524", "#fcebd9", 9.7, 4.5],
+   ["Texte / fond de carte", "#4e3524", "#fffcf8", 11.05, 4.5],
+   ["Texte atténué / fond principal", "#7d6349", "#fef6ef", 5.23, 4.5],
+   ["Texte atténué / fond de carte", "#7d6349", "#fffcf8", 5.47, 4.5],
+   ["Zone ex-sombre : texte courant", "#4e3524", "#f9e8d2", 9.42, 4.5],
+   ["Zone ex-sombre : texte atténué", "#74604a", "#f9e8d2", 4.98, 4.5],
+   ["Bouton : texte / dégradé début", "#fdf9f2", "#a55f22", 4.7, 4.5],
+   ["Bouton : texte / dégradé milieu", "#fdf9f2", "#925c14", 5.32, 4.5],
+   ["Bouton : texte / dégradé fin", "#fdf9f2", "#84540b", 6.15, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#a55f22", "#f9e8d2", 4.11, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#84540b", "#f9e8d2", 5.38, 3.0],
+   ["Macaron : texte / accent 1", "#4e3524", "#f8cfae", 7.82, 4.5],
+   ["Étoiles (dégradé début) / zone", "#a55f22", "#f9e8d2", 4.11, 3.0]
+  ]
+ },
+ "26": {
+  "nom": "Menthe douce et blanc cassé",
+  "choix": "moyenne",
+  "fond": "#f2f7f3",
+  "fond2": "#e4efe7",
+  "carte": "#fbfdfb",
+  "encre": "#2c3b31",
+  "mut": "#556457",
+  "acc1": "#bedfca",
+  "acc2": "#e8e0c2",
+  "line": "#d2e2d6",
+  "grad": [
+   "#42604f",
+   "#385644",
+   "#2d4735"
+  ],
+  "zone": "#91b6a0",
+  "zone_t": "#2c3b31",
+  "zone_m": "#22452d",
+  "btnt": "#f4faf5",
+  "rows": [
+   ["Texte / fond principal", "#2c3b31", "#f2f7f3", 10.9, 4.5],
+   ["Texte / fond alternatif", "#2c3b31", "#e4efe7", 10.02, 4.5],
+   ["Texte / fond de carte", "#2c3b31", "#fbfdfb", 11.56, 4.5],
+   ["Texte atténué / fond principal", "#556457", "#f2f7f3", 5.79, 4.5],
+   ["Texte atténué / fond de carte", "#556457", "#fbfdfb", 6.14, 4.5],
+   ["Zone ex-sombre : texte courant", "#2c3b31", "#91b6a0", 5.29, 4.5],
+   ["Zone ex-sombre : texte atténué", "#22452d", "#91b6a0", 4.8, 4.5],
+   ["Bouton : texte / dégradé début", "#f4faf5", "#42604f", 6.57, 4.5],
+   ["Bouton : texte / dégradé milieu", "#f4faf5", "#385644", 7.68, 4.5],
+   ["Bouton : texte / dégradé fin", "#f4faf5", "#2d4735", 9.61, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#42604f", "#91b6a0", 3.12, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#2d4735", "#91b6a0", 4.55, 3.0],
+   ["Macaron : texte / accent 1", "#2c3b31", "#bedfca", 8.21, 4.5],
+   ["Étoiles (dégradé début) / zone", "#42604f", "#91b6a0", 3.12, 3.0]
+  ]
+ },
+ "27": {
+  "nom": "Caramel clair et lait",
+  "choix": "claire",
+  "fond": "#fbf4ea",
+  "fond2": "#f5e7d2",
+  "carte": "#fffdf8",
+  "encre": "#46301c",
+  "mut": "#76593c",
+  "acc1": "#ecc896",
+  "acc2": "#f4e0bc",
+  "line": "#e8d6b8",
+  "grad": [
+   "#96662d",
+   "#8c5f23",
+   "#815617"
+  ],
+  "zone": "#f2e2c8",
+  "zone_t": "#46301c",
+  "zone_m": "#6e5433",
+  "btnt": "#fdf9f2",
+  "rows": [
+   ["Texte / fond principal", "#46301c", "#fbf4ea", 11.31, 4.5],
+   ["Texte / fond alternatif", "#46301c", "#f5e7d2", 10.14, 4.5],
+   ["Texte / fond de carte", "#46301c", "#fffdf8", 12.15, 4.5],
+   ["Texte atténué / fond principal", "#76593c", "#fbf4ea", 5.89, 4.5],
+   ["Texte atténué / fond de carte", "#76593c", "#fffdf8", 6.33, 4.5],
+   ["Zone ex-sombre : texte courant", "#46301c", "#f2e2c8", 9.7, 4.5],
+   ["Zone ex-sombre : texte atténué", "#6e5433", "#f2e2c8", 5.53, 4.5],
+   ["Bouton : texte / dégradé début", "#fdf9f2", "#96662d", 4.72, 4.5],
+   ["Bouton : texte / dégradé milieu", "#fdf9f2", "#8c5f23", 5.3, 4.5],
+   ["Bouton : texte / dégradé fin", "#fdf9f2", "#815617", 6.11, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#96662d", "#f2e2c8", 3.89, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#815617", "#f2e2c8", 5.03, 3.0],
+   ["Macaron : texte / accent 1", "#46301c", "#ecc896", 7.81, 4.5],
+   ["Étoiles (dégradé début) / zone", "#96662d", "#f2e2c8", 3.89, 3.0]
+  ]
+ },
+ "28": {
+  "nom": "Vieux rose et beige",
+  "choix": "moyenne",
+  "fond": "#f9f2f0",
+  "fond2": "#f1e4e0",
+  "carte": "#fdf9f8",
+  "encre": "#4a2f33",
+  "mut": "#74555a",
+  "acc1": "#e3bcc2",
+  "acc2": "#eed8c6",
+  "line": "#e5d2d2",
+  "grad": [
+   "#7d4c56",
+   "#714149",
+   "#613339"
+  ],
+  "zone": "#c6a5ad",
+  "zone_t": "#4a2f33",
+  "zone_m": "#642d34",
+  "btnt": "#fbf3f1",
+  "rows": [
+   ["Texte / fond principal", "#4a2f33", "#f9f2f0", 10.88, 4.5],
+   ["Texte / fond alternatif", "#4a2f33", "#f1e4e0", 9.69, 4.5],
+   ["Texte / fond de carte", "#4a2f33", "#fdf9f8", 11.5, 4.5],
+   ["Texte atténué / fond principal", "#74555a", "#f9f2f0", 5.95, 4.5],
+   ["Texte atténué / fond de carte", "#74555a", "#fdf9f8", 6.3, 4.5],
+   ["Zone ex-sombre : texte courant", "#4a2f33", "#c6a5ad", 5.38, 4.5],
+   ["Zone ex-sombre : texte atténué", "#642d34", "#c6a5ad", 4.77, 4.5],
+   ["Bouton : texte / dégradé début", "#fbf3f1", "#7d4c56", 6.31, 4.5],
+   ["Bouton : texte / dégradé milieu", "#fbf3f1", "#714149", 7.51, 4.5],
+   ["Bouton : texte / dégradé fin", "#fbf3f1", "#613339", 9.4, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#7d4c56", "#c6a5ad", 3.09, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#613339", "#c6a5ad", 4.6, 3.0],
+   ["Macaron : texte / accent 1", "#4a2f33", "#e3bcc2", 7.01, 4.5],
+   ["Étoiles (dégradé début) / zone", "#7d4c56", "#c6a5ad", 3.09, 3.0]
+  ]
+ },
+ "29": {
+  "nom": "Gris-bleu chaud et ivoire",
+  "choix": "claire",
+  "fond": "#f4f5f3",
+  "fond2": "#e9ebe6",
+  "carte": "#fcfcfa",
+  "encre": "#3a3f42",
+  "mut": "#61676a",
+  "acc1": "#c3ccd2",
+  "acc2": "#e8ddc4",
+  "line": "#d6dbd7",
+  "grad": [
+   "#5d7380",
+   "#566c77",
+   "#4e616c"
+  ],
+  "zone": "#e4e7e3",
+  "zone_t": "#3a3f42",
+  "zone_m": "#5b6266",
+  "btnt": "#fdf9f2",
+  "rows": [
+   ["Texte / fond principal", "#3a3f42", "#f4f5f3", 9.75, 4.5],
+   ["Texte / fond alternatif", "#3a3f42", "#e9ebe6", 8.88, 4.5],
+   ["Texte / fond de carte", "#3a3f42", "#fcfcfa", 10.38, 4.5],
+   ["Texte atténué / fond principal", "#61676a", "#f4f5f3", 5.25, 4.5],
+   ["Texte atténué / fond de carte", "#61676a", "#fcfcfa", 5.59, 4.5],
+   ["Zone ex-sombre : texte courant", "#3a3f42", "#e4e7e3", 8.55, 4.5],
+   ["Zone ex-sombre : texte atténué", "#5b6266", "#e4e7e3", 4.98, 4.5],
+   ["Bouton : texte / dégradé début", "#fdf9f2", "#5d7380", 4.73, 4.5],
+   ["Bouton : texte / dégradé milieu", "#fdf9f2", "#566c77", 5.26, 4.5],
+   ["Bouton : texte / dégradé fin", "#fdf9f2", "#4e616c", 6.16, 4.5],
+   ["Bouton : ressort sur la zone (début)", "#5d7380", "#e4e7e3", 3.98, 3.0],
+   ["Bouton : ressort sur la zone (fin)", "#4e616c", "#e4e7e3", 5.18, 3.0],
+   ["Macaron : texte / accent 1", "#3a3f42", "#c3ccd2", 6.54, 4.5],
+   ["Étoiles (dégradé début) / zone", "#5d7380", "#e4e7e3", 3.98, 3.0]
+  ]
+ }
+};</script>
+<script>
+const SWATCH_ROLES = [
+ ['fond','Fond principal'],['fond2','Fond alternatif'],['carte','Fond de carte'],
+ ['encre','Texte'],['mut','Texte atténué'],['acc1','Accent principal'],['acc2','Accent secondaire'],
+ ['line','Filets'],['zone','Zone ex-sombre (fond)'],['zone_t','Zone ex-sombre (texte)'],
+ ['zone_m','Zone ex-sombre (atténué)'],['btnt','Texte du bouton']
+];
+function esc(s){return s;}
+function beans(encre,line){
+  let out='';
+  for(let i=0;i<7;i++){
+    const full=i*2<6, c=full?encre:line, s=full?line:encre;
+    out+='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><ellipse cx="8" cy="8" rx="6.5" ry="7.5" fill="'+c+'"/><path d="M8 1.5 Q6.2 8 8 14.5" stroke="'+s+'" stroke-width="1" fill="none" opacity=".55"/></svg>';
+  }
+  return out;
+}
+function apercu(n, mobile){
+  const q=DATA[String(n)];
+  const cls='apv'+(mobile?' m390':'');
+  return `
+<div class="${cls}" style="--fond:${q.fond};--fond2:${q.fond2};--carte:${q.carte};--encre:${q.encre};--mut:${q.mut};--line:${q.line};--acc1:${q.acc1};--acc2:${q.acc2};--g0:${q.grad[0]};--g1:${q.grad[1]};--g2:${q.grad[2]};--zone:${q.zone};--zonet:${q.zone_t};--zonem:${q.zone_m};--btnt:${q.btnt}">
+<div class="pv-promo">Livraison offerte dès <b>39&nbsp;€</b> en point relais · dès <b>45&nbsp;€</b> à domicile · −5&nbsp;% avec l'abonnement</div>
+<div class="pv-head"><span class="pv-logo">Cafegraal<i>.</i></span><span class="pv-nav">Nos cafés&nbsp;· Pack découverte&nbsp;· Abonnement&nbsp;· Hôtels &amp; pros</span><span class="pv-icons">◯&nbsp;▢</span></div>
+<div class="pv-hero">
+<div class="pv-hgrid">
+<div class="pv-htx">
+<span class="pv-badge">Certifié compostable</span>
+<h3>Les capsules aluminium se trient. <em>Les nôtres se compostent.</em></h3>
+<p class="pv-sub">Bye bye l'aluminium. Bonjour le compostable.</p>
+<div class="pv-cta"><span class="pv-btn">Déguster nos cafés</span><span class="pv-lnk">ou commencer par le pack découverte</span></div>
+<p class="pv-compat">Compatible Nespresso® Original</p>
+<p class="pv-proof"><span class="pv-st">★★★★★</span><span>9,9/10 · 24 avis vérifiés</span></p>
+</div>
+<div class="pv-pack">Visuel produit à venir</div>
+</div>
+</div>
+<div class="pv-zone2">
+<div class="pv-prod">
+<div class="pv-pvimg"><span class="pv-mac">Best-seller</span>Visuel Louxor — à venir</div>
+<h4>Louxor</h4>
+<p class="pv-desc">Notre best-seller. Rond, gourmand, le préféré des hôtels.</p>
+<p class="pv-int"><span class="pv-beans">${beans(q.encre,q.line)}</span><span>6/14</span></p>
+<span class="pv-disc">Découvrir →</span>
+</div>
+<div class="pv-drawer">
+<div class="pv-dhead"><b>Votre panier</b><span class="pv-dx">✕</span></div>
+<div class="pv-dship">Plus que <b>35,01&nbsp;€</b> pour profiter de la <b>livraison offerte en point relais</b><span class="pv-dbar"><span></span></span></div>
+<div class="pv-ditem"><span class="pv-dimg"></span><span class="pv-dinfo"><b>Capsules compostables - Louxor - Espresso Bio - x10</b><i>3,99&nbsp;€ / tube</i><span class="pv-dqty"><span>−</span><span>1</span><span>+</span></span></span><b class="pv-dtot">3,99&nbsp;€</b></div>
+<div class="pv-dfoot">
+<div class="pv-dsub"><span>Sous-total</span><b>3,99&nbsp;€</b></div>
+<p>Les taxes et les frais de port seront calculés dans l'étape suivante.</p>
+<span class="pv-btn pv-dcheckout">Commander</span>
+<span class="pv-dcart">Voir le panier</span>
+</div>
+</div>
+</div>
+<div class="pv-marq">Certifié compostable à domicile (OK Compost HOME)&nbsp;&nbsp;·&nbsp;&nbsp;Compatible Nespresso® Original&nbsp;&nbsp;·&nbsp;&nbsp;Abonnement sans engagement&nbsp;&nbsp;·&nbsp;&nbsp;5 cafés à découvrir</div>
+<div class="pv-foot">
+<div class="pv-fcols">
+<div><b class="pv-flogo">Cafegraal<i>.</i></b><span>Tous les cafés</span><span>Pack découverte</span><span>Abonnement</span><span>Tasses &amp; accessoires</span><span>Machines</span></div>
+<div><b>Aide</b><span>FAQ</span><span>Livraison et retours</span><span>Suivi de commande</span><span>contact@cafegraal.fr</span><span>Hôtels &amp; pros</span></div>
+<div><b>Informations</b><span>CGV</span><span>Mentions légales</span><span>Politique de confidentialité</span></div>
+</div>
+<p class="pv-payt">Paiement sécurisé</p>
+<p class="pv-legal">© Cafegraal — Tous droits réservés</p>
+</div>
+</div>`;
+}
+function paletteSection(n){
+  const q=DATA[String(n)];
+  const choix = q.choix==='moyenne' ? 'teinte moyenne douce avec texte foncé' : 'fond clair avec texte foncé';
+  let sw='';
+  for(const [key,role] of SWATCH_ROLES){
+    sw+='<div class="sw"><span class="swc" style="background:'+q[key]+'"></span><span class="swr">'+role+'</span><code>'+q[key]+'</code></div>';
+  }
+  let trs='';
+  for(const r of q.rows){
+    const ok=r[3]>=r[4];
+    trs+='<tr class="'+(ok?'pass':'fail')+'"><td>'+r[0]+'</td>'
+      +'<td><span class="chip" style="background:'+r[1]+'"></span>'+r[1]+'</td>'
+      +'<td><span class="chip" style="background:'+r[2]+'"></span>'+r[2]+'</td>'
+      +'<td><b>'+r[3]+'</b></td><td>≥ '+r[4]+'</td><td>'+(ok?'✔':'✘')+'</td></tr>';
+  }
+  return `
+<section class="pal" id="p${n}">
+<header class="palhead">
+<h2><span class="num">${n}</span> ${q.nom}</h2>
+<p class="choix">Zones ex-sombres (bandeau, premier écran, bande d'arguments, pied) : <b>${choix}</b>. Bouton principal : dégradé de tons mi-foncés, texte clair <code>${q.btnt}</code>.</p>
+<p class="verdict pass">RÉUSSITE — toutes les paires passent les seuils</p>
+</header>
+<div class="swrow">${sw}</div>
+<div class="gradline">Dégradé (accents + bouton principal) :
+<span class="gradbar" style="background:linear-gradient(90deg,${q.grad[0]},${q.grad[1]},${q.grad[2]})"></span>
+<code>${q.grad[0]}</code> → <code>${q.grad[1]}</code> → <code>${q.grad[2]}</code></div>
+<details class="ctable" open><summary>Tableau des contrastes</summary>
+<table><thead><tr><th>Paire</th><th>Texte</th><th>Fond</th><th>Rapport</th><th>Seuil</th><th></th></tr></thead><tbody>${trs}</tbody></table>
+</details>
+<div class="apvwrap">
+<div class="apvcol"><h4>Aperçu — ordinateur</h4>${apercu(n,false)}</div>
+<div class="apvcol"><h4>Aperçu — mobile 390 px</h4><div class="fr390">${apercu(n,true)}</div></div>
+</div>
+</section>`;
+}
+function overview(){
+  let rows='';
+  for(let n=20;n<=29;n++){
+    const q=DATA[String(n)];
+    rows+='<tr><td><b>'+n+'</b></td><td>'+q.nom+'</td>'
+      +'<td><span class="gradbar mini" style="background:linear-gradient(90deg,'+q.grad[0]+','+q.grad[1]+','+q.grad[2]+')"></span></td>';
+    for(const c of [q.fond,q.fond2,q.encre,q.acc1,q.acc2,q.zone]){
+      rows+='<td><span class="chip big" style="background:'+c+'" title="'+c+'"></span></td>';
+    }
+    rows+='<td>'+(q.choix==='moyenne'?'Moyenne':'Claire')+'</td><td class="pass">✔</td></tr>';
+  }
+  document.querySelector('table.ov tbody').innerHTML=rows;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  overview();
+  let html='';
+  for(let n=20;n<=29;n++){ html+=paletteSection(n); }
+  document.getElementById('sections').innerHTML=html;
+});
+</script>
+<script>const PALETTES = {
+ "20": {"nom": "Sauge et crème", "vert": "#a5b299", "vert2": "#8b9b7b", "vert3": "#738464", "lime": "#c9d8b4", "jaune": "#525f49", "creme": "#f4f6ef", "sable": "#e8eddf", "blanc": "#fcfdf9", "ink": "#333a2b", "mut": "#5c6353", "line": "#d8dfca", "g0": "#525f49", "g1": "#465439", "g2": "#39462a", "btnt": "#f7f9f0", "zonet": "#333a2b", "zonem": "#384223"},
+ "21": {"nom": "Abricot et lait", "vert": "#f3e3cf", "vert2": "#e4c094", "vert3": "#d59e58", "lime": "#f6cf9f", "jaune": "#a46020", "creme": "#fdf5ec", "sable": "#f9e9d8", "blanc": "#fffdf9", "ink": "#4a3421", "mut": "#7a6248", "line": "#eeddc6", "g0": "#a46020", "g1": "#965a19", "g2": "#88520f", "btnt": "#fdf9f2", "zonet": "#4a3421", "zonem": "#6f5a41"},
+ "22": {"nom": "Bleu brume et sable", "vert": "#9dafc3", "vert2": "#8098b1", "vert3": "#6480a0", "lime": "#b9cadb", "jaune": "#475c72", "creme": "#f1f4f6", "sable": "#e6ddcf", "blanc": "#fbfcfd", "ink": "#2e3743", "mut": "#57626e", "line": "#d5dde4", "g0": "#475c72", "g1": "#3c5068", "g2": "#314256", "btnt": "#f6f8fa", "zonet": "#2e3743", "zonem": "#2b4052"},
+ "23": {"nom": "Lilas doux et crème", "vert": "#efe4f2", "vert2": "#d9bfe0", "vert3": "#c49ccf", "lime": "#dcc7e4", "jaune": "#8e5da3", "creme": "#f8f4fa", "sable": "#f0e7f3", "blanc": "#fdfbfe", "ink": "#453049", "mut": "#6f5a74", "line": "#e2d5e7", "g0": "#8e5da3", "g1": "#87539e", "g2": "#804896", "btnt": "#fdf9f2", "zonet": "#453049", "zonem": "#66506c"},
+ "24": {"nom": "Terre cuite pastel et crème", "vert": "#d0a48e", "vert2": "#c2896c", "vert3": "#b26d4a", "lime": "#eec3ab", "jaune": "#804e37", "creme": "#faf3ec", "sable": "#f4e5d8", "blanc": "#fffaf5", "ink": "#4a2e22", "mut": "#7b5c4b", "line": "#e8d3c2", "g0": "#804e37", "g1": "#6f4429", "g2": "#5e371b", "btnt": "#fdf5ee", "zonet": "#4a2e22", "zonem": "#5e3316"},
+ "25": {"nom": "Pêche et miel", "vert": "#f9e8d2", "vert2": "#efc38b", "vert3": "#e69d40", "lime": "#f8cfae", "jaune": "#a55f22", "creme": "#fef6ef", "sable": "#fcebd9", "blanc": "#fffcf8", "ink": "#4e3524", "mut": "#7d6349", "line": "#f0dcc2", "g0": "#a55f22", "g1": "#925c14", "g2": "#84540b", "btnt": "#fdf9f2", "zonet": "#4e3524", "zonem": "#74604a"},
+ "26": {"nom": "Menthe douce et blanc cassé", "vert": "#91b6a0", "vert2": "#70a083", "vert3": "#5b886d", "lime": "#bedfca", "jaune": "#42604f", "creme": "#f2f7f3", "sable": "#e4efe7", "blanc": "#fbfdfb", "ink": "#2c3b31", "mut": "#556457", "line": "#d2e2d6", "g0": "#42604f", "g1": "#385644", "g2": "#2d4735", "btnt": "#f4faf5", "zonet": "#2c3b31", "zonem": "#22452d"},
+ "27": {"nom": "Caramel clair et lait", "vert": "#f2e2c8", "vert2": "#e3c087", "vert3": "#d39d46", "lime": "#ecc896", "jaune": "#96662d", "creme": "#fbf4ea", "sable": "#f5e7d2", "blanc": "#fffdf8", "ink": "#46301c", "mut": "#76593c", "line": "#e8d6b8", "g0": "#96662d", "g1": "#8c5f23", "g2": "#815617", "btnt": "#fdf9f2", "zonet": "#46301c", "zonem": "#6e5433"},
+ "28": {"nom": "Vieux rose et beige", "vert": "#c6a5ad", "vert2": "#b58b95", "vert3": "#a5707d", "lime": "#e3bcc2", "jaune": "#7d4c56", "creme": "#f9f2f0", "sable": "#f1e4e0", "blanc": "#fdf9f8", "ink": "#4a2f33", "mut": "#74555a", "line": "#e5d2d2", "g0": "#7d4c56", "g1": "#714149", "g2": "#613339", "btnt": "#fbf3f1", "zonet": "#4a2f33", "zonem": "#642d34"},
+ "29": {"nom": "Gris-bleu chaud et ivoire", "vert": "#e4e7e3", "vert2": "#c2c9bf", "vert3": "#a1ac9e", "lime": "#c3ccd2", "jaune": "#5d7380", "creme": "#f4f5f3", "sable": "#e9ebe6", "blanc": "#fcfcfa", "ink": "#3a3f42", "mut": "#61676a", "line": "#d6dbd7", "g0": "#5d7380", "g1": "#566c77", "g2": "#4e616c", "btnt": "#fdf9f2", "zonet": "#3a3f42", "zonem": "#5b6266"}
+};
+
+function injectStyle(n){
+  const p = PALETTES[String(n)];
+  if(!p) return;
+  const css = `:root{--vert:${p.vert};--vert2:${p.vert2};--vert3:${p.vert3};--lime:${p.lime};--jaune:${p.jaune};--creme:${p.creme};--sable:${p.sable};--blanc:${p.blanc};--ink:${p.ink};--mut:${p.mut};--line:${p.line}}
+.btn,.bdg,.badge-g,.abocard .pill5,.pill5,.v2h.cg,.abo .avic,.steps .ic{background:linear-gradient(90deg,${p.g0},${p.g1},${p.g2})!important;color:${p.btnt}!important}
+.btn.vert{background:${p.g0}!important;color:${p.btnt}!important}
+.promo{background:${p.vert}!important;color:${p.zonet}!important}.promo b{color:${p.zonet}!important}
+.hero h1 em{background:linear-gradient(90deg,${p.g0},${p.g2})!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.case.lc .num,.capsj b{color:${p.g0}!important}
+.cap.cg .capbody{fill:${p.ink}!important}.cap.cg .capstripe{stroke:${p.acc1}!important}
+.capshandle::after{background:linear-gradient(90deg,${p.g0},${p.g2})!important;border-color:${p.g0}!important}`;
+  for (const id of ['fr-home','fr-fiche']){
+    const fr = document.getElementById(id);
+    try{
+      const doc = fr.contentDocument;
+      if(!doc) continue;
+      let st = doc.getElementById('palette-override');
+      if(!st){ st = doc.createElement('style'); st.id='palette-override'; doc.head.appendChild(st); }
+      st.textContent = css;
+    }catch(e){ /* origine différente (file://) : injection impossible */ }
+  }
+}
+function currentPal(){
+  const m = location.search.match(/[?&]palette=(2[0-9])/);
+  return m ? m[1] : '20';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('palsel');
+  sel.value = currentPal();
+  const apply = () => injectStyle(sel.value);
+  sel.addEventListener('change', apply);
+  for (const id of ['fr-home','fr-fiche']){
+    document.getElementById(id).addEventListener('load', apply);
+  }
+  apply();
+});
+</script>
+</body>
+</html>
